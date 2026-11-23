@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot</title>
+  <meta name="description" content="SpotOn is a mobile billiards robot that plans, aims, and strikes its own shots with onboard head and wrist cameras, coarse-to-fine aiming, and learned stroke correction.">
+  <meta name="author" content="Zi Wang, Bike Zhang, Haoru Xue, Wenli Xiao, Yen-Jen Wang, S. Shankar Sastry">
+  <!-- TODO(before publishing): remove this noindex line once the page may be indexed. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot">
+  <meta property="og:description" content="A mobile billiards robot that plans, aims, and strikes its own shots.">
+  <!-- TODO(before publishing): og:url and og:image (assets/img/posters/hero.webp) as absolute URLs of the published site. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232450D3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Inter.var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SpotOn, back to top">Spot<em>On</em></a>
+    <nav aria-label="Sections">
+      <a href="#abstract" class="opt">Abstract</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex" class="opt">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- =================================================================== hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="wordmark" aria-label="SpotOn">Spot<em>On</em></h1>
+      <p class="hero-title">Precise Aiming and Striking with a Mobile Billiards Robot</p>
+      <!-- TODO(before publishing): link each author to a homepage if wanted. -->
+      <ul class="authors"><li>Zi Wang<sup>1</sup></li><li>Bike Zhang<sup>1</sup></li><li>Haoru Xue<sup>1</sup></li><li>Wenli Xiao<sup>2</sup></li><li>Yen-Jen Wang<sup>1</sup></li><li>S. Shankar Sastry<sup>1</sup></li></ul>
+      <p class="affiliations"><span><sup>1</sup>University of California, Berkeley</span><span><sup>2</sup>Carnegie Mellon University</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#gallery">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch the shots</a>
+        <!-- TODO(before publishing): replace the three placeholders with links (PDF, arXiv, repository). -->
+        <span class="btn is-soon" aria-disabled="true">Paper <i>soon</i></span>
+        <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
+        <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <video autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="assets/img/posters/hero.webp"
+             aria-label="The robot pots ball 15 into the middle pocket and ball 3 into a corner pocket, among fifteen balls.">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <figcaption>Two called shots among fifteen balls: ball 15 into the middle pocket, then ball 3 into the corner. Real robot, real time.</figcaption>
+    </figure>
+  </section>
+
+  <!-- =============================================================== abstract -->
+  <section class="section" id="abstract">
+    <div class="wrap">
+      <div class="abstract-grid">
+        <div>
+          <p class="kicker">Abstract</p>
+          <h2 class="display">A millimeter or a degree can turn a pot into a&nbsp;<em>miss.</em></h2>
+          <figure class="fig">
+            <a href="assets/img/fig_teaser.webp" target="_blank" rel="noopener">
+              <img src="assets/img/fig_teaser.webp" width="1400" height="1067" loading="lazy"
+                   alt="Simulated shot: with ideal aim the object ball reaches the pocket; a 1 mm tip offset or a 1 degree heading error sends it into the cushion.">
+            </a>
+            <figcaption><b>Small stroke errors can turn a pot into a miss.</b> For fixed ball positions and a 25° cut,
+              ideal aim pots the target. Separate 1&nbsp;mm tip-offset and 1° heading errors instead send it into the
+              cushions in simulation.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>Billiards robots must translate visual observations into precise cue–ball contact, where small cue-position
+            or direction errors can turn a pot into a miss. Achieving this precision with onboard cameras and an
+            arm-mounted cue requires correcting errors in both aiming and execution. Depth uncertainty can bias the
+            planned shot direction, while actuator delay and friction can make the cue deviate from its intended path.</p>
+          <p>To address these linked challenges, we present <em>SpotOn</em>, a mobile billiards robot with head and wrist
+            cameras and a custom cue mount, integrating perception, planning, navigation, aiming, and striking as skills
+            that a task agent can orchestrate. Our coarse-to-fine aiming combines head-view bearing with wrist-view
+            distance to revise the collision target, then refines cue direction and placement relative to it. We
+            generate a pose-specific reference motion for the refined shot and compensate for tracking errors with
+            learned stroke correction. Distilled from offline trajectory optimization, this residual policy adjusts
+            joint commands using encoder feedback.</p>
+          <p>Our robot pots <strong>139/175 physical shots</strong> across 35 layouts (<strong>79.4%</strong>) and
+            demonstrates left/right English and high/center/low contact. Controlled simulations show that
+            coarse-to-fine aiming increases pot rate by <strong>15.2 percentage points</strong>, while learned
+            correction reduces 95th-percentile lateral contact error by <strong>71.7%</strong> at 0.85&nbsp;m/s relative
+            to tracking the same reference motion without correction.</p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>79.4%</dt><dd><small>Real robot</small>139 of 175 physical shots potted across 35 benchmark layouts.</dd></div>
+        <div><dt>+15.2&thinsp;pts</dt><dd><small>Simulation</small>Pot rate gained by coarse-to-fine aiming over head-only aiming on the benchmark layouts.</dd></div>
+        <div><dt>−71.7%</dt><dd><small>Simulation</small>95th-percentile lateral contact error with learned stroke correction at 0.85&nbsp;m/s, from 7.66 to 2.17&nbsp;mm.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================================================================ gallery -->
+  <section class="gallery" id="gallery" data-gallery>
+    <div class="wrap">
+      <p class="kicker">Real robot · real time</p>
+      <h2 class="display">Shot gallery</h2>
+      <p class="gallery-sub">28 pots on the real robot, each a single stroke at real speed. Open a clip for a larger view.</p>
+      <div class="gallery-tools">
+        <div class="chips" role="group" aria-label="Filter the shots"><button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All <span>28</span></button><button class="chip" type="button" data-filter="benchmark" aria-pressed="false">Benchmark <span>23</span></button><button class="chip" type="button" data-filter="called" aria-pressed="false">Fifteen balls <span>2</span></button><button class="chip" type="button" data-filter="control" aria-pressed="false">Cue-ball control <span>2</span></button><button class="chip" type="button" data-filter="kick" aria-pressed="false">Kick shot <span>1</span></button></div>
+        <div class="shelf-nav">
+          <button class="shelf-arrow shelf-prev" type="button" aria-label="Previous shots" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="shelf-arrow shelf-next" type="button" aria-label="More shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="shelf">
+      <div class="shelf-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Shot gallery">
+        <figure class="shot" data-id="ball15-s" data-group="called" data-tag="Fifteen balls" data-title="Ball 15 into the middle pocket" data-detail="Called shot among fifteen balls" style="--ar:1.5000;--fx:55%"><a class="shot-media" href="assets/video/gallery/ball15-s.mp4" aria-label="Enlarge: Ball 15 into the middle pocket. Called shot among fifteen balls"><video muted loop playsinline preload="none" width="1440" height="960" data-poster="assets/img/posters/ball15-s.webp" data-src="assets/video/gallery/ball15-s.mp4"></video></a><figcaption><span class="shot-tag">Fifteen balls</span><span class="shot-title">Ball 15 into the middle pocket</span><span class="shot-detail">Called shot among fifteen balls</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q45-o15-s1" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 15 cm from the jaw · shot 1 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q45-o15-s1.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 45 cm · object 15 cm from the jaw · shot 1 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q45-o15-s1.webp" data-src="assets/video/gallery/r1-n-c45-q45-o15-s1.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="kick" data-group="kick" data-tag="Kick shot" data-title="Kick shot into the middle pocket" data-detail="Off the cushion, around a blocking ball" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/kick.mp4" aria-label="Enlarge: Kick shot into the middle pocket. Off the cushion, around a blocking ball"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/kick.webp" data-src="assets/video/gallery/kick.mp4"></video></a><figcaption><span class="shot-tag">Kick shot</span><span class="shot-title">One-cushion kick</span><span class="shot-detail">Around a blocking ball</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c45-q45-o30-s2" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4" aria-label="Enlarge: Right corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-ne-c45-q45-o30-s2.webp" data-src="assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c30-q45-o30-s2" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 30° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c30-q45-o30-s2.mp4" aria-label="Enlarge: Middle pocket · 30° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c30-q45-o30-s2.webp" data-src="assets/video/gallery/r1-n-c30-q45-o30-s2.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="low" data-group="control" data-tag="Cue-ball control" data-title="Stop shot" data-detail="Low contact: the cue ball stops after the collision" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/low.mp4" aria-label="Enlarge: Stop shot. Low contact: the cue ball stops after the collision"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/low.webp" data-src="assets/video/gallery/low.mp4"></video></a><figcaption><span class="shot-tag">Cue-ball control</span><span class="shot-title">Stop shot</span><span class="shot-detail">Low&nbsp;contact · cue&nbsp;ball&nbsp;stops</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c30-q20-o30-s4" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 30° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 4 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-ne-c30-q20-o30-s4.mp4" aria-label="Enlarge: Right corner pocket · 30° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 4 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-ne-c30-q20-o30-s4.webp" data-src="assets/video/gallery/r1-ne-c30-q20-o30-s4.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="ball3-se" data-group="called" data-tag="Fifteen balls" data-title="Ball 3 into the corner pocket" data-detail="Called shot among fifteen balls" style="--ar:1.5000;--fx:100%"><a class="shot-media" href="assets/video/gallery/ball3-se.mp4" aria-label="Enlarge: Ball 3 into the corner pocket. Called shot among fifteen balls"><video muted loop playsinline preload="none" width="1440" height="960" data-poster="assets/img/posters/ball3-se.webp" data-src="assets/video/gallery/ball3-se.mp4"></video></a><figcaption><span class="shot-tag">Fifteen balls</span><span class="shot-title">Ball 3 into the corner pocket</span><span class="shot-detail">Called shot among fifteen balls</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q20-o30-s1" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 1 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q20-o30-s1.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 1 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q20-o30-s1.webp" data-src="assets/video/gallery/r1-n-c45-q20-o30-s1.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="high" data-group="control" data-tag="Cue-ball control" data-title="Follow shot" data-detail="High contact: the cue ball rolls on after the object ball" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/high.mp4" aria-label="Enlarge: Follow shot. High contact: the cue ball rolls on after the object ball"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/high.webp" data-src="assets/video/gallery/high.mp4"></video></a><figcaption><span class="shot-tag">Cue-ball control</span><span class="shot-title">Follow shot</span><span class="shot-detail">High&nbsp;contact · cue&nbsp;ball&nbsp;follows</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c00-q45-o30-s3" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 0° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-ne-c00-q45-o30-s3.mp4" aria-label="Enlarge: Right corner pocket · 0° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-ne-c00-q45-o30-s3.webp" data-src="assets/video/gallery/r1-ne-c00-q45-o30-s3.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 0°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q20-o15-s5" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 20 cm · object 15 cm from the jaw · shot 5 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q20-o15-s5.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 20 cm · object 15 cm from the jaw · shot 5 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q20-o15-s5.webp" data-src="assets/video/gallery/r1-n-c45-q20-o15-s5.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c30-q45-o15-s5" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 30° cut" data-detail="Cue travel 45 cm · object 15 cm from the jaw · shot 5 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c30-q45-o15-s5.mp4" aria-label="Enlarge: Middle pocket · 30° cut. Cue travel 45 cm · object 15 cm from the jaw · shot 5 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c30-q45-o15-s5.webp" data-src="assets/video/gallery/r1-n-c30-q45-o15-s5.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q20-o15-s2" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 20 cm · object 15 cm from the jaw · shot 2 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q20-o15-s2.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 20 cm · object 15 cm from the jaw · shot 2 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q20-o15-s2.webp" data-src="assets/video/gallery/r1-n-c45-q20-o15-s2.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q20-o15-s4" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 20 cm · object 15 cm from the jaw · shot 4 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q20-o15-s4.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 20 cm · object 15 cm from the jaw · shot 4 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q20-o15-s4.webp" data-src="assets/video/gallery/r1-n-c45-q20-o15-s4.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c30-q20-o30-s3" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 30° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c30-q20-o30-s3.mp4" aria-label="Enlarge: Middle pocket · 30° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c30-q20-o30-s3.webp" data-src="assets/video/gallery/r1-n-c30-q20-o30-s3.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c30-q45-o30-s4" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 30° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 4 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c30-q45-o30-s4.mp4" aria-label="Enlarge: Middle pocket · 30° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 4 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c30-q45-o30-s4.webp" data-src="assets/video/gallery/r1-n-c30-q45-o30-s4.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q20-o30-s5" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 5 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q20-o30-s5.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 5 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q20-o30-s5.webp" data-src="assets/video/gallery/r1-n-c45-q20-o30-s5.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q45-o30-s1" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q45-o30-s1.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q45-o30-s1.webp" data-src="assets/video/gallery/r1-n-c45-q45-o30-s1.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q45-o30-s2" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q45-o30-s2.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q45-o30-s2.webp" data-src="assets/video/gallery/r1-n-c45-q45-o30-s2.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-n-c45-q45-o30-s5" data-group="benchmark" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 5 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-n-c45-q45-o30-s5.mp4" aria-label="Enlarge: Middle pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 5 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-n-c45-q45-o30-s5.webp" data-src="assets/video/gallery/r1-n-c45-q45-o30-s5.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Middle&nbsp;pocket · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c30-q20-o30-s3" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 30° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5" style="--ar:0.6000"><a class="shot-media" href="assets/video/gallery/r1-ne-c30-q20-o30-s3.mp4" aria-label="Enlarge: Right corner pocket · 30° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5"><video muted loop playsinline preload="none" width="576" height="960" data-poster="assets/img/posters/r1-ne-c30-q20-o30-s3.webp" data-src="assets/video/gallery/r1-ne-c30-q20-o30-s3.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 30°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-nw-c45-q45-o30-s3" data-group="benchmark" data-tag="Benchmark" data-title="Left corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4" aria-label="Enlarge: Left corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-nw-c45-q45-o30-s3.webp" data-src="assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Left&nbsp;corner · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c00-q45-o15-s1" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 0° cut" data-detail="Cue travel 45 cm · object 15 cm from the jaw · shot 1 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-ne-c00-q45-o15-s1.mp4" aria-label="Enlarge: Right corner pocket · 0° cut. Cue travel 45 cm · object 15 cm from the jaw · shot 1 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-ne-c00-q45-o15-s1.webp" data-src="assets/video/gallery/r1-ne-c00-q45-o15-s1.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 0°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c45-q45-o15-s4" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 15 cm from the jaw · shot 4 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-ne-c45-q45-o15-s4.mp4" aria-label="Enlarge: Right corner pocket · 45° cut. Cue travel 45 cm · object 15 cm from the jaw · shot 4 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-ne-c45-q45-o15-s4.webp" data-src="assets/video/gallery/r1-ne-c45-q45-o15-s4.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;15&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c00-q45-o30-s2" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 0° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4" aria-label="Enlarge: Right corner pocket · 0° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-ne-c00-q45-o30-s2.webp" data-src="assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 0°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c45-q20-o30-s3" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-ne-c45-q20-o30-s3.mp4" aria-label="Enlarge: Right corner pocket · 45° cut. Cue travel 20 cm · object 30 cm from the jaw · shot 3 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-ne-c45-q20-o30-s3.webp" data-src="assets/video/gallery/r1-ne-c45-q20-o30-s3.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;20&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+        <figure class="shot" data-id="r1-ne-c45-q45-o30-s1" data-group="benchmark" data-tag="Benchmark" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5" style="--ar:1.0000"><a class="shot-media" href="assets/video/gallery/r1-ne-c45-q45-o30-s1.mp4" aria-label="Enlarge: Right corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5"><video muted loop playsinline preload="none" width="960" height="960" data-poster="assets/img/posters/r1-ne-c45-q45-o30-s1.webp" data-src="assets/video/gallery/r1-ne-c45-q45-o30-s1.mp4"></video></a><figcaption><span class="shot-tag">Benchmark</span><span class="shot-title">Right&nbsp;corner · 45°&nbsp;cut</span><span class="shot-detail">Cue&nbsp;travel&nbsp;45&nbsp;cm · object&nbsp;30&nbsp;cm</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap shelf-foot">
+      <div class="shelf-bar" aria-hidden="true"><i></i></div>
+      <p class="shelf-count" aria-live="polite"></p>
+      <div class="shelf-nav">
+        <button class="shelf-arrow shelf-prev" type="button" aria-label="Previous shots" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="shelf-arrow shelf-next" type="button" aria-label="More shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= method -->
+  <section class="section" id="method">
+    <div class="wrap">
+      <p class="kicker">Method</p>
+      <h2 class="display">Five skills in a closed&nbsp;loop</h2>
+      <p class="lead">An agent schedules five skills using their returned observations and outcomes. New observations
+        after every shot close the loop, so the robot can look again, replan, or retry.</p>
+
+      <ol class="stages">
+        <li><span class="n">1</span><h3>Perception</h3>
+          <p>Head RGB-D images become table-relative ball centers and identities: the robot's belief map. AprilTags on the rails give the table pose, and a calibrated scale map compensates depth bias.</p></li>
+        <li><span class="n">2</span><h3>Shot planning</h3>
+          <p>From the belief map and the pocket geometry, planning selects a ball–pocket pair, a cue direction and speed, and a base stance that permits the complete stroke.</p></li>
+        <li><span class="n">3</span><h3>Navigation</h3>
+          <p>With the cue raised, the base follows a collision-free path to the stance on four independently steerable wheels, using AprilTag and odometry feedback.</p></li>
+        <li><span class="n">4</span><h3>Coarse-to-fine aiming</h3>
+          <p>Wrist-camera observations update both the collision target and the cue's estimated pose, first from a raised inspection pose, then just behind the ball.</p></li>
+        <li><span class="n">5</span><h3>Striking</h3>
+          <p>Inverse kinematics turns the straight tip path into a pose-specific joint reference, and a learned residual policy corrects its execution at every control step.</p></li>
+      </ol>
+
+      <figure class="fig wide">
+        <a href="assets/img/fig_pipeline.webp" target="_blank" rel="noopener">
+          <img src="assets/img/fig_pipeline.webp" width="2400" height="1426" loading="lazy"
+               alt="Pipeline diagram: a task agent schedules perception, shot planning, navigation, coarse-to-fine aiming, and striking; observations and execution feedback close the loop.">
+        </a>
+        <figcaption><b>A closed-loop pipeline for a precise mobile billiards robot.</b> Head bearing, wrist range, and
+          cue-relative bearing refine the ghost-ball aim and the surface contact point. Joint feedback drives residual
+          stroke correction. Tip-path curves are schematic.</figcaption>
+      </figure>
+
+      <figure class="fig wide">
+        <a href="assets/img/fig_real_shots.webp" target="_blank" rel="noopener">
+          <img src="assets/img/fig_real_shots.webp" width="2400" height="836" loading="lazy"
+               alt="Two real-robot shots, ball 15 into the middle pocket and ball 3 into the corner pocket, each shown through perception, shot planning, aiming before and after correction, and striking.">
+        </a>
+        <figcaption><b>Two real-robot shots through the same four stages.</b> Belief maps link the estimated balls to
+          ghost-ball routes and predicted cue-ball paths; wrist views correct and verify cue placement and direction;
+          balls 15 and 3 are potted in the middle and corner pockets.</figcaption>
+      </figure>
+
+      <!-- hardware -->
+      <div class="block split" id="hardware">
+        <div class="prose">
+          <p class="kicker">Hardware</p>
+          <h3 class="title">A mobile robot with a custom cue mount</h3>
+          <p>SpotOn uses a MAVER-X4 steerable-wheel base, a vertical lift, and Archer X7 7-DoF arms. A head-mounted
+            ZED&nbsp;2i observes the table, and a wrist RealSense D435i measures the cue relative to the balls.</p>
+          <p>Our custom 3D-printed mount rigidly attaches the cue and the wrist camera to the arm. A seat fixes the
+            cue's insertion depth, while a split clamp constrains lateral play and rotation of the tapered shaft. The
+            camera bracket places the RGB lens beside the shaft with the cue tip in view, so the cue tip and axis are
+            calibrated directly in the camera frame, and visible shaft edges update the cue's lateral position in
+            every image.</p>
+        </div>
+        <figure class="fig">
+          <a href="assets/img/fig_hardware.webp" target="_blank" rel="noopener">
+            <img src="assets/img/fig_hardware.webp" width="1400" height="1340" loading="lazy"
+                 alt="The robot with its base, lift, arms and head camera, and a close-up of the cue mount with split clamp, rigid wrist attachment, and wrist camera.">
+          </a>
+          <figcaption><b>Mobile platform and custom cue–camera mount.</b> The camera's RGB view includes the cue tip.</figcaption>
+        </figure>
+      </div>
+
+      <!-- aiming -->
+      <div class="block" id="aiming">
+        <p class="kicker">Aiming</p>
+        <h3 class="title">Coarse to fine, from the head camera to the wrist</h3>
+        <div class="split top s47">
+          <div class="prose">
+            <p>Head-depth bias can corrupt the collision target, while base stopping errors change the cue's placement.
+              Wrist observations therefore update both the target and the cue's estimated pose.</p>
+            <p>The head view supplies the bearing from the cue ball to the object ball; close to the ball, the wrist view
+              supplies their distance. Together they revise the collision target, and the cue's direction and placement
+              are then refined relative to it. Calibration and visible shaft edges locate the cue; depth, ball outlines,
+              and the known ball radius locate the balls.</p>
+          </div>
+          <div class="pair">
+            <figure class="fig photo">
+              <img src="assets/img/wrist_0.webp" width="905" height="678" loading="lazy"
+                   alt="Wrist camera, first check: the dashed cue line passes 15.3 millimeters left of the cue-ball center.">
+              <figcaption><b>First wrist check.</b> The cue line passes 15.3&nbsp;mm left of the cue-ball center.</figcaption>
+            </figure>
+            <figure class="fig photo">
+              <img src="assets/img/wrist_1.webp" width="905" height="678" loading="lazy"
+                   alt="Wrist camera, last check before the stroke: the cue line passes through the cue-ball center.">
+              <figcaption><b>Last check before the stroke.</b> After base and arm corrections, the line passes through the center.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- striking -->
+      <div class="block" id="striking">
+        <p class="kicker">Striking</p>
+        <h3 class="title">A learned correction keeps the cue on its line</h3>
+        <div class="split top">
+          <div class="prose">
+            <p>Although the reference stroke is geometrically feasible, delay and friction can make the actual joint
+              motion deviate from it. At each step of the forward stroke, a small policy reads roughly 200&nbsp;ms of
+              joint and command history and predicts seven joint-position offsets that are added to the reference.</p>
+            <p>We train this feedback policy by distilling an offline numerical teacher. Each task is a complete stroke
+              with its own shooting pose, speed, and sampled arm dynamics; the teacher repeatedly simulates it and
+              optimizes a correction schedule that reduces contact and path errors. The policy learns from 219k
+              state–action pairs of 4.4k such strokes.</p>
+          </div>
+          <ul class="facts">
+            <li><span>Lateral contact error, 95th percentile</span><b>7.66 → 2.17 mm</b></li>
+            <li><span>Launch direction error, 95th percentile</span><b>0.789 → 0.232°</b></li>
+            <li><span>Achieved / requested tip speed, median</span><b>0.932 → 0.998</b></li>
+            <li><span>Policy inference on the robot, median</span><b>0.016 ms</b></li>
+          </ul>
+        </div>
+
+        <div class="stroke" id="stroke-demo">
+          <svg viewBox="0 0 1000 500" role="img"
+               aria-label="Top view of one simulated stroke. Without correction the cue tip drifts and meets the cue ball 7.3 millimeters right of the planned line. With the learned correction it meets the ball 0.2 millimeters from the line."></svg>
+          <div class="stroke-foot">
+            <p>One held-out test stroke at 0.85&nbsp;m/s in our digital twin, seen from above at true scale and slowed 20×.
+              It is one of the larger uncorrected errors (95th percentile 7.7&nbsp;mm, median 4.5&nbsp;mm).</p>
+            <button class="stroke-replay" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg>Replay</button>
+          </div>
+        </div>
+
+        <div class="split gap-top">
+          <figure class="fig">
+            <a href="assets/img/fig_stroke_results.webp" target="_blank" rel="noopener">
+              <img src="assets/img/fig_stroke_results.webp" width="1400" height="700" loading="lazy"
+                   alt="Bar charts: 95th-percentile heading and lateral errors are lower with the SpotOn residual than with the reference only at every requested speed, and the achieved speed is closer to the request.">
+            </a>
+            <figcaption><b>Residual correction improves stroke tracking</b> across requested speeds, with matched tasks
+              and dynamics in simulation. Dashes separate the 1.05&nbsp;m/s test.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a href="assets/img/fig_digital_twin.webp" target="_blank" rel="noopener">
+              <img src="assets/img/fig_digital_twin.webp" width="1800" height="670" loading="lazy"
+                   alt="The physical robot at the table beside its digital twin.">
+            </a>
+            <figcaption><b>Physical platform and digital twin.</b> Physical strokes calibrate arm friction, inertia,
+              drive gains, payload, and delay; the twin runs the deployed code with rendered RGB-D and joint feedback.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ results -->
+  <section class="section" id="results">
+    <div class="wrap">
+      <p class="kicker">Results</p>
+      <h2 class="display">On the real robot</h2>
+
+      <!-- benchmark -->
+      <div class="block first" id="benchmark">
+        <div class="split top">
+          <div class="prose">
+            <h3 class="title">35 layouts, five shots each</h3>
+            <p>The benchmark crosses three pockets, three cut angles (0°, 30°, 45°), cue travel of 20 or 45&nbsp;cm, and
+              object-to-jaw distances of 15 or 30&nbsp;cm. One middle-pocket combination does not fit on the table,
+              which leaves 35 layouts, each shot five times with balls 1 to 5.</p>
+            <p>SpotOn pots <strong>139 of 175 shots</strong> (79.4%, 95% CI 72.8–84.8%). The 15&nbsp;cm object distance
+              yields 86 of 90 pots; 32 of the 36 misses occur at 30&nbsp;cm.</p>
+            <dl class="times">
+              <div><dt>20.9 s</dt><dd>navigation, median</dd></div>
+              <div><dt>36.7 s</dt><dd>aiming, median</dd></div>
+              <div><dt>6.24 s</dt><dd>backswing, stroke, and withdrawal</dd></div>
+            </dl>
+          </div>
+          <figure class="fig">
+            <a href="assets/img/fig_benchmark.webp" target="_blank" rel="noopener">
+              <img src="assets/img/fig_benchmark.webp" width="1400" height="1087" loading="lazy"
+                   alt="Benchmark geometry on the table: cut angle, cue travel, and object-to-jaw distance for the left, middle, and right pockets.">
+            </a>
+            <figcaption>Cut angle <i>α</i>, cue travel <i>d</i><sub>c</sub>, and object-to-jaw distance <i>d</i><sub>o</sub>.</figcaption>
+          </figure>
+        </div>
+        <div class="bench">
+        <div class="bench-pocket"><p class="bench-name">Left corner pocket <span>41 / 60</span></p><table class="bench-table"><thead><tr><th></th><th scope="col">0° cut</th><th scope="col">30°</th><th scope="col">45°</th></tr></thead><tbody><tr class="grp"><th colspan="4">Object 15 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Left corner pocket, 0° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k5" title="Left corner pocket, 30° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k5" title="Left corner pocket, 45° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td></tr><tr><th scope="row">cue 45 cm</th><td><span class="cell k4" title="Left corner pocket, 0° cut, cue travel 45 cm, object 15 cm from the jaw: 4 of 5 potted">4</span></td><td><span class="cell k2" title="Left corner pocket, 30° cut, cue travel 45 cm, object 15 cm from the jaw: 2 of 5 potted">2</span></td><td><span class="cell k5" title="Left corner pocket, 45° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td></tr><tr class="grp"><th colspan="4">Object 30 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Left corner pocket, 0° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k4" title="Left corner pocket, 30° cut, cue travel 20 cm, object 30 cm from the jaw: 4 of 5 potted">4</span></td><td><span class="cell k1" title="Left corner pocket, 45° cut, cue travel 20 cm, object 30 cm from the jaw: 1 of 5 potted">1</span></td></tr><tr><th scope="row">cue 45 cm</th><td><span class="cell k4" title="Left corner pocket, 0° cut, cue travel 45 cm, object 30 cm from the jaw: 4 of 5 potted">4</span></td><td><span class="cell k0" title="Left corner pocket, 30° cut, cue travel 45 cm, object 30 cm from the jaw: 0 of 5 potted">0</span></td><td><button type="button" class="cell k1" data-goto="r1-nw-c45-q45-o30-s3" title="Left corner pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 1 of 5 potted. Watch a pot from this layout." aria-label="Left corner pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 1 of 5 potted. Watch a pot from this layout.">1</button></td></tr></tbody></table></div>
+        <div class="bench-pocket"><p class="bench-name">Middle pocket <span>54 / 55</span></p><table class="bench-table"><thead><tr><th></th><th scope="col">0° cut</th><th scope="col">30°</th><th scope="col">45°</th></tr></thead><tbody><tr class="grp"><th colspan="4">Object 15 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Middle pocket, 0° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k5" title="Middle pocket, 30° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><button type="button" class="cell k5" data-goto="r1-n-c45-q20-o15-s5" title="Middle pocket, 45° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 45° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td></tr><tr><th scope="row">cue 45 cm</th><td><span class="cell k5" title="Middle pocket, 0° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><button type="button" class="cell k5" data-goto="r1-n-c30-q45-o15-s5" title="Middle pocket, 30° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 30° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td><td><button type="button" class="cell k5" data-goto="r1-n-c45-q45-o15-s1" title="Middle pocket, 45° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 45° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td></tr><tr class="grp"><th colspan="4">Object 30 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Middle pocket, 0° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted">5</span></td><td><button type="button" class="cell k5" data-goto="r1-n-c30-q20-o30-s3" title="Middle pocket, 30° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 30° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td><td><button type="button" class="cell k5" data-goto="r1-n-c45-q20-o30-s1" title="Middle pocket, 45° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 45° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td></tr><tr><th scope="row">cue 45 cm</th><td><span class="cell na" title="This layout does not fit on the table">n/a</span></td><td><button type="button" class="cell k4" data-goto="r1-n-c30-q45-o30-s2" title="Middle pocket, 30° cut, cue travel 45 cm, object 30 cm from the jaw: 4 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 30° cut, cue travel 45 cm, object 30 cm from the jaw: 4 of 5 potted. Watch a pot from this layout.">4</button></td><td><button type="button" class="cell k5" data-goto="r1-n-c45-q45-o30-s1" title="Middle pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Middle pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td></tr></tbody></table></div>
+        <div class="bench-pocket"><p class="bench-name">Right corner pocket <span>44 / 60</span></p><table class="bench-table"><thead><tr><th></th><th scope="col">0° cut</th><th scope="col">30°</th><th scope="col">45°</th></tr></thead><tbody><tr class="grp"><th colspan="4">Object 15 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Right corner pocket, 0° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k5" title="Right corner pocket, 30° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><span class="cell k5" title="Right corner pocket, 45° cut, cue travel 20 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td></tr><tr><th scope="row">cue 45 cm</th><td><button type="button" class="cell k5" data-goto="r1-ne-c00-q45-o15-s1" title="Right corner pocket, 0° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 0° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td><td><span class="cell k5" title="Right corner pocket, 30° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted">5</span></td><td><button type="button" class="cell k5" data-goto="r1-ne-c45-q45-o15-s4" title="Right corner pocket, 45° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 45° cut, cue travel 45 cm, object 15 cm from the jaw: 5 of 5 potted. Watch a pot from this layout.">5</button></td></tr><tr class="grp"><th colspan="4">Object 30 cm from the jaw</th></tr><tr><th scope="row">cue 20 cm</th><td><span class="cell k5" title="Right corner pocket, 0° cut, cue travel 20 cm, object 30 cm from the jaw: 5 of 5 potted">5</span></td><td><button type="button" class="cell k3" data-goto="r1-ne-c30-q20-o30-s4" title="Right corner pocket, 30° cut, cue travel 20 cm, object 30 cm from the jaw: 3 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 30° cut, cue travel 20 cm, object 30 cm from the jaw: 3 of 5 potted. Watch a pot from this layout.">3</button></td><td><button type="button" class="cell k1" data-goto="r1-ne-c45-q20-o30-s3" title="Right corner pocket, 45° cut, cue travel 20 cm, object 30 cm from the jaw: 1 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 45° cut, cue travel 20 cm, object 30 cm from the jaw: 1 of 5 potted. Watch a pot from this layout.">1</button></td></tr><tr><th scope="row">cue 45 cm</th><td><button type="button" class="cell k3" data-goto="r1-ne-c00-q45-o30-s3" title="Right corner pocket, 0° cut, cue travel 45 cm, object 30 cm from the jaw: 3 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 0° cut, cue travel 45 cm, object 30 cm from the jaw: 3 of 5 potted. Watch a pot from this layout.">3</button></td><td><span class="cell k0" title="Right corner pocket, 30° cut, cue travel 45 cm, object 30 cm from the jaw: 0 of 5 potted">0</span></td><td><button type="button" class="cell k2" data-goto="r1-ne-c45-q45-o30-s2" title="Right corner pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 2 of 5 potted. Watch a pot from this layout." aria-label="Right corner pocket, 45° cut, cue travel 45 cm, object 30 cm from the jaw: 2 of 5 potted. Watch a pot from this layout.">2</button></td></tr></tbody></table></div>
+        </div>
+        <div class="bench-legend">
+          <span>Pots out of five shots</span>
+          <span class="scale" aria-hidden="true">0<i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i>5</span>
+          <span class="play">a pot from this layout is in the gallery</span>
+        </div>
+      </div>
+
+      <!-- aiming comparison -->
+      <div class="block split top" id="aiming-comparison">
+        <div class="prose">
+          <h3 class="title">Coarse-to-fine against head-only aiming</h3>
+          <p>To test coarse-to-fine aiming, we disable the wrist corrections and keep the calibrated head perception
+            and the residual policy. On the real robot, the head-only trials repeat five benchmark layouts that the
+            full system potted 5 of 5. In simulation, both methods run with matched starts and perturbations on the
+            35 benchmark layouts, under changed physics, and on 12 harder layouts.</p>
+          <p>On the simulated benchmark, the median cue-heading and lateral contact errors decrease by 39.8% and 25.0%.</p>
+        </div>
+        <div>
+          <div class="cmp-legend" aria-hidden="true"><span><i style="background:#A4ACB8"></i>Head-only aiming</span><span><i style="background:var(--blue)"></i>Coarse-to-fine aiming</span></div>
+          <div class="cmp" role="img" aria-label="Pot rates, head-only versus coarse-to-fine aiming. Real robot, five layouts: 16 of 25 versus 25 of 25. Simulated benchmark: 66 of 105 versus 82 of 105. Changed physics: 64 of 105 versus 75 of 105. Harder layouts: 13 of 36 versus 19 of 36.">
+            <div class="cmp-row"><p class="cmp-label">Real robot<small>five layouts, five shots each</small></p>
+              <div class="cmp-bars"><div class="bar a" style="--v:64%" title="Head-only: 16 of 25"><i></i><span>64.0% · 16/25</span></div><div class="bar b" style="--v:100%" title="Coarse-to-fine: 25 of 25"><i></i><span>100% · 25/25</span></div></div></div>
+            <div class="cmp-row"><p class="cmp-label">Simulation: benchmark<small>35 layouts, three trials each</small></p>
+              <div class="cmp-bars"><div class="bar a" style="--v:62.9%" title="Head-only: 66 of 105"><i></i><span>62.9% · 66/105</span></div><div class="bar b" style="--v:78.1%" title="Coarse-to-fine: 82 of 105"><i></i><span>78.1% · 82/105</span></div></div></div>
+            <div class="cmp-row"><p class="cmp-label">Simulation: changed physics<small>table, balls, strike speed, calibration</small></p>
+              <div class="cmp-bars"><div class="bar a" style="--v:61%" title="Head-only: 64 of 105"><i></i><span>61.0% · 64/105</span></div><div class="bar b" style="--v:71.4%" title="Coarse-to-fine: 75 of 105"><i></i><span>71.4% · 75/105</span></div></div></div>
+            <div class="cmp-row"><p class="cmp-label">Simulation: harder layouts<small>12 layouts: longer distances, cuts up to 60°</small></p>
+              <div class="cmp-bars"><div class="bar a" style="--v:36.1%" title="Head-only: 13 of 36"><i></i><span>36.1% · 13/36</span></div><div class="bar b" style="--v:52.8%" title="Coarse-to-fine: 19 of 36"><i></i><span>52.8% · 19/36</span></div></div></div>
+          </div>
+          <p class="note">Pot rate, head-only against coarse-to-fine aiming.</p>
+        </div>
+      </div>
+
+      <!-- cue-ball control -->
+      <div class="block" id="cue-ball-control">
+        <h3 class="title">Cue-ball control</h3>
+        <div class="split top s47">
+          <div class="prose">
+            <p><strong>Sidespin.</strong> Left and right English strike the cue ball off-center. Opposite sidespin
+              changes the direction of the rebound off the cushion; without sidespin, the ball comes straight back.</p>
+          </div>
+          <div class="trio" data-sync="english">
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-left-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-left-english.mp4" type="video/mp4"></video><figcaption>Left English</figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-straight.webp" style="--ar:0.6000"><source src="assets/video/clips/english-straight.mp4" type="video/mp4"></video><figcaption>No sidespin</figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-right-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-right-english.mp4" type="video/mp4"></video><figcaption>Right English</figcaption></figure>
+          </div>
+        </div>
+        <div class="split top s47 gap-top">
+          <div class="prose">
+            <p><strong>Contact height.</strong> High and near-center contact follow the object ball into the pocket.
+              With low contact, the cue ball comes to rest about 5.5&nbsp;cm from its position at ball–ball contact.</p>
+            <p>The contact heights are encoder estimates relative to the cue-ball center (<i>r</i>: ball radius).</p>
+          </div>
+          <div class="trio" data-sync="vertical">
+            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-high.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-high.mp4" type="video/mp4"></video><figcaption>High contact<small>+0.31<i>r</i> · follows</small></figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-centre.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-centre.mp4" type="video/mp4"></video><figcaption>Center contact<small>+0.04<i>r</i> · follows</small></figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="588" height="960" poster="assets/img/posters/vertical-low.webp" style="--ar:0.6125"><source src="assets/video/clips/vertical-low.mp4" type="video/mp4"></video><figcaption>Low contact<small>−0.52<i>r</i> · stops</small></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- kick -->
+      <div class="block split s65" id="kick">
+        <div class="prose">
+          <h3 class="title">Around a blocking ball</h3>
+          <p>When another ball blocks the direct path, the planner can send the cue ball off a cushion instead. Here the
+            cue ball rebounds off the cushion, passes the blocking ball, and pots ball 1 in the middle pocket.</p>
+          <ul class="facts">
+            <li><span>Cue ball to the cushion</span><b>44 cm</b></li>
+            <li><span>Cushion to contact with ball 1</span><b>72 cm</b></li>
+            <li><span>Cut on ball 1</span><b>2.4°</b></li>
+            <li><span>Aim tolerance</span><b>0.96°</b></li>
+          </ul>
+        </div>
+        <figure class="clip narrow-clip"><video data-loop loop muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/kick.webp" style="--ar:0.6000"><source src="assets/video/gallery/kick.mp4" type="video/mp4"></video></figure>
+      </div>
+
+      <!-- failures -->
+      <div class="block split top" id="failures">
+        <div class="prose">
+          <h3 class="title">Where it misses</h3>
+          <p>Directional misses predominate. Head video covers 35 of the 36 benchmark misses: 16 undercuts (too thick),
+            12 overcuts (too thin), four lateral misses on straight shots, two stopping short at the pocket, and one
+            missing the object ball.</p>
+        </div>
+        <div class="pair">
+          <figure class="clip"><video data-loop loop muted playsinline preload="none" width="946" height="960" poster="assets/img/posters/miss-thick.webp" style="--ar:0.9854"><source src="assets/video/clips/miss-thick.mp4" type="video/mp4"></video><figcaption>Too thick<small>45° cut into the right corner pocket</small></figcaption></figure>
+          <figure class="clip"><video data-loop loop muted playsinline preload="none" width="930" height="960" poster="assets/img/posters/miss-thin.webp" style="--ar:0.9688"><source src="assets/video/clips/miss-thin.mp4" type="video/mp4"></video><figcaption>Too thin<small>45° cut into the left corner pocket</small></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= bibtex -->
+  <section class="section" id="bibtex">
+    <div class="wrap">
+      <p class="kicker">Citation</p>
+      <h2 class="display">BibTeX</h2>
+      <!-- TODO(before publishing): venue, year and arXiv identifier. -->
+      <div class="bib">
+        <button class="copy" type="button" data-copy="bibtex-entry">Copy</button>
+<pre><code id="bibtex-entry">@misc{wang2026spoton,
+  title  = {SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot},
+  author = {Wang, Zi and Zhang, Bike and Xue, Haoru and Xiao, Wenli and Wang, Yen-Jen and Sastry, S. Shankar},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Shot viewer">
+  <button class="shelf-arrow lb-prev" type="button" aria-label="Previous shot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure class="lb-fig">
+    <video muted loop playsinline></video>
+    <figcaption>
+      <p class="lb-tag"></p>
+      <p class="lb-title"></p>
+      <p class="lb-detail"></p>
+    </figcaption>
+  </figure>
+  <button class="shelf-arrow lb-next" type="button" aria-label="Next shot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="lb-count"></p>
+  <button class="lb-close" type="button" aria-label="Close the viewer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>SpotOn · Precise Aiming and Striking with a Mobile Billiards Robot</p>
+    <p>All clips show the real robot at real speed. People and screens in the background are blurred.</p>
+  </div>
+</footer>
+
+<script src="assets/js/stroke-data.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
