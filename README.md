@@ -5,8 +5,8 @@ Static single-page site for *SpotOn: Precise Aiming and Striking with a Mobile B
 **Not published.** The repository is private, GitHub Pages is off, and the page carries
 `<meta name="robots" content="noindex, nofollow">` until publication.
 
-The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 51 images, and
-97 videos, 35 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
+The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 33 images, and
+43 videos, 20 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
 means serving this folder.
 
 ## Preview locally
@@ -34,8 +34,8 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 | Section | Content |
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
-| Abstract | The paper's abstract, its Figure 1, and three headline numbers |
-| Shot gallery | 28 pots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a viewer that plays it together with the robot's head-camera and wrist-camera views |
+| Abstract | The paper's abstract and its Figure 1 |
+| Shot gallery | 10 representative shots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a viewer that plays it together with the robot's head-camera and wrist-camera views |
 | Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height), the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, a kick shot, and failure cases |
 
@@ -69,6 +69,10 @@ views filmed in landscape), and 1:1 (top-down views).
 Seven top-down clips were filmed under the ceiling light and looked hazy; their contrast is restored with a per-channel
 black-point correction, with no other change.
 
+The gallery is a selection, not every filmed pot: the two called shots among fifteen balls, the kick shot, a stop and
+a follow shot, and five benchmark pots (one per pocket and camera viewpoint, the hardest layout first, with a
+30° and a straight shot so that the three cut angles appear).
+
 To add a shot to the gallery, copy one `<figure class="shot">` in `index.html`, point `data-src`, `data-poster`, and
 the link's `href` at the new files, `data-head` and `data-wrist` at the robot's two views, set `--ar` to width /
 height, fill in the caption (the `data-title` and `data-detail` attributes are the viewer's text), and update the
@@ -77,5 +81,6 @@ carry `--fx` (percent of its width): the part of the picture a narrow screen kee
 
 The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
 darker shade of the same hue (`#1F7776`), and the benchmark grid uses the tints of the paper's benchmark table.
-All text is set in Times New Roman, like the paper and the labels of its figures, on one scale of sizes
-(`--t-1` to `--t-7` in `style.css`).
+All text is set in Times New Roman, like the paper and the labels of its figures, on one quiet scale of sizes
+(`--t-1` to `--t-7` in `style.css`; text at 18 px). Sections carry plain names (Abstract, Shot gallery, Method,
+Results).
