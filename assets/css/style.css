@@ -161,8 +161,8 @@ button { font: inherit; color: inherit; }
 .fig figcaption b, .note b { color: var(--ink-2); font-weight: 700; }
 .fig.wide { margin-top: clamp(18px, 2.4vw, 26px); }
 .fig.wide figcaption { max-width: var(--measure); }
-/* a picture on its own under a block: six columns wide, in the middle of the column */
-.fig.solo { max-width: calc((100% - var(--g)) / 2); margin: clamp(30px, 4vw, 44px) auto 0; }
+/* a picture on its own under a block: eight columns wide (the text measure), in the middle of the column */
+.fig.solo { max-width: var(--measure); margin: clamp(30px, 4vw, 44px) auto 0; }
 
 .facts { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--t-3); line-height: 1.35; color: var(--ink-2); }
@@ -405,7 +405,6 @@ button.cell::after { content: ''; position: absolute; right: 6px; top: 6px; bord
   .split > .stroke { max-width: 420px; justify-self: center; width: 100%; }
   #abstract .fig { max-width: 560px; justify-self: center; }
   #abstract .facts { margin-top: 0; }
-  .fig.solo { max-width: 560px; }
   .picker { --tmin: 64px; --gg: 22px; }
   .thumb { font-size: 12px; }
 }
