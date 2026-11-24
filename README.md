@@ -5,8 +5,8 @@ Static single-page site for *SpotOn: Precise Aiming and Striking with a Mobile B
 **Not published.** The repository is private, GitHub Pages is off, and the page carries
 `<meta name="robots" content="noindex, nofollow">` until publication.
 
-The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 46 images, and
-37 videos, 23 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
+The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 51 images, and
+97 videos, 35 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
 means serving this folder.
 
 ## Preview locally
@@ -21,7 +21,7 @@ Opening `index.html` directly from disk also works.
 ## Before publishing
 
 - [ ] Paper, arXiv, and code links (the three "soon" buttons in the hero)
-- [ ] BibTeX: venue, year, arXiv identifier
+- [ ] Citation: the page has no BibTeX section yet; add one when the paper has a venue or an arXiv identifier
 - [ ] Remove the `noindex, nofollow` robots meta tag
 - [ ] Add `og:url` and `og:image` with absolute URLs of the published site
 - [ ] Enable hosting, e.g. GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/`
@@ -35,10 +35,9 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract, its Figure 1, and three headline numbers |
-| Shot gallery | 28 pots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a larger viewer |
-| Method | The five skills, the pipeline and hardware figures, wrist checks before and after aiming, and an animated top view of one stroke with and without the learned correction |
+| Shot gallery | 28 pots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a viewer that plays it together with the robot's head-camera and wrist-camera views |
+| Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height), the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, a kick shot, and failure cases |
-| BibTeX | Citation with a copy button |
 
 Every number on the page is taken from the paper.
 
@@ -47,28 +46,36 @@ Every number on the page is taken from the paper.
 ```
 index.html                  the page (static; edit it directly)
 assets/css/style.css        styles
-assets/js/main.js           gallery and its viewer, synchronized clip trios, the stroke figure, navigation, BibTeX copy
+assets/js/main.js           gallery and its three-view viewer, the method walkthrough, synchronized clip trios, the stroke figure, navigation
 assets/js/stroke-data.js    tip paths of one simulated stroke with and without the correction (drawn by main.js)
-assets/fonts/               Inter and Instrument Serif (Latin subsets, WOFF2) with their SIL Open Font Licenses
-assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), two wrist-camera checks, posters
+assets/fonts/               Page Serif: the fallback for devices without Times New Roman (a subset of Liberation Serif, WOFF2), with its license
+assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), posters
+assets/img/walk/            stills of the method walkthrough: head-camera look, belief map, two wrist checks, posters
 assets/video/hero.mp4       the hero loop
-assets/video/gallery/       one clip per gallery shot
+assets/video/gallery/       per gallery shot: the phone clip, and the head-camera and wrist-camera clips of the same seconds (-head, -wrist)
+assets/video/walk/          clips of the method walkthrough: shot selection, the base drive and its map, the wrist camera while aiming
 assets/video/clips/         clips of the cue-ball-control trios and the two failure cases
 ```
 
 ## About the clips
 
-All clips are third-person phone videos of the real robot at real speed, without audio (H.264, 960 px high). Each is
-cropped to the table and the robot and trimmed to one stroke. People and screens in the background are blurred.
+The gallery and result clips are third-person phone videos of the real robot at real speed, without audio (H.264,
+960 px high). Each is cropped to the table and the robot and trimmed to one stroke. People and screens in the
+background are blurred. The head-camera (640 x 360) and wrist-camera (640 x 480) clips are the robot's own recordings
+of the same seconds, with the display grading of the paper's figures. Two walkthrough clips are sped up (the base
+drive 2x, the aiming 6x); the page marks them.
 The gallery clips come in three shapes, so that the row has one height: 3:5 (side views filmed upright), 3:2 (side
 views filmed in landscape), and 1:1 (top-down views).
 Seven top-down clips were filmed under the ceiling light and looked hazy; their contrast is restored with a per-channel
 black-point correction, with no other change.
 
 To add a shot to the gallery, copy one `<figure class="shot">` in `index.html`, point `data-src`, `data-poster`, and
-the link's `href` at the new files, set `--ar` to width / height, fill in the caption (the `data-title` and
-`data-detail` attributes are the viewer's text), and update the counts on the filter buttons. A landscape clip can
+the link's `href` at the new files, `data-head` and `data-wrist` at the robot's two views, set `--ar` to width /
+height, fill in the caption (the `data-title` and `data-detail` attributes are the viewer's text), and update the
+counts on the filter buttons. A landscape clip can
 carry `--fx` (percent of its width): the part of the picture a narrow screen keeps.
 
 The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
 darker shade of the same hue (`#1F7776`), and the benchmark grid uses the tints of the paper's benchmark table.
+All text is set in Times New Roman, like the paper and the labels of its figures, on one scale of sizes
+(`--t-1` to `--t-7` in `style.css`).

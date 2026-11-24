@@ -1,4 +1,5 @@
-// SpotOn project page: the shot gallery and its viewer, synchronized clip trios, the stroke-correction figure, small helpers.
+// SpotOn project page: the shot gallery and its three-view viewer, the method walkthrough, synchronized clip trios,
+// the stroke-correction figure, small helpers.
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +13,8 @@
   function gallery(root) {
     const track = $('.shelf-track', root), all = $$('.shot', track);
     const prevs = $$('.shelf-prev', root), nexts = $$('.shelf-next', root), bar = $('.shelf-bar i', root), count = $('.shelf-count', root);
-    const lb = $('.lightbox'), lv = $('video', lb), lfig = $('.lb-fig', lb);
+    const lb = $('.lightbox'), lfig = $('.lb-fig', lb);
+    const lv = $('.lb-main video', lb), cams = $$('.lb-side video', lb), views = [lv].concat(cams);
     const onScreen = new Set();
     let visible = all.slice(), li = -1, opener = null;
     const vid = (s) => $('video', s);
@@ -78,17 +80,32 @@
     };
     $$('.chip').forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter)));
 
-    // viewer
+    // viewer: the phone clip with the robot's head and wrist cameras, started together and restarted together
+    let token = 0;
+    const together = () => {
+      const mine = ++token;
+      const ready = (v) => v.readyState >= 3 ? Promise.resolve() : new Promise((r) => {
+        v.addEventListener('canplay', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 4000);
+      });
+      Promise.all(views.map(ready)).then(() => {
+        if (mine !== token || lb.hidden) return;
+        views.forEach((v) => { try { v.currentTime = 0; } catch (e) { /* not seekable yet */ } });
+        views.forEach(play);
+      });
+    };
     const show = (i) => {
       li = (i + visible.length) % visible.length;
       const s = visible[li], v = arm(s);
       lfig.style.setProperty('--ar', s.style.getPropertyValue('--ar'));
+      views.forEach((x) => x.pause());
+      views.forEach((x) => { x.preload = 'auto'; });
       lv.poster = v.poster || ''; lv.src = v.dataset.src;
+      cams[0].src = s.dataset.head; cams[1].src = s.dataset.wrist;
       $('.lb-tag', lb).textContent = s.dataset.tag;
       $('.lb-title', lb).textContent = s.dataset.title;
       $('.lb-detail', lb).textContent = s.dataset.detail;
       $('.lb-count', lb).textContent = (li + 1) + ' / ' + visible.length;
-      if (reduceMotion) lv.controls = true; else play(lv);
+      if (reduceMotion) views.forEach((x) => { x.controls = true; }); else together();
     };
     const open = (s) => {
       opener = document.activeElement;
@@ -98,7 +115,8 @@
       $('.lb-close', lb).focus();
     };
     const close = () => {
-      lb.hidden = true; lv.pause(); lv.removeAttribute('src'); lv.load();
+      token++; lb.hidden = true;
+      views.forEach((x) => { x.pause(); x.removeAttribute('src'); x.load(); });
       document.documentElement.style.overflow = '';
       if (!reduceMotion) onScreen.forEach(run);
       if (opener && opener.focus) opener.focus();
@@ -107,7 +125,8 @@
     $('.lb-close', lb).addEventListener('click', close);
     $('.lb-prev', lb).addEventListener('click', () => show(li - 1));
     $('.lb-next', lb).addEventListener('click', () => show(li + 1));
-    lv.addEventListener('click', () => { if (lv.paused) play(lv); else lv.pause(); });
+    lv.addEventListener('ended', () => { if (!lb.hidden) together(); });
+    $('.lb-main', lb).addEventListener('click', () => { if (lv.paused) views.forEach(play); else views.forEach((x) => x.pause()); });
     lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
     document.addEventListener('keydown', (e) => {
       if (lb.hidden) return;
@@ -127,6 +146,89 @@
   const gal = $('[data-gallery]');
   if (gal) gallery(gal);
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => window.spotonShow && window.spotonShow(b.dataset.goto)));
+
+  // ------------------------------------------------------- one shot through the five skills
+  // Tabs over five panels. The clips of the open step play together and repeat; the steps advance by themselves until
+  // the reader picks one. Nothing runs while the block is off screen.
+  function walk(root) {
+    const tabs = $$('.walk-tab', root), panels = $$('.walk-panel', root);
+    const count = $('.walk-count', root), auto = $('.walk-auto', root);
+    let cur = 0, timer = 0, autoOn = !reduceMotion, seen = false, token = 0;
+    if (!reduceMotion) root.setAttribute('data-live', '');
+    const clips = (p) => $$('video', p);
+    const rules = (p) => $$('.walk-rules li', p);
+    const begin = (p) => {
+      const mine = ++token, vs = clips(p);
+      rules(p).forEach((li) => li.classList.remove('is-in'));
+      if (!vs.length) return;
+      vs.forEach((v) => { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } });
+      const ready = (v) => v.readyState >= 3 ? Promise.resolve() : new Promise((r) => {
+        v.addEventListener('canplay', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 4000);
+      });
+      Promise.all(vs.map(ready)).then(() => {
+        if (mine !== token) return;
+        vs.forEach((v) => { try { v.currentTime = 0; } catch (e) { /* not seekable yet */ } });
+        vs.forEach(play);
+      });
+    };
+    const halt = (p) => { token++; clips(p).forEach((v) => v.pause()); };
+    const schedule = () => {
+      clearTimeout(timer);
+      tabs.forEach((t) => t.classList.remove('is-timed'));
+      if (!autoOn || !seen) return;
+      const t = tabs[cur], dur = parseFloat(panels[cur].dataset.dur) || 8;
+      t.style.setProperty('--dur', dur + 's');
+      void t.offsetWidth;                         // restart the fill of the tab's line
+      t.classList.add('is-timed');
+      timer = setTimeout(() => select(cur + 1, false), dur * 1000);
+    };
+    const setAuto = (on) => {
+      autoOn = on && !reduceMotion;
+      auto.setAttribute('aria-pressed', autoOn);
+      auto.setAttribute('aria-label', autoOn ? 'Pause the automatic walkthrough' : 'Play the five steps one after another');
+      $('span', auto).textContent = autoOn ? 'Playing all five' : 'Play all five';
+      schedule();
+    };
+    const select = (i, byReader) => {
+      i = (i + panels.length) % panels.length;
+      halt(panels[cur]);
+      cur = i;
+      tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-on', k === i); });
+      count.textContent = (i + 1) + ' / ' + panels.length;
+      if (byReader) setAuto(false);
+      if (seen && !reduceMotion) begin(panels[i]);
+      if (!byReader) schedule();
+    };
+    panels.forEach((p) => {
+      const vs = clips(p);
+      if (reduceMotion) { vs.forEach((v) => { v.controls = true; v.src = v.dataset.src; v.preload = 'metadata'; }); return; }
+      // the longest clip of a step restarts all of them
+      vs.forEach((v) => v.addEventListener('ended', () => { if (p === panels[cur] && vs.every((x) => x.ended || x.paused)) begin(p); }));
+      const lead = vs[0], list = rules(p);
+      if (lead && list.length) lead.addEventListener('timeupdate', () => list.forEach((li) => li.classList.toggle('is-in', lead.currentTime >= parseFloat(li.dataset.at))));
+    });
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(k, true));
+      t.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: panels.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault(); select(to, true); tabs[cur].focus();
+      });
+    });
+    $('.walk-prev', root).addEventListener('click', () => select(cur - 1, true));
+    $('.walk-next', root).addEventListener('click', () => select(cur + 1, true));
+    auto.addEventListener('click', () => setAuto(!autoOn));
+    setAuto(autoOn);
+    if (hasIO) {
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen) { if (!reduceMotion) begin(panels[cur]); schedule(); } else { halt(panels[cur]); clearTimeout(timer); tabs.forEach((t) => t.classList.remove('is-timed')); }
+      }, { threshold: 0.25 }).observe(root);
+    } else { seen = true; begin(panels[cur]); schedule(); }
+  }
+  const wk = $('[data-walk]');
+  if (wk) walk(wk);
 
   // -------------------------------------------- clips that play only while on screen
   const loops = $$('video[data-loop]');
@@ -162,7 +264,7 @@
     // px per metre; view box 1000 x 560: two rows, each with room above the planned line for its title and the cue
     const S = 8300, A0 = -0.106, UP = 126, RH = 262, YC = [130, 418], W = 1000, H = 560;
     const X = (a) => (a - A0) * S, R = D.R * S;
-    const VX = root.clientWidth < 560 ? 400 : 0;          // narrow screens: only the last 7 cm before the ball
+    const VX = root.clientWidth < 760 ? 400 : 0;          // beside the text and on narrow screens: only the last 7 cm before the ball
     svg.setAttribute('viewBox', `${VX} 0 ${W - VX} ${H}`);
     const SLOW = 20, HOLD = 3600;
     // the paper's palette: the accent for the corrected stroke, its rose for the error; text in the accent's dark shade
@@ -255,7 +357,7 @@
   const sd = $('#stroke-demo');
   if (sd && window.SPOTON_STROKE) strokeDemo(sd, window.SPOTON_STROKE);
 
-  // ------------------------------------------------------------------ navigation and BibTeX
+  // ------------------------------------------------------------------ navigation
   const links = new Map($$('.nav nav a').map((a) => [a.getAttribute('href').slice(1), a]));
   if (hasIO) {
     const spy = new IntersectionObserver((es) => es.forEach((e) => {
@@ -265,13 +367,4 @@
     }), { rootMargin: '-45% 0px -50% 0px' });
     links.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
-  $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
-    const node = document.getElementById(btn.dataset.copy);
-    try { await navigator.clipboard.writeText(node.innerText); btn.textContent = 'Copied'; }
-    catch (err) {
-      const r = document.createRange(); r.selectNodeContents(node);
-      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected';
-    }
-    setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
-  }));
 })();

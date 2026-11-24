@@ -1,4 +1,9 @@
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Page Serif (the four PageSerif-*.woff2 files in this folder) is a subset of Liberation Serif 2.1.5
+(https://github.com/liberationfonts), renamed as its license requires. It is the fallback for devices
+without Times New Roman, whose metrics it matches.
+
+Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
