@@ -228,20 +228,22 @@ button { font: inherit; color: inherit; }
    squares in one row. On narrow screens the row slides sideways (the stage keeps the shot on show in view). */
 .picker {
   --tg: 8px; --gg: 28px; --tmin: 52px;
+  /* the row's width that is not thumbnails (--k shots in --ng groups), for labels that scale with the thumbnails */
+  --fix: calc((var(--k) - var(--ng)) * var(--tg) + (var(--ng) - 1) * var(--gg));
   display: flex; gap: var(--gg); margin: clamp(14px, 1.8vw, 20px) -3px 0; padding: 3px; overflow-x: auto; scrollbar-width: none;
   overscroll-behavior-x: contain; container-type: inline-size;
 }
 .picker::-webkit-scrollbar { display: none; }
 .pick-group { flex: var(--n) 0 calc((var(--n) - 1) * var(--tg)); min-width: calc(var(--n) * var(--tmin) + (var(--n) - 1) * var(--tg)); }
 .pick-name {
-  margin: 0 0 9px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: clamp(12px, calc((100cqw - 176px) / 56), 14px); line-height: 1.2; white-space: nowrap;
+  margin: 0 0 9px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: clamp(12px, calc((100cqw - var(--fix)) / (var(--k) * 4.3)), 14px); line-height: 1.2; white-space: nowrap;
   color: var(--muted); transition: color .18s, border-color .18s;
 }
 .pick-group.is-on .pick-name { color: var(--ink); border-bottom-color: var(--accent); }
 .thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--tg); }
 .thumb {
   appearance: none; border: 0; background: none; padding: 0; width: 100%; cursor: pointer; display: grid; gap: 6px;
-  font-size: clamp(11.5px, calc((100cqw - 176px) / 61), 13px); line-height: 1.2; text-align: center; white-space: nowrap;
+  font-size: clamp(11.5px, calc((100cqw - var(--fix)) / (var(--k) * 4.7)), 13px); line-height: 1.2; text-align: center; white-space: nowrap;
   color: var(--muted); transition: color .18s;
 }
 .thumb img {
