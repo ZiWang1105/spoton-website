@@ -159,13 +159,16 @@
       (parent || svg).appendChild(e);
       return e;
     };
-    const S = 8300, A0 = -0.106, UP = 96, RH = 236, YC = [100, 360], W = 1000;      // px per metre; view box 1000 x 500
+    // px per metre; view box 1000 x 560: two rows, each with room above the planned line for its title and the cue
+    const S = 8300, A0 = -0.106, UP = 126, RH = 262, YC = [130, 418], W = 1000, H = 560;
     const X = (a) => (a - A0) * S, R = D.R * S;
     const VX = root.clientWidth < 560 ? 400 : 0;          // narrow screens: only the last 7 cm before the ball
-    if (VX) svg.setAttribute('viewBox', `${VX} 0 ${W - VX} 500`);
+    svg.setAttribute('viewBox', `${VX} 0 ${W - VX} ${H}`);
     const SLOW = 20, HOLD = 3600;
-    const COL = { ref: '#4C5563', cor: '#2450D3' }, NAME = { ref: 'Without correction', cor: 'With the learned correction' };
-    const BG = '#E1E9F8';          // a pale tint of the cloth
+    // the paper's palette: the accent for the corrected stroke, its rose for the error; text in the accent's dark shade
+    const COL = { ref: '#4C5563', cor: '#43AAA9' }, TXT = { ref: '#4C5563', cor: '#1F7776' }, ERR = '#DA6B7B';
+    const NAME = { ref: 'Without correction', cor: 'With the learned correction' };
+    const BG = '#EEF6F6';          // the pale table tint of the paper's figures
     const defs = el('defs', {});
     const wood = el('linearGradient', { id: 'sd-wood', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     [['0', '#E2C8A0'], ['.45', '#F3E4C9'], ['1', '#D2B285']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, wood));
@@ -177,13 +180,13 @@
       el('rect', { x: 0, y: yc - UP, width: W, height: RH, rx: 16 }, clip);
       el('rect', { x: 0, y: yc - UP, width: W, height: RH, rx: 16, fill: BG });
       const g = el('g', { 'clip-path': 'url(#sd-clip-' + k + ')' });
-      el('circle', { cx: X(D.R) + 5, cy: yc + 9, r: R, fill: '#1B3EA8', opacity: 0.16 }, g);
-      el('circle', { cx: X(D.R), cy: yc, r: R, fill: 'url(#sd-ball)', stroke: '#AEB6C4', 'stroke-width': 1.5 }, g);
+      el('circle', { cx: X(D.R) + 5, cy: yc + 9, r: R, fill: '#24272D', opacity: 0.11 }, g);
+      el('circle', { cx: X(D.R), cy: yc, r: R, fill: 'url(#sd-ball)', stroke: '#B4BABF', 'stroke-width': 1.5 }, g);
       const cue = el('g', {}, g);                    // drawn with its tip at the origin, moved every frame
       const tw = 0.0125 * S, x_t = -0.006 * S, x_f = x_t - 0.022 * S;
       el('path', { d: `M-1400 ${-0.0102 * S} L${x_f} ${-0.0064 * S} L${x_f} ${0.0064 * S} L-1400 ${0.0102 * S} Z`, fill: 'url(#sd-wood)', stroke: '#C4A27A', 'stroke-width': 1 }, cue);
       el('rect', { x: x_f, y: -tw / 2 - 0.5, width: x_t - x_f, height: tw + 1, fill: '#FBFAF6', stroke: '#D2CCBF', 'stroke-width': 1 }, cue);
-      el('path', { d: `M${x_t} ${-tw / 2} L${-0.0025 * S} ${-tw / 2} Q0 ${-tw / 2} 0 ${-tw / 4} L0 ${tw / 4} Q0 ${tw / 2} ${-0.0025 * S} ${tw / 2} L${x_t} ${tw / 2} Z`, fill: '#2C3F66' }, cue);
+      el('path', { d: `M${x_t} ${-tw / 2} L${-0.0025 * S} ${-tw / 2} Q0 ${-tw / 2} 0 ${-tw / 4} L0 ${tw / 4} Q0 ${tw / 2} ${-0.0025 * S} ${tw / 2} L${x_t} ${tw / 2} Z`, fill: '#39424A' }, cue);
       el('line', { x1: 0, y1: yc, x2: W, y2: yc, stroke: '#0E1013', 'stroke-width': 1.6, 'stroke-dasharray': '9 8', opacity: 0.55 }, g);
       const ghost = k === 'cor' ? el('polyline', { fill: 'none', stroke: COL.ref, 'stroke-width': 2.4, 'stroke-dasharray': '7 6', opacity: 0.8 }, g) : null;
       const arrows = k === 'cor' ? D.ticks.map((tk) => {
@@ -196,18 +199,18 @@
       el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9, class: 'halo' }, g);
       const trail = el('polyline', { fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
       const halo = $('.halo', g);
-      el('text', { x: VX + 20, y: yc - UP + (VX ? 36 : 30), 'font-size': VX ? 24 : 17, 'font-weight': 600, fill: COL[k] }).textContent = NAME[k];
+      el('text', { x: VX + 20, y: yc - UP + (VX ? 34 : 30), 'font-size': VX ? 22 : 17, 'font-weight': 600, fill: TXT[k] }).textContent = NAME[k];
       // read-out at contact
       const lat = P.lateral_mm, ya = yc - lat * 1e-3 * S, xa = X(D.R) - Math.sqrt(Math.max(R * R - (lat * 1e-3 * S) ** 2, 0));
       const out = el('g', { opacity: 0, style: 'transition:opacity .45s' });
       el('circle', { cx: xa, cy: ya, r: 6, fill: COL[k], stroke: '#fff', 'stroke-width': 2 }, out);
       const big = Math.abs(lat) >= 1.5, xb = xa - 0.017 * S;        // the gap is measured on the white ferrule
       if (big) {
-        el('path', { d: `M${xb - 8} ${yc} H${xb + 8} M${xb} ${yc} V${ya} M${xb - 8} ${ya} H${xb + 8}`, stroke: '#C2410C', 'stroke-width': 3, fill: 'none' }, out);
+        el('path', { d: `M${xb - 8} ${yc} H${xb + 8} M${xb} ${yc} V${ya} M${xb - 8} ${ya} H${xb + 8}`, stroke: ERR, 'stroke-width': 3, fill: 'none' }, out);
       }
       const ty = Math.min(yc - 18, ya - tw / 2 - 16);              // above the planned line and above the cue
       const t1 = el('text', { x: xa - 8, y: ty, 'font-size': VX ? 22 : 15.5, 'text-anchor': 'end', fill: '#3B414B' }, out);
-      const n1 = el('tspan', { 'font-size': VX ? 38 : 30, 'font-weight': 700, fill: big ? '#C2410C' : COL.cor }, t1);
+      const n1 = el('tspan', { 'font-size': VX ? 38 : 30, 'font-weight': 700, fill: big ? '#C9485D' : TXT.cor }, t1);
       n1.textContent = Math.abs(lat).toFixed(1) + ' mm';
       if (!VX) el('tspan', { dx: 9 }, t1).textContent = big ? (lat < 0 ? 'right of the planned line' : 'left of the planned line') : 'from the planned line';
       const pts = P.along.map((a, i) => X(a).toFixed(1) + ',' + (yc - P.left[i] * S).toFixed(1));

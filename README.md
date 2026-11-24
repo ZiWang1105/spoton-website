@@ -33,7 +33,7 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 | Abstract | The paper's abstract, its Figure 1, and three headline numbers |
 | Shot gallery | 28 pots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a larger viewer |
 | Method | The five skills, the pipeline and hardware figures, wrist checks before and after aiming, and an animated top view of one stroke with and without the learned correction |
-| Results | The 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, cue-ball control, a kick shot, and failure cases |
+| Results | Cue-ball control (left and right English, contact height), the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, a kick shot, and failure cases |
 | BibTeX | Citation with a copy button |
 
 Every number on the page is taken from the paper.
@@ -66,4 +66,5 @@ the link's `href` at the new files, set `--ar` to width / height, fill in the ca
 `data-detail` attributes are the viewer's text), and update the counts on the filter buttons. A landscape clip can
 carry `--fx` (percent of its width): the part of the picture a narrow screen keeps.
 
-The page is white throughout: no dark sections.
+The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
+darker shade of the same hue (`#1F7776`), and the benchmark grid uses the tints of the paper's benchmark table.

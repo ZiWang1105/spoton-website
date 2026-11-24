@@ -13,7 +13,7 @@
   <meta property="og:title" content="SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot">
   <meta property="og:description" content="A mobile billiards robot that plans, aims, and strikes its own shots.">
   <!-- TODO(before publishing): og:url and og:image (assets/img/posters/hero.webp) as absolute URLs of the published site. -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232450D3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2343AAA9'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/Inter.var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -276,7 +276,7 @@
         </div>
 
         <div class="stroke" id="stroke-demo">
-          <svg viewBox="0 0 1000 500" role="img"
+          <svg viewBox="0 0 1000 560" role="img"
                aria-label="Top view of one simulated stroke. Without correction the cue tip drifts and meets the cue ball 7.3 millimeters right of the planned line. With the learned correction it meets the ball 0.2 millimeters from the line."></svg>
           <div class="stroke-foot">
             <p>One held-out test stroke at 0.85&nbsp;m/s in our digital twin, seen from above at true scale and slowed 20×.
@@ -314,8 +314,36 @@
       <p class="kicker">Results</p>
       <h2 class="display">On the real robot</h2>
 
+      <!-- cue-ball control -->
+      <div class="block first" id="cue-ball-control">
+        <h3 class="title">Cue-ball control</h3>
+        <div class="split top s47">
+          <div class="prose">
+            <p><strong>Sidespin.</strong> Left and right English strike the cue ball off-center. Opposite sidespin
+              changes the direction of the rebound off the cushion; without sidespin, the ball comes straight back.</p>
+          </div>
+          <div class="trio" data-sync="english">
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-left-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-left-english.mp4" type="video/mp4"></video><figcaption>Left English</figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-straight.webp" style="--ar:0.6000"><source src="assets/video/clips/english-straight.mp4" type="video/mp4"></video><figcaption>No sidespin</figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-right-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-right-english.mp4" type="video/mp4"></video><figcaption>Right English</figcaption></figure>
+          </div>
+        </div>
+        <div class="split top s47 gap-top">
+          <div class="prose">
+            <p><strong>Contact height.</strong> High and near-center contact follow the object ball into the pocket.
+              With low contact, the cue ball comes to rest about 5.5&nbsp;cm from its position at ball–ball contact.</p>
+            <p>The contact heights are encoder estimates relative to the cue-ball center (<i>r</i>: ball radius).</p>
+          </div>
+          <div class="trio" data-sync="vertical">
+            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-high.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-high.mp4" type="video/mp4"></video><figcaption>High contact<small>+0.31<i>r</i> · follows</small></figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-centre.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-centre.mp4" type="video/mp4"></video><figcaption>Center contact<small>+0.04<i>r</i> · follows</small></figcaption></figure>
+            <figure><video  muted playsinline preload="none" width="588" height="960" poster="assets/img/posters/vertical-low.webp" style="--ar:0.6125"><source src="assets/video/clips/vertical-low.mp4" type="video/mp4"></video><figcaption>Low contact<small>−0.52<i>r</i> · stops</small></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
       <!-- benchmark -->
-      <div class="block first" id="benchmark">
+      <div class="block" id="benchmark">
         <div class="split top">
           <div class="prose">
             <h3 class="title">35 layouts, five shots each</h3>
@@ -361,7 +389,7 @@
           <p>On the simulated benchmark, the median cue-heading and lateral contact errors decrease by 39.8% and 25.0%.</p>
         </div>
         <div>
-          <div class="cmp-legend" aria-hidden="true"><span><i style="background:#A4ACB8"></i>Head-only aiming</span><span><i style="background:var(--blue)"></i>Coarse-to-fine aiming</span></div>
+          <div class="cmp-legend" aria-hidden="true"><span><i style="background:#AEB4BA"></i>Head-only aiming</span><span><i style="background:var(--accent)"></i>Coarse-to-fine aiming</span></div>
           <div class="cmp" role="img" aria-label="Pot rates, head-only versus coarse-to-fine aiming. Real robot, five layouts: 16 of 25 versus 25 of 25. Simulated benchmark: 66 of 105 versus 82 of 105. Changed physics: 64 of 105 versus 75 of 105. Harder layouts: 13 of 36 versus 19 of 36.">
             <div class="cmp-row"><p class="cmp-label">Real robot<small>five layouts, five shots each</small></p>
               <div class="cmp-bars"><div class="bar a" style="--v:64%" title="Head-only: 16 of 25"><i></i><span>64.0% · 16/25</span></div><div class="bar b" style="--v:100%" title="Coarse-to-fine: 25 of 25"><i></i><span>100% · 25/25</span></div></div></div>
@@ -373,34 +401,6 @@
               <div class="cmp-bars"><div class="bar a" style="--v:36.1%" title="Head-only: 13 of 36"><i></i><span>36.1% · 13/36</span></div><div class="bar b" style="--v:52.8%" title="Coarse-to-fine: 19 of 36"><i></i><span>52.8% · 19/36</span></div></div></div>
           </div>
           <p class="note">Pot rate, head-only against coarse-to-fine aiming.</p>
-        </div>
-      </div>
-
-      <!-- cue-ball control -->
-      <div class="block" id="cue-ball-control">
-        <h3 class="title">Cue-ball control</h3>
-        <div class="split top s47">
-          <div class="prose">
-            <p><strong>Sidespin.</strong> Left and right English strike the cue ball off-center. Opposite sidespin
-              changes the direction of the rebound off the cushion; without sidespin, the ball comes straight back.</p>
-          </div>
-          <div class="trio" data-sync="english">
-            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-left-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-left-english.mp4" type="video/mp4"></video><figcaption>Left English</figcaption></figure>
-            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-straight.webp" style="--ar:0.6000"><source src="assets/video/clips/english-straight.mp4" type="video/mp4"></video><figcaption>No sidespin</figcaption></figure>
-            <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-right-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-right-english.mp4" type="video/mp4"></video><figcaption>Right English</figcaption></figure>
-          </div>
-        </div>
-        <div class="split top s47 gap-top">
-          <div class="prose">
-            <p><strong>Contact height.</strong> High and near-center contact follow the object ball into the pocket.
-              With low contact, the cue ball comes to rest about 5.5&nbsp;cm from its position at ball–ball contact.</p>
-            <p>The contact heights are encoder estimates relative to the cue-ball center (<i>r</i>: ball radius).</p>
-          </div>
-          <div class="trio" data-sync="vertical">
-            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-high.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-high.mp4" type="video/mp4"></video><figcaption>High contact<small>+0.31<i>r</i> · follows</small></figcaption></figure>
-            <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-centre.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-centre.mp4" type="video/mp4"></video><figcaption>Center contact<small>+0.04<i>r</i> · follows</small></figcaption></figure>
-            <figure><video  muted playsinline preload="none" width="588" height="960" poster="assets/img/posters/vertical-low.webp" style="--ar:0.6125"><source src="assets/video/clips/vertical-low.mp4" type="video/mp4"></video><figcaption>Low contact<small>−0.52<i>r</i> · stops</small></figcaption></figure>
-          </div>
         </div>
       </div>
 
