@@ -1,5 +1,5 @@
-// SpotOn project page: the shot gallery and its three-view viewer, the method walkthrough, synchronized clip trios,
-// the stroke-correction figure, small helpers.
+// SpotOn project page: the shot gallery (one shot in three synchronized views), the method walkthrough, synchronized
+// clip groups, the stroke-correction figure, the contents menu.
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -9,142 +9,70 @@
   const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
 
   // ------------------------------------------------------------------ shot gallery
-  // A shelf of clips of equal height: the ones on screen play; the arrows page through it; a click opens the viewer.
-  function gallery(root) {
-    const track = $('.shelf-track', root), all = $$('.shot', track);
-    const prevs = $$('.shelf-prev', root), nexts = $$('.shelf-next', root), bar = $('.shelf-bar i', root), count = $('.shelf-count', root);
-    const lb = $('.lightbox'), lfig = $('.lb-fig', lb);
-    const lv = $('.lb-main video', lb), cams = $$('.lb-side video', lb), views = [lv].concat(cams);
-    const onScreen = new Set();
-    let visible = all.slice(), li = -1, opener = null;
-    const vid = (s) => $('video', s);
-    const arm = (s) => { const v = vid(s); if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } return v; };
-    const edge = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft, w = track.clientWidth;
-      prevs.forEach((b) => { b.disabled = x < 4; }); nexts.forEach((b) => { b.disabled = x > max - 4; });
-      bar.style.width = (100 * Math.min(1, w / track.scrollWidth)).toFixed(2) + '%';
-      bar.style.left = (100 * x / track.scrollWidth).toFixed(2) + '%';
-      bar.parentNode.style.visibility = max > 4 ? 'visible' : 'hidden';
-      // the clips whose middle is on screen, as "3–7 of 28"
-      const seen = visible.map((s, i) => [s.offsetLeft + s.offsetWidth / 2 - x, i]).filter(([m]) => m > 0 && m < w).map(([, i]) => i + 1);
-      const n = visible.length;
-      count.textContent = !seen.length || seen.length >= n ? n + (n === 1 ? ' shot' : ' shots')
-        : (seen[0] === seen[seen.length - 1] ? seen[0] : seen[0] + '\u2013' + seen[seen.length - 1]) + ' of ' + n;
-    };
-    const page = (dir) => {
-      const x = track.scrollLeft, w = track.clientWidth, e = edge();
-      let target;
-      if (dir > 0) {                      // bring the first clip cut by the right edge to the left edge
-        const i = visible.findIndex((s) => s.offsetLeft + s.offsetWidth > x + w - e + 1);
-        target = i < 0 ? track.scrollWidth : visible[i].offsetLeft - e;
-        if (i >= 0 && target <= x + 1) target = visible[i + 1] ? visible[i + 1].offsetLeft - e : track.scrollWidth;
-      } else {                            // one view back, aligned on a clip
-        const i = visible.findIndex((s) => s.offsetLeft - e >= x - (w - 2 * e) - 1);
-        target = i < 0 ? 0 : visible[i].offsetLeft - e;
-        if (target >= x - 1) { const j = visible.findIndex((s) => s.offsetLeft - e >= x - 1); target = j > 0 ? visible[j - 1].offsetLeft - e : 0; }
-      }
-      track.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
-    };
-    let raf = 0;
-    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-    prevs.forEach((b) => b.addEventListener('click', () => page(-1)));
-    nexts.forEach((b) => b.addEventListener('click', () => page(1)));
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); page(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); page(1); }
-    });
-    if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
-
-    // playback: only the clips that are on screen, and none while the viewer is open
-    const run = (s) => { const v = arm(s); if (!v.src) v.src = v.dataset.src; play(v); };
-    if (hasIO) {
-      const near = new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { arm(e.target); o.unobserve(e.target); } }), { rootMargin: '500px 900px' });
-      all.forEach((s) => near.observe(s));
-      if (!reduceMotion) {
-        const io = new IntersectionObserver((es) => es.forEach((e) => {
-          if (e.isIntersecting) { onScreen.add(e.target); if (lb.hidden) run(e.target); } else { onScreen.delete(e.target); vid(e.target).pause(); }
-        }), { threshold: 0.55 });
-        all.forEach((s) => io.observe(s));
-      }
-    } else all.forEach(arm);
-
-    // category filter
-    const filter = (name) => {
-      $$('.chip').forEach((c) => { const on = c.dataset.filter === name; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
-      all.forEach((s) => { s.hidden = !(name === 'all' || s.dataset.group === name); });
-      visible = all.filter((s) => !s.hidden);
-      track.scrollTo({ left: 0, behavior: 'auto' });
-      update();
-    };
-    $$('.chip').forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter)));
-
-    // viewer: the phone clip with the robot's head and wrist cameras, started together and restarted together
-    let token = 0;
+  // One shot on the stage in three views (phone, head camera, wrist camera), started together. The shots follow one
+  // another by themselves until the reader picks one; a picked shot repeats. Nothing plays while the stage is off screen.
+  function stage(root) {
+    const sec = root.closest('section'), thumbs = $$('.thumb', sec), box = $('.views3', root);
+    const main = $('.cam-main video', root), cams = $$('.cam-side video', root), views = [main].concat(cams);
+    let cur = -1, auto = !reduceMotion, seen = false, token = 0, loaded = false;
     const together = () => {
       const mine = ++token;
       const ready = (v) => v.readyState >= 3 ? Promise.resolve() : new Promise((r) => {
         v.addEventListener('canplay', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 4000);
       });
       Promise.all(views.map(ready)).then(() => {
-        if (mine !== token || lb.hidden) return;
+        if (mine !== token || !seen) return;
         views.forEach((v) => { try { v.currentTime = 0; } catch (e) { /* not seekable yet */ } });
         views.forEach(play);
       });
     };
-    const show = (i) => {
-      li = (i + visible.length) % visible.length;
-      const s = visible[li], v = arm(s);
-      lfig.style.setProperty('--ar', s.style.getPropertyValue('--ar'));
-      views.forEach((x) => x.pause());
-      views.forEach((x) => { x.preload = 'auto'; });
-      lv.poster = v.poster || ''; lv.src = v.dataset.src;
-      cams[0].src = s.dataset.head; cams[1].src = s.dataset.wrist;
-      $('.lb-tag', lb).textContent = s.dataset.tag;
-      $('.lb-title', lb).textContent = s.dataset.title;
-      $('.lb-detail', lb).textContent = s.dataset.detail;
-      $('.lb-count', lb).textContent = (li + 1) + ' / ' + visible.length;
-      if (reduceMotion) views.forEach((x) => { x.controls = true; }); else together();
+    const load = () => {
+      const t = thumbs[cur];
+      views.forEach((v) => { v.pause(); v.preload = 'auto'; });
+      main.src = t.dataset.src; cams[0].src = t.dataset.head; cams[1].src = t.dataset.wrist;
+      loaded = true;
     };
-    const open = (s) => {
-      opener = document.activeElement;
-      onScreen.forEach((c) => vid(c).pause());
-      lb.hidden = false; document.documentElement.style.overflow = 'hidden';
-      show(visible.indexOf(s));
-      $('.lb-close', lb).focus();
+    const show = (i, byReader) => {
+      i = (i + thumbs.length) % thumbs.length;
+      if (byReader) auto = false;
+      cur = i;
+      const t = thumbs[i];
+      thumbs.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.setAttribute('aria-pressed', k === i); });
+      box.style.setProperty('--ar', t.style.getPropertyValue('--ar'));
+      main.poster = t.dataset.poster;
+      $('.stage-tag', sec).textContent = t.dataset.tag;
+      $('.stage-title', sec).textContent = t.dataset.title;
+      $('.stage-detail', sec).textContent = t.dataset.detail;
+      loaded = false;
+      if (reduceMotion) { load(); views.forEach((v) => { v.controls = true; }); } else if (seen) { load(); together(); }
     };
-    const close = () => {
-      token++; lb.hidden = true;
-      views.forEach((x) => { x.pause(); x.removeAttribute('src'); x.load(); });
-      document.documentElement.style.overflow = '';
-      if (!reduceMotion) onScreen.forEach(run);
-      if (opener && opener.focus) opener.focus();
-    };
-    all.forEach((s) => $('.shot-media', s).addEventListener('click', (e) => { e.preventDefault(); open(s); }));
-    $('.lb-close', lb).addEventListener('click', close);
-    $('.lb-prev', lb).addEventListener('click', () => show(li - 1));
-    $('.lb-next', lb).addEventListener('click', () => show(li + 1));
-    lv.addEventListener('ended', () => { if (!lb.hidden) together(); });
-    $('.lb-main', lb).addEventListener('click', () => { if (lv.paused) views.forEach(play); else views.forEach((x) => x.pause()); });
-    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-    document.addEventListener('keydown', (e) => {
-      if (lb.hidden) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(li - 1);
-      if (e.key === 'ArrowRight') show(li + 1);
+    main.addEventListener('ended', () => { if (!seen) return; if (auto) show(cur + 1, false); else together(); });
+    thumbs.forEach((t, k) => t.addEventListener('click', () => show(k, true)));
+    $('.stage-prev', root).addEventListener('click', () => show(cur - 1, true));
+    $('.stage-next', root).addEventListener('click', () => show(cur + 1, true));
+    $('.cam-main', root).addEventListener('click', () => { if (main.paused) views.forEach(play); else views.forEach((v) => v.pause()); });
+    sec.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
     });
-    update();
-
+    show(0, false);
+    if (hasIO) {
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (reduceMotion) return;
+        if (seen) { if (!loaded) load(); together(); } else { token++; views.forEach((v) => v.pause()); }
+      }, { threshold: 0.3 }).observe(root);
+    } else { seen = true; load(); together(); }
     // open one shot from elsewhere on the page (the benchmark grid)
     window.spotonShow = (id) => {
-      if (!visible.some((s) => s.dataset.id === id)) filter('all');
-      const s = visible.find((c) => c.dataset.id === id);
-      if (s) open(s);
+      const k = thumbs.findIndex((t) => t.dataset.id === id);
+      if (k < 0) return;
+      show(k, true);
+      root.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     };
   }
   const gal = $('[data-gallery]');
-  if (gal) gallery(gal);
+  if (gal) stage(gal);
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => window.spotonShow && window.spotonShow(b.dataset.goto)));
 
   // ------------------------------------------------------- one shot through the five skills
@@ -357,14 +285,23 @@
   const sd = $('#stroke-demo');
   if (sd && window.SPOTON_STROKE) strokeDemo(sd, window.SPOTON_STROKE);
 
-  // ------------------------------------------------------------------ navigation
-  const links = new Map($$('.nav nav a').map((a) => [a.getAttribute('href').slice(1), a]));
-  if (hasIO) {
-    const spy = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting || !links.has(e.target.id)) return;
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      links.get(e.target.id).setAttribute('aria-current', 'true');
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
-  }
+  // ------------------------------------------------------------------ contents menu and top bar
+  // The entry of the section or block at the reading height is marked; in the menu, so is the section around a block.
+  const links = $$('.toc a[href^="#"]:not(.toc-brand), .nav nav a');
+  const targets = Array.from(new Set(links.map((a) => a.getAttribute('href').slice(1)))).map((id) => document.getElementById(id)).filter(Boolean);
+  let spyRaf = 0;
+  const mark = () => {
+    const y = window.innerHeight * 0.3;
+    let act = null, top = -Infinity;
+    targets.forEach((t) => { const r = t.getBoundingClientRect().top; if (r <= y && r > top) { top = r; act = t; } });
+    links.forEach((a) => {
+      if (act && a.getAttribute('href') === '#' + act.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.classList.remove('is-in');
+    });
+    const sec = act && act.closest('section[id]');
+    if (sec && sec !== act) links.forEach((a) => { if (a.getAttribute('href') === '#' + sec.id) { a.classList.add('is-in'); if (a.closest('.nav')) a.setAttribute('aria-current', 'true'); } });
+  };
+  window.addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf = requestAnimationFrame(mark); }, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
 })();

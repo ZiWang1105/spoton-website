@@ -35,9 +35,9 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
-| Shot gallery | 10 representative shots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a viewer that plays it together with the robot's head-camera and wrist-camera views |
+| Shot gallery | 10 representative shots on the real robot. One shot plays at a time in three synchronized views (third-person, head camera, wrist camera), every shot at the same height; a row of thumbnails, the arrows, and the arrow keys choose it, and the shots follow one another by themselves until one is picked |
 | Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
-| Results | Cue-ball control (left and right English, contact height), a kick shot around a blocking ball, the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, and failure cases |
+| Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), coarse-to-fine against head-only aiming, and failure cases |
 
 Every number on the page is taken from the paper.
 
@@ -46,7 +46,7 @@ Every number on the page is taken from the paper.
 ```
 index.html                  the page (static; edit it directly)
 assets/css/style.css        styles
-assets/js/main.js           gallery and its three-view viewer, the method walkthrough, synchronized clip trios, the stroke figure, navigation
+assets/js/main.js           the gallery stage, the method walkthrough, synchronized clip groups, the stroke figure, the contents menu
 assets/js/stroke-data.js    tip paths of one simulated stroke with and without the correction (drawn by main.js)
 assets/fonts/               Page Serif: the fallback for devices without Times New Roman (a subset of Liberation Serif, WOFF2), with its license
 assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), posters
@@ -73,13 +73,13 @@ The gallery is a selection, not every filmed pot: the two called shots among fif
 a follow shot, and five benchmark pots (one per pocket and camera viewpoint, the hardest layout first, with a
 30° and a straight shot so that the three cut angles appear).
 
-To add a shot to the gallery, copy one `<figure class="shot">` in `index.html`, point `data-src`, `data-poster`, and
-the link's `href` at the new files, `data-head` and `data-wrist` at the robot's two views, set `--ar` to width /
-height, fill in the caption (the `data-title` and `data-detail` attributes are the viewer's text), and update the
-counts on the filter buttons. A landscape clip can
-carry `--fx` (percent of its width): the part of the picture a narrow screen keeps.
+To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` in `index.html`, point `data-src` and
+`data-poster` (and the thumbnail's `src`) at the new files, `data-head` and `data-wrist` at the robot's two views, set
+`--ar` to the phone clip's width / height, and fill in `data-tag`, `data-title`, `data-detail`, and the short label. A landscape clip can
+carry `--fx` (percent of its width): the part of the picture its square thumbnail shows.
 
-The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
+On wide screens a contents menu stays on the left and marks the section being read; narrower screens get a top bar
+instead. The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
 darker shade of the same hue (`#1F7776`), and the benchmark grid uses the tints of the paper's benchmark table.
 All text is set in Times New Roman, like the paper and the labels of its figures, on one quiet scale of sizes
 (`--t-1` to `--t-7` in `style.css`; text at 18 px). Sections carry plain names (Abstract, Shot gallery, Method,
