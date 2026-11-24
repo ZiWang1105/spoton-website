@@ -62,8 +62,9 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------- type */
 .display { font-weight: 400; font-size: var(--t-7); line-height: 1.15; letter-spacing: -0.012em; margin: 0 0 clamp(18px, 2.2vw, 26px); }
 .title { font-weight: 400; font-size: var(--t-6); line-height: 1.2; letter-spacing: -0.004em; margin: 0 0 12px; text-wrap: balance; }
-.text { color: var(--ink-2); max-width: var(--measure); margin: 0 0 0.85em; }
-.text, .prose p { text-wrap: pretty; }
+.text { color: var(--ink-2); margin: 0 0 0.85em; }
+/* paragraphs are justified: both of their edges lie on the edges of the column (or of the column of a split) */
+.text, .prose p { text-align: justify; text-wrap: pretty; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
 .text strong, .prose strong { color: var(--ink); font-weight: 700; }
 .prose p { color: var(--ink-2); }
 .prose > :last-child { margin-bottom: 0; }
@@ -157,10 +158,13 @@ button { font: inherit; color: inherit; }
 .fig { margin: 0; }
 .fig img { width: 100%; height: auto; }
 .fig a { display: block; cursor: zoom-in; }
-.fig figcaption, .note { font-size: var(--t-2); line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+/* captions as in the paper: as wide as their picture and justified; a caption of one line sits in the middle */
+.fig figcaption, .note, .wf figcaption {
+  width: fit-content; max-width: 100%; margin-inline: auto; text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 4;
+}
+.fig figcaption, .note { font-size: var(--t-2); line-height: 1.5; color: var(--muted); margin-top: 10px; margin-bottom: 0; }
 .fig figcaption b, .note b { color: var(--ink-2); font-weight: 700; }
 .fig.wide { margin-top: clamp(18px, 2.4vw, 26px); }
-.fig.wide figcaption { max-width: var(--measure); }
 /* a picture on its own under a block: eight columns wide (the text measure), in the middle of the column */
 .fig.solo { max-width: var(--measure); margin: clamp(30px, 4vw, 44px) auto 0; }
 
@@ -333,7 +337,7 @@ button { font: inherit; color: inherit; }
 .stroke { border: 1px solid var(--line); border-radius: 14px; background: #FBFBFA; padding: clamp(10px, 1.4vw, 16px); }
 .stroke > svg { width: 100%; height: auto; font-family: var(--font); }
 .stroke-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
-.stroke-foot p { margin: 0; font-size: var(--t-2); line-height: 1.45; color: var(--muted); flex: 1 1 18em; }
+.stroke-foot p { margin: 0; font-size: var(--t-2); line-height: 1.45; color: var(--muted); flex: 1 1 18em; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 
 /* ---------------------------------------------------------------- results */
 .bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-top: clamp(24px, 3vw, 36px); }
