@@ -35,7 +35,7 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
-| Shot gallery | 13 representative shots on the real robot. One shot plays at a time in three synchronized views (third-person, head camera, wrist camera), every shot at the same height; one row of thumbnails (it slides sideways on narrow screens), the arrows, and the arrow keys choose it, and the shots follow one another by themselves until one is picked |
+| Shot gallery | 13 representative shots on the real robot in five groups (fifteen balls, benchmark, cut shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked |
 | Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), coarse-to-fine against head-only aiming, and failure cases |
 
@@ -64,8 +64,9 @@ The gallery and result clips are third-person phone videos of the real robot at 
 background are blurred. The head-camera (640 x 360) and wrist-camera (640 x 480) clips are the robot's own recordings
 of the same seconds, with the display grading of the paper's figures. Two walkthrough clips are sped up (the base
 drive 2x, the aiming 6x); the page marks them.
-The gallery clips come in three shapes, so that the row has one height: 3:5 (side views filmed upright), 3:2 (side
-views filmed in landscape), and 1:1 (top-down views).
+The gallery clips come in three shapes: 3:5 (side views filmed upright), 3:2 (side views filmed in landscape), and 1:1
+(top-down views). The stage has one height for all of them; a 3:2 shot spans the column, the narrower shapes sit in
+its middle. The wrist-camera clip (4:3) is shown cropped to 16:9, the size of the head-camera clip.
 Seven top-down clips were filmed under the ceiling light and looked hazy; their contrast is restored with a per-channel
 black-point correction, with no other change.
 
@@ -74,12 +75,20 @@ a follow shot, five benchmark pots (one per pocket and camera viewpoint, the har
 30° and a straight shot so that the three cut angles appear), and three cut shots filmed outside the benchmark
 (`cut-corner-close`, `cut-corner-wide`, `cut-middle`: a close-up at the corner pocket, a wide view of robot and
 table, and a view across the table). For these three, the cut angle, the cue travel, and the object ball's distance
-from the pocket are computed from the robot's own ball map of that shot, not from a set layout.
+from the pocket are computed from the robot's own ball map of that shot, not from a set layout. Two of them
+(`cut-corner-wide`, `cut-middle`) come from an edited export with a more saturated rendering than the phone originals
+of the other clips; their colors are matched to the others.
 
-To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` in `index.html`, point `data-src` and
-`data-poster` (and the thumbnail's `src`) at the new files, `data-head` and `data-wrist` at the robot's two views, set
-`--ar` to the phone clip's width / height, and fill in `data-tag`, `data-title`, `data-detail`, and the short label. A landscape clip can
-carry `--fx` (percent of its width): the part of the picture its square thumbnail shows.
+To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` into the group it belongs to (a
+`<div class="pick-group">` in `index.html`) and raise that group's `--n` by one; point `data-src` and `data-poster`
+(and the thumbnail's `src`) at the new files, `data-head` and `data-wrist` at the robot's two views, set `--ar` to the
+phone clip's width / height, and fill in `data-title`, `data-detail`, and the short label. A landscape clip can carry
+`--fx` (percent of its width): the part of the picture its square thumbnail shows.
+
+Layout: one content column (1056 px) in the middle of the page, with the contents menu in its left margin. Every block
+either spans the column or is centred in it. Split blocks use a 12-column grid with a 24 px gutter (7 + 5, 6 + 6,
+8 + 4, and rows of three or two equal tiles), so their inner edges fall on the same lines down the page; pictures and
+clips that sit side by side always have the same size. The variables are at the top of `style.css`.
 
 On wide screens a contents menu stays on the left and marks the section being read; narrower screens get a top bar
 instead. The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a

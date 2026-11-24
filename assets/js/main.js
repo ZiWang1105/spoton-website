@@ -12,11 +12,11 @@
   // One shot on the stage in three views (phone, head camera, wrist camera), started together. The shots follow one
   // another by themselves until the reader picks one; a picked shot repeats. Nothing plays while the stage is off screen.
   function stage(root) {
-    const sec = root.closest('section'), thumbs = $$('.thumb', sec), box = $('.views3', root);
+    const sec = root.closest('section'), thumbs = $$('.thumb', sec), groups = $$('.pick-group', sec), box = $('.views3', root);
     const main = $('.cam-main video', root), cams = $$('.cam-side video', root), views = [main].concat(cams);
     let cur = -1, auto = !reduceMotion, seen = false, token = 0, loaded = false;
     // the thumbnail row slides sideways when it is wider than the page: keep the shot on show in the middle of it
-    const strip = $('.thumbs', sec);
+    const strip = $('.picker', sec);
     const reveal = (t, smooth) => {
       if (strip.scrollWidth <= strip.clientWidth + 1) return;
       const s = strip.getBoundingClientRect(), r = t.getBoundingClientRect();
@@ -45,10 +45,11 @@
       cur = i;
       const t = thumbs[i];
       thumbs.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.setAttribute('aria-pressed', k === i); });
+      const group = t.closest('.pick-group');
+      groups.forEach((g) => g.classList.toggle('is-on', g === group));
       reveal(t, seen);
       box.style.setProperty('--ar', t.style.getPropertyValue('--ar'));
       main.poster = t.dataset.poster;
-      $('.stage-tag', sec).textContent = t.dataset.tag;
       $('.stage-title', sec).textContent = t.dataset.title;
       $('.stage-detail', sec).textContent = t.dataset.detail;
       loaded = false;
@@ -56,8 +57,8 @@
     };
     main.addEventListener('ended', () => { if (!seen) return; if (auto) show(cur + 1, false); else together(); });
     thumbs.forEach((t, k) => t.addEventListener('click', () => show(k, true)));
-    $('.stage-prev', root).addEventListener('click', () => show(cur - 1, true));
-    $('.stage-next', root).addEventListener('click', () => show(cur + 1, true));
+    $('.stage-prev', sec).addEventListener('click', () => show(cur - 1, true));
+    $('.stage-next', sec).addEventListener('click', () => show(cur + 1, true));
     $('.cam-main', root).addEventListener('click', () => { if (main.paused) views.forEach(play); else views.forEach((v) => v.pause()); });
     sec.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }

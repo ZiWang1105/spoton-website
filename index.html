@@ -71,22 +71,22 @@
         <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
         <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
       </div>
+      <figure class="hero-media">
+        <video autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="assets/img/posters/hero.webp"
+               aria-label="The robot pots ball 15 into the middle pocket and ball 3 into a corner pocket, among fifteen balls.">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <figcaption>Two called shots among fifteen balls: ball 15 into the middle pocket, then ball 3 into the corner. Real robot, real time.</figcaption>
+      </figure>
     </div>
-    <figure class="hero-media">
-      <video autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="assets/img/posters/hero.webp"
-             aria-label="The robot pots ball 15 into the middle pocket and ball 3 into a corner pocket, among fifteen balls.">
-        <source src="assets/video/hero.mp4" type="video/mp4">
-      </video>
-      <figcaption>Two called shots among fifteen balls: ball 15 into the middle pocket, then ball 3 into the corner. Real robot, real time.</figcaption>
-    </figure>
   </section>
 
   <!-- =============================================================== abstract -->
   <section class="section" id="abstract">
     <div class="wrap">
       <h2 class="display">Abstract</h2>
-      <div class="abstract-grid">
-        <div class="prose">
+      <div class="split stretch">
+        <div class="prose c7">
           <p>Billiards robots must translate visual observations into precise cue–ball contact, where small cue-position
             or direction errors can turn a pot into a miss. Achieving this precision with onboard cameras and an
             arm-mounted cue requires correcting errors in both aiming and execution. Depth uncertainty can bias the
@@ -104,7 +104,7 @@
             correction reduces 95th-percentile lateral contact error by <strong>71.7%</strong> at 0.85&nbsp;m/s relative
             to tracking the same reference motion without correction.</p>
         </div>
-        <figure class="fig">
+        <figure class="fig c5">
           <a href="assets/img/fig_teaser.webp" target="_blank" rel="noopener">
             <img src="assets/img/fig_teaser.webp" width="1400" height="1067" loading="lazy"
                  alt="Simulated shot: with ideal aim the object ball reaches the pocket; a 1 mm tip offset or a 1 degree heading error sends it into the cushion.">
@@ -126,10 +126,9 @@
   <section class="section" id="gallery">
     <div class="wrap">
       <h2 class="display">Shot gallery</h2>
-      <p class="lead">13 representative shots on the real robot, each a single stroke at real speed. Every shot plays
-        in three synchronized views: from outside, from the robot's head camera, and from its wrist camera.</p>
+      <p class="text">13 representative shots on the real robot, each a single stroke at real speed. Every shot plays
+        in three synchronized views: third-person, head camera, and wrist camera.</p>
       <div class="stage" data-gallery>
-        <button class="round stage-prev" type="button" aria-label="Previous shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="views3" style="--ar:1.5">
           <div class="cam cam-main"><video muted playsinline aria-label="Third-person view of the shot"></video><span>Third-person view</span></div>
           <div class="cam-side">
@@ -137,28 +136,55 @@
             <div class="cam"><video muted playsinline aria-label="The same shot from the wrist camera"></video><span>Wrist camera</span></div>
           </div>
         </div>
+      </div>
+      <div class="stage-bar">
+        <button class="round stage-prev" type="button" aria-label="Previous shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="stage-cap" aria-live="polite">
+          <p class="stage-title"></p>
+          <p class="stage-detail"></p>
+        </div>
         <button class="round stage-next" type="button" aria-label="Next shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <div class="stage-cap" aria-live="polite">
-        <p class="stage-tag"></p>
-        <p class="stage-title"></p>
-        <p class="stage-detail"></p>
+      <div class="picker" role="group" aria-label="Choose a shot">
+        <div class="pick-group is-on" style="--n:2">
+          <p class="pick-name">Fifteen balls</p>
+          <ol class="thumbs" aria-label="Fifteen balls">
+            <li><button class="thumb is-on" type="button" data-id="ball15-s" data-title="Ball 15 into the middle pocket" data-detail="Called shot among fifteen balls" data-src="assets/video/gallery/ball15-s.mp4" data-head="assets/video/gallery/ball15-s-head.mp4" data-wrist="assets/video/gallery/ball15-s-wrist.mp4" data-poster="assets/img/posters/ball15-s.webp" style="--ar:1.5000;--fx:55%" aria-pressed="true" aria-label="Ball 15 into the middle pocket. Called shot among fifteen balls"><img src="assets/img/posters/ball15-s.webp" alt="" width="1440" height="960" loading="lazy"><span>Ball 15</span></button></li>
+            <li><button class="thumb" type="button" data-id="ball3-se" data-title="Ball 3 into the corner pocket" data-detail="Called shot among fifteen balls" data-src="assets/video/gallery/ball3-se.mp4" data-head="assets/video/gallery/ball3-se-head.mp4" data-wrist="assets/video/gallery/ball3-se-wrist.mp4" data-poster="assets/img/posters/ball3-se.webp" style="--ar:1.5000;--fx:100%" aria-pressed="false" aria-label="Ball 3 into the corner pocket. Called shot among fifteen balls"><img src="assets/img/posters/ball3-se.webp" alt="" width="1440" height="960" loading="lazy"><span>Ball 3</span></button></li>
+          </ol>
+        </div>
+        <div class="pick-group" style="--n:5">
+          <p class="pick-name">Benchmark</p>
+          <ol class="thumbs" aria-label="Benchmark">
+            <li><button class="thumb" type="button" data-id="r1-nw-c45-q45-o30-s3" data-title="Left corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5" data-src="assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4" data-head="assets/video/gallery/r1-nw-c45-q45-o30-s3-head.mp4" data-wrist="assets/video/gallery/r1-nw-c45-q45-o30-s3-wrist.mp4" data-poster="assets/img/posters/r1-nw-c45-q45-o30-s3.webp" style="--ar:1.0000" aria-pressed="false" aria-label="Left corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5"><img src="assets/img/posters/r1-nw-c45-q45-o30-s3.webp" alt="" width="960" height="960" loading="lazy"><span>Left 45°</span></button></li>
+            <li><button class="thumb" type="button" data-id="r1-n-c45-q45-o30-s1" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5" data-src="assets/video/gallery/r1-n-c45-q45-o30-s1.mp4" data-head="assets/video/gallery/r1-n-c45-q45-o30-s1-head.mp4" data-wrist="assets/video/gallery/r1-n-c45-q45-o30-s1-wrist.mp4" data-poster="assets/img/posters/r1-n-c45-q45-o30-s1.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Middle pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5"><img src="assets/img/posters/r1-n-c45-q45-o30-s1.webp" alt="" width="576" height="960" loading="lazy"><span>Middle 45°</span></button></li>
+            <li><button class="thumb" type="button" data-id="r1-n-c30-q45-o30-s2" data-title="Middle pocket · 30° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-n-c30-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-n-c30-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-n-c30-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-n-c30-q45-o30-s2.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Middle pocket · 30° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-n-c30-q45-o30-s2.webp" alt="" width="576" height="960" loading="lazy"><span>Middle 30°</span></button></li>
+            <li><button class="thumb" type="button" data-id="r1-ne-c45-q45-o30-s2" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-ne-c45-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-ne-c45-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-ne-c45-q45-o30-s2.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Right corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-ne-c45-q45-o30-s2.webp" alt="" width="576" height="960" loading="lazy"><span>Right 45°</span></button></li>
+            <li><button class="thumb" type="button" data-id="r1-ne-c00-q45-o30-s2" data-title="Right corner pocket · 0° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-ne-c00-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-ne-c00-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-ne-c00-q45-o30-s2.webp" style="--ar:1.0000" aria-pressed="false" aria-label="Right corner pocket · 0° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-ne-c00-q45-o30-s2.webp" alt="" width="960" height="960" loading="lazy"><span>Right 0°</span></button></li>
+          </ol>
+        </div>
+        <div class="pick-group" style="--n:3">
+          <p class="pick-name">Cut shots</p>
+          <ol class="thumbs" aria-label="Cut shots">
+            <li><button class="thumb" type="button" data-id="cut-corner-close" data-title="Corner pocket · 40° cut" data-detail="Cue travel 27 cm · object 24 cm from the jaw" data-src="assets/video/gallery/cut-corner-close.mp4" data-head="assets/video/gallery/cut-corner-close-head.mp4" data-wrist="assets/video/gallery/cut-corner-close-wrist.mp4" data-poster="assets/img/posters/cut-corner-close.webp" style="--ar:1.5000;--fx:78%" aria-pressed="false" aria-label="Corner pocket · 40° cut. Cue travel 27 cm · object 24 cm from the jaw"><img src="assets/img/posters/cut-corner-close.webp" alt="" width="1440" height="960" loading="lazy"><span>Corner 40°</span></button></li>
+            <li><button class="thumb" type="button" data-id="cut-corner-wide" data-title="Corner pocket · 17° cut" data-detail="Cue travel 26 cm · object 28 cm from the jaw" data-src="assets/video/gallery/cut-corner-wide.mp4" data-head="assets/video/gallery/cut-corner-wide-head.mp4" data-wrist="assets/video/gallery/cut-corner-wide-wrist.mp4" data-poster="assets/img/posters/cut-corner-wide.webp" style="--ar:1.4989;--fx:30%" aria-pressed="false" aria-label="Corner pocket · 17° cut. Cue travel 26 cm · object 28 cm from the jaw"><img src="assets/img/posters/cut-corner-wide.webp" alt="" width="1334" height="890" loading="lazy"><span>Corner 17°</span></button></li>
+            <li><button class="thumb" type="button" data-id="cut-middle" data-title="Middle pocket · 31° cut" data-detail="Cue travel 17 cm · object 23 cm from the jaw" data-src="assets/video/gallery/cut-middle.mp4" data-head="assets/video/gallery/cut-middle-head.mp4" data-wrist="assets/video/gallery/cut-middle-wrist.mp4" data-poster="assets/img/posters/cut-middle.webp" style="--ar:1.5000;--fx:38%" aria-pressed="false" aria-label="Middle pocket · 31° cut. Cue travel 17 cm · object 23 cm from the jaw"><img src="assets/img/posters/cut-middle.webp" alt="" width="1350" height="900" loading="lazy"><span>Middle 31°</span></button></li>
+          </ol>
+        </div>
+        <div class="pick-group" style="--n:2">
+          <p class="pick-name">Cue-ball control</p>
+          <ol class="thumbs" aria-label="Cue-ball control">
+            <li><button class="thumb" type="button" data-id="low" data-title="Stop shot" data-detail="Low contact: the cue ball stops after the collision" data-src="assets/video/gallery/low.mp4" data-head="assets/video/gallery/low-head.mp4" data-wrist="assets/video/gallery/low-wrist.mp4" data-poster="assets/img/posters/low.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Stop shot. Low contact: the cue ball stops after the collision"><img src="assets/img/posters/low.webp" alt="" width="576" height="960" loading="lazy"><span>Stop</span></button></li>
+            <li><button class="thumb" type="button" data-id="high" data-title="Follow shot" data-detail="High contact: the cue ball rolls on after the object ball" data-src="assets/video/gallery/high.mp4" data-head="assets/video/gallery/high-head.mp4" data-wrist="assets/video/gallery/high-wrist.mp4" data-poster="assets/img/posters/high.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Follow shot. High contact: the cue ball rolls on after the object ball"><img src="assets/img/posters/high.webp" alt="" width="576" height="960" loading="lazy"><span>Follow</span></button></li>
+          </ol>
+        </div>
+        <div class="pick-group" style="--n:1">
+          <p class="pick-name">Kick shot</p>
+          <ol class="thumbs" aria-label="Kick shot">
+            <li><button class="thumb" type="button" data-id="kick" data-title="Kick shot into the middle pocket" data-detail="Off the cushion, around a blocking ball" data-src="assets/video/gallery/kick.mp4" data-head="assets/video/gallery/kick-head.mp4" data-wrist="assets/video/gallery/kick-wrist.mp4" data-poster="assets/img/posters/kick.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Kick shot into the middle pocket. Off the cushion, around a blocking ball"><img src="assets/img/posters/kick.webp" alt="" width="576" height="960" loading="lazy"><span>Kick</span></button></li>
+          </ol>
+        </div>
       </div>
-      <ol class="thumbs" aria-label="Choose a shot">
-        <li><button class="thumb is-on" type="button" data-id="ball15-s" data-tag="Fifteen balls" data-title="Ball 15 into the middle pocket" data-detail="Called shot among fifteen balls" data-src="assets/video/gallery/ball15-s.mp4" data-head="assets/video/gallery/ball15-s-head.mp4" data-wrist="assets/video/gallery/ball15-s-wrist.mp4" data-poster="assets/img/posters/ball15-s.webp" style="--ar:1.5000;--fx:55%" aria-pressed="true" aria-label="Ball 15 into the middle pocket. Called shot among fifteen balls"><img src="assets/img/posters/ball15-s.webp" alt="" width="1440" height="960" loading="lazy"><span>Ball 15</span></button></li>
-        <li><button class="thumb" type="button" data-id="cut-corner-close" data-tag="Cut shot" data-title="Corner pocket · 40° cut" data-detail="Cue travel 27 cm · object 24 cm from the jaw" data-src="assets/video/gallery/cut-corner-close.mp4" data-head="assets/video/gallery/cut-corner-close-head.mp4" data-wrist="assets/video/gallery/cut-corner-close-wrist.mp4" data-poster="assets/img/posters/cut-corner-close.webp" style="--ar:1.5000;--fx:78%" aria-pressed="false" aria-label="Corner pocket · 40° cut. Cue travel 27 cm · object 24 cm from the jaw"><img src="assets/img/posters/cut-corner-close.webp" alt="" width="1440" height="960" loading="lazy"><span>Corner 40°</span></button></li>
-        <li><button class="thumb" type="button" data-id="r1-n-c45-q45-o30-s1" data-tag="Benchmark" data-title="Middle pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5" data-src="assets/video/gallery/r1-n-c45-q45-o30-s1.mp4" data-head="assets/video/gallery/r1-n-c45-q45-o30-s1-head.mp4" data-wrist="assets/video/gallery/r1-n-c45-q45-o30-s1-wrist.mp4" data-poster="assets/img/posters/r1-n-c45-q45-o30-s1.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Middle pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 1 of 5"><img src="assets/img/posters/r1-n-c45-q45-o30-s1.webp" alt="" width="576" height="960" loading="lazy"><span>Middle 45°</span></button></li>
-        <li><button class="thumb" type="button" data-id="kick" data-tag="Kick shot" data-title="Kick shot into the middle pocket" data-detail="Off the cushion, around a blocking ball" data-src="assets/video/gallery/kick.mp4" data-head="assets/video/gallery/kick-head.mp4" data-wrist="assets/video/gallery/kick-wrist.mp4" data-poster="assets/img/posters/kick.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Kick shot into the middle pocket. Off the cushion, around a blocking ball"><img src="assets/img/posters/kick.webp" alt="" width="576" height="960" loading="lazy"><span>Kick</span></button></li>
-        <li><button class="thumb" type="button" data-id="r1-nw-c45-q45-o30-s3" data-tag="Benchmark" data-title="Left corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5" data-src="assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4" data-head="assets/video/gallery/r1-nw-c45-q45-o30-s3-head.mp4" data-wrist="assets/video/gallery/r1-nw-c45-q45-o30-s3-wrist.mp4" data-poster="assets/img/posters/r1-nw-c45-q45-o30-s3.webp" style="--ar:1.0000" aria-pressed="false" aria-label="Left corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 3 of 5"><img src="assets/img/posters/r1-nw-c45-q45-o30-s3.webp" alt="" width="960" height="960" loading="lazy"><span>Left 45°</span></button></li>
-        <li><button class="thumb" type="button" data-id="cut-corner-wide" data-tag="Cut shot" data-title="Corner pocket · 17° cut" data-detail="Cue travel 26 cm · object 28 cm from the jaw" data-src="assets/video/gallery/cut-corner-wide.mp4" data-head="assets/video/gallery/cut-corner-wide-head.mp4" data-wrist="assets/video/gallery/cut-corner-wide-wrist.mp4" data-poster="assets/img/posters/cut-corner-wide.webp" style="--ar:1.4989;--fx:30%" aria-pressed="false" aria-label="Corner pocket · 17° cut. Cue travel 26 cm · object 28 cm from the jaw"><img src="assets/img/posters/cut-corner-wide.webp" alt="" width="1334" height="890" loading="lazy"><span>Corner 17°</span></button></li>
-        <li><button class="thumb" type="button" data-id="ball3-se" data-tag="Fifteen balls" data-title="Ball 3 into the corner pocket" data-detail="Called shot among fifteen balls" data-src="assets/video/gallery/ball3-se.mp4" data-head="assets/video/gallery/ball3-se-head.mp4" data-wrist="assets/video/gallery/ball3-se-wrist.mp4" data-poster="assets/img/posters/ball3-se.webp" style="--ar:1.5000;--fx:100%" aria-pressed="false" aria-label="Ball 3 into the corner pocket. Called shot among fifteen balls"><img src="assets/img/posters/ball3-se.webp" alt="" width="1440" height="960" loading="lazy"><span>Ball 3</span></button></li>
-        <li><button class="thumb" type="button" data-id="r1-ne-c45-q45-o30-s2" data-tag="Benchmark" data-title="Right corner pocket · 45° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-ne-c45-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-ne-c45-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-ne-c45-q45-o30-s2.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Right corner pocket · 45° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-ne-c45-q45-o30-s2.webp" alt="" width="576" height="960" loading="lazy"><span>Right 45°</span></button></li>
-        <li><button class="thumb" type="button" data-id="low" data-tag="Cue-ball control" data-title="Stop shot" data-detail="Low contact: the cue ball stops after the collision" data-src="assets/video/gallery/low.mp4" data-head="assets/video/gallery/low-head.mp4" data-wrist="assets/video/gallery/low-wrist.mp4" data-poster="assets/img/posters/low.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Stop shot. Low contact: the cue ball stops after the collision"><img src="assets/img/posters/low.webp" alt="" width="576" height="960" loading="lazy"><span>Stop</span></button></li>
-        <li><button class="thumb" type="button" data-id="cut-middle" data-tag="Cut shot" data-title="Middle pocket · 31° cut" data-detail="Cue travel 17 cm · object 23 cm from the jaw" data-src="assets/video/gallery/cut-middle.mp4" data-head="assets/video/gallery/cut-middle-head.mp4" data-wrist="assets/video/gallery/cut-middle-wrist.mp4" data-poster="assets/img/posters/cut-middle.webp" style="--ar:1.5000;--fx:38%" aria-pressed="false" aria-label="Middle pocket · 31° cut. Cue travel 17 cm · object 23 cm from the jaw"><img src="assets/img/posters/cut-middle.webp" alt="" width="1350" height="900" loading="lazy"><span>Middle 31°</span></button></li>
-        <li><button class="thumb" type="button" data-id="r1-ne-c00-q45-o30-s2" data-tag="Benchmark" data-title="Right corner pocket · 0° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-ne-c00-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-ne-c00-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-ne-c00-q45-o30-s2.webp" style="--ar:1.0000" aria-pressed="false" aria-label="Right corner pocket · 0° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-ne-c00-q45-o30-s2.webp" alt="" width="960" height="960" loading="lazy"><span>Right 0°</span></button></li>
-        <li><button class="thumb" type="button" data-id="high" data-tag="Cue-ball control" data-title="Follow shot" data-detail="High contact: the cue ball rolls on after the object ball" data-src="assets/video/gallery/high.mp4" data-head="assets/video/gallery/high-head.mp4" data-wrist="assets/video/gallery/high-wrist.mp4" data-poster="assets/img/posters/high.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Follow shot. High contact: the cue ball rolls on after the object ball"><img src="assets/img/posters/high.webp" alt="" width="576" height="960" loading="lazy"><span>Follow</span></button></li>
-        <li><button class="thumb" type="button" data-id="r1-n-c30-q45-o30-s2" data-tag="Benchmark" data-title="Middle pocket · 30° cut" data-detail="Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5" data-src="assets/video/gallery/r1-n-c30-q45-o30-s2.mp4" data-head="assets/video/gallery/r1-n-c30-q45-o30-s2-head.mp4" data-wrist="assets/video/gallery/r1-n-c30-q45-o30-s2-wrist.mp4" data-poster="assets/img/posters/r1-n-c30-q45-o30-s2.webp" style="--ar:0.6000" aria-pressed="false" aria-label="Middle pocket · 30° cut. Cue travel 45 cm · object 30 cm from the jaw · shot 2 of 5"><img src="assets/img/posters/r1-n-c30-q45-o30-s2.webp" alt="" width="576" height="960" loading="lazy"><span>Middle 30°</span></button></li>
-      </ol>
     </div>
   </section>
 
@@ -168,30 +194,39 @@
       <h2 class="display">Method</h2>
 
       <!-- hardware -->
-      <div class="block first split" id="hardware">
-        <div class="prose">
-          <h3 class="title">A mobile robot with a custom cue mount</h3>
-          <p>SpotOn uses a MAVER-X4 steerable-wheel base, a vertical lift, and Archer X7 7-DoF arms. A head-mounted
-            ZED&nbsp;2i observes the table, and a wrist RealSense D435i measures the cue relative to the balls.</p>
-          <p>Our custom 3D-printed mount rigidly attaches the cue and the wrist camera to the arm. A seat fixes the
-            cue's insertion depth, while a split clamp constrains lateral play and rotation of the tapered shaft. The
-            camera bracket places the RGB lens beside the shaft with the cue tip in view, so the cue tip and axis are
-            calibrated directly in the camera frame, and visible shaft edges update the cue's lateral position in
-            every image.</p>
+      <div class="block" id="hardware">
+        <h3 class="title">A mobile robot with a custom cue mount</h3>
+        <div class="split">
+          <div class="prose c6">
+            <p>SpotOn uses a MAVER-X4 steerable-wheel base, a vertical lift, and Archer X7 7-DoF arms. A head-mounted
+              ZED&nbsp;2i observes the table, and a wrist RealSense D435i measures the cue relative to the balls.</p>
+            <p>Our custom 3D-printed mount rigidly attaches the cue and the wrist camera to the arm. A seat fixes the
+              cue's insertion depth, while a split clamp constrains lateral play and rotation of the tapered shaft. The
+              camera bracket places the RGB lens beside the shaft with the cue tip in view, so the cue tip and axis are
+              calibrated directly in the camera frame, and visible shaft edges update the cue's lateral position in
+              every image.</p>
+            <ul class="facts">
+              <li><span>Base</span><b>MAVER-X4, steerable wheels</b></li>
+              <li><span>Lift</span><b>vertical, 1 DoF</b></li>
+              <li><span>Arms</span><b>Archer X7, 7 DoF</b></li>
+              <li><span>Head camera</span><b>ZED 2i</b></li>
+              <li><span>Wrist camera</span><b>RealSense D435i</b></li>
+            </ul>
+          </div>
+          <figure class="fig c6">
+            <a href="assets/img/fig_hardware.webp" target="_blank" rel="noopener">
+              <img src="assets/img/fig_hardware.webp" width="1400" height="1340" loading="lazy"
+                   alt="The robot with its base, lift, arms and head camera, and a close-up of the cue mount with split clamp, rigid wrist attachment, and wrist camera.">
+            </a>
+            <figcaption><b>Mobile platform and custom cue–camera mount.</b> The camera's RGB view includes the cue tip.</figcaption>
+          </figure>
         </div>
-        <figure class="fig">
-          <a href="assets/img/fig_hardware.webp" target="_blank" rel="noopener">
-            <img src="assets/img/fig_hardware.webp" width="1400" height="1340" loading="lazy"
-                 alt="The robot with its base, lift, arms and head camera, and a close-up of the cue mount with split clamp, rigid wrist attachment, and wrist camera.">
-          </a>
-          <figcaption><b>Mobile platform and custom cue–camera mount.</b> The camera's RGB view includes the cue tip.</figcaption>
-        </figure>
       </div>
 
       <!-- pipeline -->
       <div class="block" id="skills">
         <h3 class="title">Five skills in a closed loop</h3>
-        <p class="lead">An agent schedules perception, shot planning, navigation, coarse-to-fine aiming, and striking,
+        <p class="text">An agent schedules perception, shot planning, navigation, coarse-to-fine aiming, and striking,
           using their returned observations and outcomes. New observations after every shot close the loop, so the
           robot can look again, replan, or retry.</p>
         <figure class="fig wide">
@@ -208,30 +243,30 @@
       <!-- one shot through the five skills -->
       <div class="block" id="walkthrough">
         <h3 class="title">One shot, step by step</h3>
-        <p class="lead">Ball 15 into the middle pocket, called among fifteen balls. Every image, clip, and number below
+        <p class="text">Ball 15 into the middle pocket, called among fifteen balls. Every image, clip, and number below
           comes from this one shot on the real robot.</p>
         <div class="walk" data-walk>
           <div class="walk-tabs" role="tablist" aria-label="The five skills on one shot"><button class="walk-tab is-on" type="button" role="tab" id="walk-tab-1" aria-controls="walk-panel-1" aria-selected="true"><b>1</b><span>Perception</span><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-2" aria-controls="walk-panel-2" aria-selected="false" tabindex="-1"><b>2</b><span>Shot planning</span><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-3" aria-controls="walk-panel-3" aria-selected="false" tabindex="-1"><b>3</b><span>Navigation</span><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-4" aria-controls="walk-panel-4" aria-selected="false" tabindex="-1"><b>4</b><span>Coarse-to-fine aiming</span><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-5" aria-controls="walk-panel-5" aria-selected="false" tabindex="-1"><b>5</b><span>Striking</span><i></i></button></div>
           <div class="walk-stage">
         <div class="walk-panel is-on" role="tabpanel" id="walk-panel-1" aria-labelledby="walk-tab-1" data-dur="7">
           <div class="walk-media"><div class="walk-row" style="--sum:3.482;--n:2"><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><img src="assets/img/walk/head.webp" width="1280" height="720" loading="lazy" alt="The head camera's view of the table with fifteen balls and the cue ball."><svg class="rings" viewBox="0 0 1280 720" aria-hidden="true"><g class="ring" style="--i:0"><circle cx="393.0" cy="176.4" r="16.9" class="halo"/><circle cx="393.0" cy="176.4" r="14.9" class="line"/></g><g class="ring" style="--i:1"><circle cx="409.2" cy="357.5" r="24.1" class="halo"/><circle cx="409.2" cy="357.5" r="22.1" class="line"/></g><g class="ring" style="--i:2"><circle cx="483.7" cy="256.9" r="20.7" class="halo"/><circle cx="483.7" cy="256.9" r="18.7" class="line"/></g><g class="ring" style="--i:3"><circle cx="527.2" cy="166.8" r="17.2" class="halo"/><circle cx="527.2" cy="166.8" r="15.2" class="line"/></g><g class="ring" style="--i:4"><circle cx="557.5" cy="212.3" r="19.2" class="halo"/><circle cx="557.5" cy="212.3" r="17.2" class="line"/></g><g class="ring is-target" style="--i:5"><circle cx="643.1" cy="174.7" r="17.8" class="halo"/><circle cx="643.1" cy="174.7" r="15.8" class="line"/></g><g class="ring" style="--i:6"><circle cx="659.9" cy="251.9" r="21.1" class="halo"/><circle cx="659.9" cy="251.9" r="19.1" class="line"/></g><g class="ring" style="--i:7"><circle cx="716.0" cy="236.2" r="20.4" class="halo"/><circle cx="716.0" cy="236.2" r="18.4" class="line"/></g><g class="ring" style="--i:8"><circle cx="737.2" cy="211.7" r="19.3" class="halo"/><circle cx="737.2" cy="211.7" r="17.3" class="line"/></g><g class="ring" style="--i:9"><circle cx="885.6" cy="314.5" r="22.6" class="halo"/><circle cx="885.6" cy="314.5" r="20.6" class="line"/></g><g class="ring" style="--i:10"><circle cx="911.2" cy="249.4" r="19.9" class="halo"/><circle cx="911.2" cy="249.4" r="17.9" class="line"/></g><g class="ring" style="--i:11"><circle cx="915.1" cy="177.1" r="17.0" class="halo"/><circle cx="915.1" cy="177.1" r="15.0" class="line"/></g><g class="ring" style="--i:12"><circle cx="922.3" cy="221.5" r="18.7" class="halo"/><circle cx="922.3" cy="221.5" r="16.7" class="line"/></g><g class="ring" style="--i:13"><circle cx="973.2" cy="175.9" r="16.6" class="halo"/><circle cx="973.2" cy="175.9" r="14.6" class="line"/></g><g class="ring" style="--i:14"><circle cx="1114.2" cy="282.9" r="19.2" class="halo"/><circle cx="1114.2" cy="282.9" r="17.2" class="line"/></g><g class="ring" style="--i:15"><circle cx="1176.8" cy="249.0" r="17.5" class="halo"/><circle cx="1176.8" cy="249.0" r="15.5" class="line"/></g><text class="ring-tag is-target" x="643" y="145" text-anchor="middle" style="--i:16">Ball 15</text><text class="ring-tag" x="660" y="309" text-anchor="middle" style="--i:16">Cue ball</text></svg></div><figcaption><b>Head camera</b> 16 detections; the called ball in purple</figcaption></figure><figure class="wf" style="--ar:1.7045"><div class="wf-frame"><img src="assets/img/walk/belief.webp" width="1200" height="704" loading="lazy" alt="Top view of the table with every ball at its estimated position."></div><figcaption><b>Belief map</b> every ball placed on the table, seen from the robot's side</figcaption></figure></div></div>
-          <div class="walk-text"><div class="prose"><h4>1. Perception</h4><p>Head RGB-D images become table-relative ball centers and identities: the robot's belief map. AprilTags on the rails give the table pose, and a calibrated scale map compensates depth bias.</p></div><ul class="facts"><li><span>Balls detected and identified</span><b>16</b></li><li><span>Called shot</span><b>ball 15, middle pocket</b></li></ul></div>
+          <div class="walk-text split"><div class="prose c7"><h4>1. Perception</h4><p>Head RGB-D images become table-relative ball centers and identities: the robot's belief map. AprilTags on the rails give the table pose, and a calibrated scale map compensates depth bias.</p></div><ul class="facts c5"><li><span>Balls detected and identified</span><b>16</b></li><li><span>Called shot</span><b>ball 15, middle pocket</b></li></ul></div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-2" aria-labelledby="walk-tab-2" data-dur="10.0" hidden>
           <div class="walk-media"><div class="walk-row has-list" style="--sum:1.705;--n:1"><figure class="wf" style="--ar:1.7045"><div class="wf-frame"><video muted playsinline preload="none" width="1200" height="704" poster="assets/img/walk/plan.webp" data-src="assets/video/walk/plan.mp4" aria-label="The planner draws every candidate pot on the belief map, discards the infeasible ones, and keeps ball 15 into the middle pocket."></video></div><figcaption><b>Belief map</b> candidate pots, then the selected shot with its ghost ball and predicted cue-ball path</figcaption></figure><ol class="walk-rules"><li class="k-all" data-at="0.17"><i></i>67 candidate pots</li><li class="k-no" data-at="1.71"><i></i>51 rejected: the cut is too thin</li><li class="k-no" data-at="2.22"><i></i>13 rejected: another ball is in the path</li><li class="k-ok" data-at="3.59"><i></i>3 feasible, ranked by aim tolerance</li><li class="k-sel" data-at="4.78"><i></i>Selected: ball 15 into the middle pocket</li></ol></div></div>
-          <div class="walk-text"><div class="prose"><h4>2. Shot planning</h4><p>From the belief map and the pocket geometry, planning selects a ball–pocket pair, a cue direction and speed, and a base stance that permits the complete stroke.</p></div><ul class="facts"><li><span>Candidate pots on this table</span><b>67</b></li><li><span>Feasible</span><b>3</b></li><li><span>Aim tolerance of the selected pot</span><b>1.09°</b></li></ul></div>
+          <div class="walk-text split"><div class="prose c7"><h4>2. Shot planning</h4><p>From the belief map and the pocket geometry, planning selects a ball–pocket pair, a cue direction and speed, and a base stance that permits the complete stroke.</p></div><ul class="facts c5"><li><span>Candidate pots on this table</span><b>67</b></li><li><span>Feasible</span><b>3</b></li><li><span>Aim tolerance of the selected pot</span><b>1.09°</b></li></ul></div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-3" aria-labelledby="walk-tab-3" data-dur="9.7" hidden>
           <div class="walk-media"><div class="walk-row" style="--sum:2.453;--n:2"><figure class="wf" style="--ar:1.5556"><div class="wf-frame"><video muted playsinline preload="none" width="1120" height="720" poster="assets/img/walk/nav.webp" data-src="assets/video/walk/nav.mp4" aria-label="The robot drives a short distance to its stance at the table."></video></div><figcaption><b>Third-person view</b> 2× speed</figcaption></figure><figure class="wf" style="--ar:0.8972"><div class="wf-frame"><video muted playsinline preload="none" width="646" height="720" poster="assets/img/walk/nav_map.webp" data-src="assets/video/walk/nav_map.mp4" aria-label="Top view: the base moves onto the planned stance beside the table."></video></div><figcaption><b>Base drive</b> robot log: the base and its planned stance</figcaption></figure></div></div>
-          <div class="walk-text"><div class="prose"><h4>3. Navigation</h4><p>With the cue raised, the base follows a collision-free path to the stance on four independently steerable wheels, using AprilTag and odometry feedback.</p></div><ul class="facts"><li><span>Path on this shot</span><b>11 cm</b></li><li><span>Final position error</span><b>3.6 mm</b></li><li><span>Heading error</span><b>0.26°</b></li></ul></div>
+          <div class="walk-text split"><div class="prose c7"><h4>3. Navigation</h4><p>With the cue raised, the base follows a collision-free path to the stance on four independently steerable wheels, using AprilTag and odometry feedback.</p></div><ul class="facts c5"><li><span>Path on this shot</span><b>11 cm</b></li><li><span>Final position error</span><b>3.6 mm</b></li><li><span>Heading error</span><b>0.26°</b></li></ul></div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-4" aria-labelledby="walk-tab-4" data-dur="13.97" hidden>
           <div class="walk-media"><div class="walk-row" style="--sum:4;--n:3"><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="480" poster="assets/img/walk/aim_wrist.webp" data-src="assets/video/walk/aim_wrist.mp4" aria-label="The wrist camera looks along the cue while the base and the arm correct its placement."></video></div><figcaption><b>Wrist camera</b> 6× speed</figcaption></figure><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><img src="assets/img/walk/check_first.webp" width="960" height="720" loading="lazy" alt="First wrist check: the dashed cue line passes 15.3 millimeters left of the cue-ball center."><svg class="chk" viewBox="0 0 960 720" aria-hidden="true"><text class="chk-mm" x="521" y="545">15.3 mm</text><path class="chk-lead" d="M560 225 L539 275"/><text class="chk-ball" x="550" y="217">ball 15</text></svg></div><figcaption><b>First wrist check</b> the cue line passes 15.3&nbsp;mm left of the cue-ball center</figcaption></figure><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><img src="assets/img/walk/check_last.webp" width="960" height="720" loading="lazy" alt="Last wrist check before the stroke: the cue line passes through the cue-ball center."><svg class="chk" viewBox="0 0 960 720" aria-hidden="true"><text class="chk-mm" x="557" y="363">0.0 mm</text><path class="chk-lead" d="M531 169 L510 219"/><text class="chk-ball" x="521" y="161">ball 15</text></svg></div><figcaption><b>Last check before the stroke</b> after base and arm corrections, through the center</figcaption></figure></div></div>
-          <div class="walk-text"><div class="prose"><h4>4. Coarse-to-fine aiming</h4><p>Head-depth bias can corrupt the collision target, while base stopping errors change the cue's placement. The head view supplies the bearing from the cue ball to the object ball; close to the ball, the wrist view supplies their distance. Together they revise the collision target, and the cue's direction and placement are refined relative to it.</p></div><ul class="facts"><li><span>Wrist checks on this shot</span><b>12</b></li><li><span>Cue line to ball center, first check</span><b>15.3 mm</b></li><li><span>Last check</span><b>0.0 mm</b></li></ul></div>
+          <div class="walk-text split"><div class="prose c7"><h4>4. Coarse-to-fine aiming</h4><p>Head-depth bias can corrupt the collision target, while base stopping errors change the cue's placement. The head view supplies the bearing from the cue ball to the object ball; close to the ball, the wrist view supplies their distance. Together they revise the collision target, and the cue's direction and placement are refined relative to it.</p></div><ul class="facts c5"><li><span>Wrist checks on this shot</span><b>12</b></li><li><span>Cue line to ball center, first check</span><b>15.3 mm</b></li><li><span>Last check</span><b>0.0 mm</b></li></ul></div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-5" aria-labelledby="walk-tab-5" data-dur="12.4" hidden>
-          <div class="walk-media"><div class="walk-tri" style="--ar:1.5000"><figure class="wf" style="--ar:1.5000"><div class="wf-frame"><video muted playsinline preload="none" width="1440" height="960" poster="assets/img/posters/ball15-s.webp" data-src="assets/video/gallery/ball15-s.mp4" aria-label="The robot strikes the cue ball and ball 15 drops into the middle pocket."></video></div><figcaption><b>Third-person view</b> real time</figcaption></figure><div class="walk-side"><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="360" data-src="assets/video/gallery/ball15-s-head.mp4" aria-label="The same stroke from the head camera."></video></div><figcaption><b>Head camera</b></figcaption></figure><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="480" data-src="assets/video/gallery/ball15-s-wrist.mp4" aria-label="The same stroke from the wrist camera."></video></div><figcaption><b>Wrist camera</b></figcaption></figure></div></div></div>
-          <div class="walk-text"><div class="prose"><h4>5. Striking</h4><p>Inverse kinematics turns the straight tip path into a pose-specific joint reference, and a learned residual policy corrects its execution at every control step. The three views are synchronized.</p></div><ul class="facts"><li><span>Result</span><b>ball 15 potted</b></li><li><span>Backswing, stroke, and withdrawal (benchmark median)</span><b>6.24 s</b></li></ul></div>
+          <div class="walk-media"><div class="walk-tri" style="--ar:1.5000"><figure class="wf" style="--ar:1.5000"><div class="wf-frame"><video muted playsinline preload="none" width="1440" height="960" poster="assets/img/posters/ball15-s.webp" data-src="assets/video/gallery/ball15-s.mp4" aria-label="The robot strikes the cue ball and ball 15 drops into the middle pocket."></video></div><figcaption><b>Third-person view</b> real time</figcaption></figure><div class="walk-side"><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="360" data-src="assets/video/gallery/ball15-s-head.mp4" aria-label="The same stroke from the head camera."></video></div><figcaption><b>Head camera</b></figcaption></figure><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="480" data-src="assets/video/gallery/ball15-s-wrist.mp4" aria-label="The same stroke from the wrist camera."></video></div><figcaption><b>Wrist camera</b></figcaption></figure></div></div></div>
+          <div class="walk-text split"><div class="prose c7"><h4>5. Striking</h4><p>Inverse kinematics turns the straight tip path into a pose-specific joint reference, and a learned residual policy corrects its execution at every control step. The three views are synchronized.</p></div><ul class="facts c5"><li><span>Result</span><b>ball 15 potted</b></li><li><span>Backswing, stroke, and withdrawal (benchmark median)</span><b>6.24 s</b></li></ul></div>
         </div>
           </div>
           <div class="walk-foot">
@@ -250,9 +285,9 @@
 
       <!-- striking: the learned correction -->
       <div class="block" id="striking">
-        <div class="split top s74">
-          <div class="prose">
-            <h3 class="title">A learned correction keeps the cue on its line</h3>
+        <h3 class="title">A learned correction keeps the cue on its line</h3>
+        <div class="split">
+          <div class="prose c8">
             <p>Although the reference stroke is geometrically feasible, delay and friction can make the actual joint
               motion deviate from it. At each step of the forward stroke, a small policy reads roughly 200&nbsp;ms of
               joint and command history and predicts seven joint-position offsets that are added to the reference.</p>
@@ -267,7 +302,7 @@
               <li><span>Policy inference on the robot, median</span><b>0.016 ms</b></li>
             </ul>
           </div>
-          <div class="stroke" id="stroke-demo" data-compact>
+          <div class="stroke c4" id="stroke-demo" data-compact>
             <svg viewBox="0 0 1000 560" role="img"
                  aria-label="Top view of one simulated stroke. Without correction the cue tip drifts and meets the cue ball 7.3 millimeters right of the planned line. With the learned correction it meets the ball 0.2 millimeters from the line."></svg>
             <div class="stroke-foot">
@@ -280,7 +315,7 @@
           </div>
         </div>
 
-        <div class="split gap-top">
+        <div class="pair gap-top">
           <figure class="fig">
             <a href="assets/img/fig_stroke_results.webp" target="_blank" rel="noopener">
               <img src="assets/img/fig_stroke_results.webp" width="1400" height="700" loading="lazy"
@@ -308,34 +343,34 @@
       <h2 class="display">Results</h2>
 
       <!-- cue-ball control -->
-      <div class="block first" id="cue-ball-control">
+      <div class="block" id="cue-ball-control">
         <h3 class="title">Cue-ball control</h3>
         <p class="text"><strong>Sidespin.</strong> Left and right English strike the cue ball off-center. Opposite sidespin
           changes the direction of the rebound off the cushion; without sidespin, the ball comes straight back.</p>
-        <div class="trio" data-sync="english">
-          <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-left-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-left-english.mp4" type="video/mp4"></video><figcaption>Left English</figcaption></figure>
-          <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-straight.webp" style="--ar:0.6000"><source src="assets/video/clips/english-straight.mp4" type="video/mp4"></video><figcaption>No sidespin</figcaption></figure>
-          <figure><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-right-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-right-english.mp4" type="video/mp4"></video><figcaption>Right English</figcaption></figure>
+        <div class="row trio" data-sync="english">
+          <figure class="tile"><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-left-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-left-english.mp4" type="video/mp4"></video><figcaption>Left English</figcaption></figure>
+          <figure class="tile"><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-straight.webp" style="--ar:0.6000"><source src="assets/video/clips/english-straight.mp4" type="video/mp4"></video><figcaption>No sidespin</figcaption></figure>
+          <figure class="tile"><video  muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/english-right-english.webp" style="--ar:0.6000"><source src="assets/video/clips/english-right-english.mp4" type="video/mp4"></video><figcaption>Right English</figcaption></figure>
         </div>
         <p class="text gap-top"><strong>Contact height.</strong> High and near-center contact follow the object ball into the
           pocket. With low contact, the cue ball comes to rest about 5.5&nbsp;cm from its position at ball–ball contact. The
           contact heights are encoder estimates relative to the cue-ball center (<i>r</i>: ball radius).</p>
-        <div class="trio" data-sync="vertical">
-          <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-high.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-high.mp4" type="video/mp4"></video><figcaption>High contact<small>+0.31<i>r</i> · follows</small></figcaption></figure>
-          <figure><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-centre.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-centre.mp4" type="video/mp4"></video><figcaption>Center contact<small>+0.04<i>r</i> · follows</small></figcaption></figure>
-          <figure><video  muted playsinline preload="none" width="588" height="960" poster="assets/img/posters/vertical-low.webp" style="--ar:0.6125"><source src="assets/video/clips/vertical-low.mp4" type="video/mp4"></video><figcaption>Low contact<small>−0.52<i>r</i> · stops</small></figcaption></figure>
+        <div class="row trio" data-sync="vertical">
+          <figure class="tile"><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-high.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-high.mp4" type="video/mp4"></video><figcaption>High contact<small>+0.31<i>r</i> · follows</small></figcaption></figure>
+          <figure class="tile"><video  muted playsinline preload="none" width="586" height="960" poster="assets/img/posters/vertical-centre.webp" style="--ar:0.6104"><source src="assets/video/clips/vertical-centre.mp4" type="video/mp4"></video><figcaption>Center contact<small>+0.04<i>r</i> · follows</small></figcaption></figure>
+          <figure class="tile"><video  muted playsinline preload="none" width="588" height="960" poster="assets/img/posters/vertical-low.webp" style="--ar:0.6125"><source src="assets/video/clips/vertical-low.mp4" type="video/mp4"></video><figcaption>Low contact<small>−0.52<i>r</i> · stops</small></figcaption></figure>
         </div>
       </div>
 
       <!-- kick -->
       <div class="block" id="kick">
-        <div class="split top">
-          <div class="prose">
-            <h3 class="title">Around a blocking ball</h3>
+        <h3 class="title">Around a blocking ball</h3>
+        <div class="split">
+          <div class="prose c6">
             <p>When another ball blocks the direct path, the planner can send the cue ball off a cushion instead. Here the
               cue ball rebounds off the cushion, passes the blocking ball, and pots ball 1 in the middle pocket.</p>
           </div>
-          <ul class="facts">
+          <ul class="facts c6">
             <li><span>Cue ball to the cushion</span><b>44 cm</b></li>
             <li><span>Cushion to contact with ball 1</span><b>72 cm</b></li>
             <li><span>Cut on ball 1</span><b>2.4°</b></li>
@@ -353,9 +388,9 @@
 
       <!-- benchmark -->
       <div class="block" id="benchmark">
-        <div class="split top">
-          <div class="prose">
-            <h3 class="title">35 layouts, five shots each</h3>
+        <h3 class="title">35 layouts, five shots each</h3>
+        <div class="split">
+          <div class="prose c6">
             <p>The benchmark crosses three pockets, three cut angles (0°, 30°, 45°), cue travel of 20 or 45&nbsp;cm, and
               object-to-jaw distances of 15 or 30&nbsp;cm. One middle-pocket combination does not fit on the table,
               which leaves 35 layouts, each shot five times with balls 1 to 5.</p>
@@ -367,7 +402,7 @@
               <div><dt>6.24 s</dt><dd>backswing, stroke, and withdrawal</dd></div>
             </dl>
           </div>
-          <figure class="fig">
+          <figure class="fig c6">
             <a href="assets/img/fig_benchmark.webp" target="_blank" rel="noopener">
               <img src="assets/img/fig_benchmark.webp" width="1400" height="1087" loading="lazy"
                    alt="Benchmark geometry on the table: cut angle, cue travel, and object-to-jaw distance for the left, middle, and right pockets.">
@@ -388,28 +423,30 @@
       </div>
 
       <!-- aiming comparison -->
-      <div class="block split top" id="aiming-comparison">
-        <div class="prose">
-          <h3 class="title">Coarse-to-fine against head-only aiming</h3>
-          <p>To test coarse-to-fine aiming, we disable the wrist corrections and keep the calibrated head perception
-            and the residual policy. On the real robot, the head-only trials repeat five benchmark layouts that the
-            full system potted 5 of 5. In simulation, both methods run with matched starts and perturbations on the
-            35 benchmark layouts, under changed physics, and on 12 harder layouts.</p>
-          <p>On the simulated benchmark, the median cue-heading and lateral contact errors decrease by 39.8% and 25.0%.</p>
-        </div>
-        <div>
-          <div class="cmp-legend" aria-hidden="true"><span><i style="background:#AEB4BA"></i>Head-only aiming</span><span><i style="background:var(--accent)"></i>Coarse-to-fine aiming</span></div>
-          <div class="cmp" role="img" aria-label="Pot rates, head-only versus coarse-to-fine aiming. Real robot, five layouts: 16 of 25 versus 25 of 25. Simulated benchmark: 66 of 105 versus 82 of 105. Changed physics: 64 of 105 versus 75 of 105. Harder layouts: 13 of 36 versus 19 of 36.">
-            <div class="cmp-row"><p class="cmp-label">Real robot<small>five layouts, five shots each</small></p>
-              <div class="cmp-bars"><div class="bar a" style="--v:64%" title="Head-only: 16 of 25"><i></i><span>64.0% · 16/25</span></div><div class="bar b" style="--v:100%" title="Coarse-to-fine: 25 of 25"><i></i><span>100% · 25/25</span></div></div></div>
-            <div class="cmp-row"><p class="cmp-label">Simulation: benchmark<small>35 layouts, three trials each</small></p>
-              <div class="cmp-bars"><div class="bar a" style="--v:62.9%" title="Head-only: 66 of 105"><i></i><span>62.9% · 66/105</span></div><div class="bar b" style="--v:78.1%" title="Coarse-to-fine: 82 of 105"><i></i><span>78.1% · 82/105</span></div></div></div>
-            <div class="cmp-row"><p class="cmp-label">Simulation: changed physics<small>table, balls, strike speed, calibration</small></p>
-              <div class="cmp-bars"><div class="bar a" style="--v:61%" title="Head-only: 64 of 105"><i></i><span>61.0% · 64/105</span></div><div class="bar b" style="--v:71.4%" title="Coarse-to-fine: 75 of 105"><i></i><span>71.4% · 75/105</span></div></div></div>
-            <div class="cmp-row"><p class="cmp-label">Simulation: harder layouts<small>12 layouts: longer distances, cuts up to 60°</small></p>
-              <div class="cmp-bars"><div class="bar a" style="--v:36.1%" title="Head-only: 13 of 36"><i></i><span>36.1% · 13/36</span></div><div class="bar b" style="--v:52.8%" title="Coarse-to-fine: 19 of 36"><i></i><span>52.8% · 19/36</span></div></div></div>
+      <div class="block" id="aiming-comparison">
+        <h3 class="title">Coarse-to-fine against head-only aiming</h3>
+        <div class="split">
+          <div class="prose c6">
+            <p>To test coarse-to-fine aiming, we disable the wrist corrections and keep the calibrated head perception
+              and the residual policy. On the real robot, the head-only trials repeat five benchmark layouts that the
+              full system potted 5 of 5. In simulation, both methods run with matched starts and perturbations on the
+              35 benchmark layouts, under changed physics, and on 12 harder layouts.</p>
+            <p>On the simulated benchmark, the median cue-heading and lateral contact errors decrease by 39.8% and 25.0%.</p>
           </div>
-          <p class="note">Pot rate, head-only against coarse-to-fine aiming.</p>
+          <div class="c6">
+            <div class="cmp-legend" aria-hidden="true"><span><i style="background:#AEB4BA"></i>Head-only aiming</span><span><i style="background:var(--accent)"></i>Coarse-to-fine aiming</span></div>
+            <div class="cmp" role="img" aria-label="Pot rates, head-only versus coarse-to-fine aiming. Real robot, five layouts: 16 of 25 versus 25 of 25. Simulated benchmark: 66 of 105 versus 82 of 105. Changed physics: 64 of 105 versus 75 of 105. Harder layouts: 13 of 36 versus 19 of 36.">
+              <div class="cmp-row"><p class="cmp-label">Real robot<small>five layouts, five shots each</small></p>
+                <div class="cmp-bars"><div class="bar a" style="--v:64%" title="Head-only: 16 of 25"><i></i><span>64.0% · 16/25</span></div><div class="bar b" style="--v:100%" title="Coarse-to-fine: 25 of 25"><i></i><span>100% · 25/25</span></div></div></div>
+              <div class="cmp-row"><p class="cmp-label">Simulation: benchmark<small>35 layouts, three trials each</small></p>
+                <div class="cmp-bars"><div class="bar a" style="--v:62.9%" title="Head-only: 66 of 105"><i></i><span>62.9% · 66/105</span></div><div class="bar b" style="--v:78.1%" title="Coarse-to-fine: 82 of 105"><i></i><span>78.1% · 82/105</span></div></div></div>
+              <div class="cmp-row"><p class="cmp-label">Simulation: changed physics<small>table, balls, strike speed, calibration</small></p>
+                <div class="cmp-bars"><div class="bar a" style="--v:61%" title="Head-only: 64 of 105"><i></i><span>61.0% · 64/105</span></div><div class="bar b" style="--v:71.4%" title="Coarse-to-fine: 75 of 105"><i></i><span>71.4% · 75/105</span></div></div></div>
+              <div class="cmp-row"><p class="cmp-label">Simulation: harder layouts<small>12 layouts: longer, cuts up to 60°</small></p>
+                <div class="cmp-bars"><div class="bar a" style="--v:36.1%" title="Head-only: 13 of 36"><i></i><span>36.1% · 13/36</span></div><div class="bar b" style="--v:52.8%" title="Coarse-to-fine: 19 of 36"><i></i><span>52.8% · 19/36</span></div></div></div>
+            </div>
+            <p class="note">Pot rate, head-only against coarse-to-fine aiming.</p>
+          </div>
         </div>
       </div>
 
@@ -419,9 +456,9 @@
         <p class="text">Directional misses predominate. Head video covers 35 of the 36 benchmark misses: 16 undercuts (too
           thick), 12 overcuts (too thin), four lateral misses on straight shots, two stopping short at the pocket, and one
           missing the object ball.</p>
-        <div class="duo">
-          <figure class="clip" style="--ar:0.9854"><video data-loop loop muted playsinline preload="none" width="946" height="960" poster="assets/img/posters/miss-thick.webp" style="--ar:0.9854"><source src="assets/video/clips/miss-thick.mp4" type="video/mp4"></video><figcaption>Too thick<small>45° cut into the right corner pocket</small></figcaption></figure>
-          <figure class="clip" style="--ar:0.9688"><video data-loop loop muted playsinline preload="none" width="930" height="960" poster="assets/img/posters/miss-thin.webp" style="--ar:0.9688"><source src="assets/video/clips/miss-thin.mp4" type="video/mp4"></video><figcaption>Too thin<small>45° cut into the left corner pocket</small></figcaption></figure>
+        <div class="row duo">
+          <figure class="tile"><video data-loop loop muted playsinline preload="none" width="946" height="960" poster="assets/img/posters/miss-thick.webp" style="--ar:0.9854"><source src="assets/video/clips/miss-thick.mp4" type="video/mp4"></video><figcaption>Too thick<small>45° cut into the right corner pocket</small></figcaption></figure>
+          <figure class="tile"><video data-loop loop muted playsinline preload="none" width="930" height="960" poster="assets/img/posters/miss-thin.webp" style="--ar:0.9688"><source src="assets/video/clips/miss-thin.mp4" type="video/mp4"></video><figcaption>Too thin<small>45° cut into the left corner pocket</small></figcaption></figure>
         </div>
       </div>
     </div>
