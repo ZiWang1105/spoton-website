@@ -5,6 +5,10 @@ Static single-page site for *SpotOn: Precise Aiming and Striking with a Mobile B
 **Not published.** The repository is private, GitHub Pages is off, and the page carries
 `<meta name="robots" content="noindex, nofollow">` until publication.
 
+The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 46 images, and
+37 videos, 23 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
+means serving this folder.
+
 ## Preview locally
 
 ```bash
@@ -22,6 +26,7 @@ Opening `index.html` directly from disk also works.
 - [ ] Remove the `noindex, nofollow` robots meta tag
 - [ ] Add `og:url` and `og:image` with absolute URLs of the published site
 - [ ] Enable hosting, e.g. GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/`
+      (on a free GitHub account, Pages needs the repository to be public)
 
 All of these are marked `TODO(before publishing)` in `index.html`.
 
