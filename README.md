@@ -36,7 +36,7 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
 | Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked |
-| Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
+| Method | The robot and its cue mount; the pipeline figure, in motion (the agent's calls and the returning results travel along its two buses, and the five skills light up in turn); one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), coarse-to-fine against head-only aiming, and failure cases |
 
 Every number on the page is taken from the paper.
@@ -56,6 +56,14 @@ assets/video/gallery/       per gallery shot: the phone clip, and the head-camer
 assets/video/walk/          clips of the method walkthrough: shot selection, the base drive and its map, the wrist camera while aiming
 assets/video/clips/         clips of the cue-ball-control trios and the two failure cases
 ```
+
+## The pipeline figure in motion
+
+The figure is the paper's (`assets/img/fig_pipeline.webp`). Over it lies a transparent `<svg class="flow">` in the
+figure's own coordinates (495 x 294 pt): it draws the dashed feedback bus again with moving dashes, moves dots along
+the connectors, and lights the task agent and the five skills in turn, in one loop of 10.4 s (SMIL; it rests while off
+screen, and is hidden under `prefers-reduced-motion`). If the figure is replaced, the layer has to be made again from
+the new figure's coordinates.
 
 ## About the clips
 

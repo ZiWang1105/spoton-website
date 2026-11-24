@@ -82,6 +82,12 @@
   }
   const gal = $('[data-gallery]');
   if (gal) stage(gal);
+  // the moving layer of the pipeline figure rests while it is off screen
+  const flow = $('svg.flow');
+  if (flow && hasIO && flow.pauseAnimations) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) flow.unpauseAnimations(); else flow.pauseAnimations(); }, { threshold: 0.05 }).observe(flow);
+  }
+
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => window.spotonShow && window.spotonShow(b.dataset.goto)));
 
   // ------------------------------------------------------- one shot through the five skills
