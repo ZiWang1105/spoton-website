@@ -15,6 +15,13 @@
     const sec = root.closest('section'), thumbs = $$('.thumb', sec), box = $('.views3', root);
     const main = $('.cam-main video', root), cams = $$('.cam-side video', root), views = [main].concat(cams);
     let cur = -1, auto = !reduceMotion, seen = false, token = 0, loaded = false;
+    // the thumbnail row slides sideways when it is wider than the page: keep the shot on show in the middle of it
+    const strip = $('.thumbs', sec);
+    const reveal = (t, smooth) => {
+      if (strip.scrollWidth <= strip.clientWidth + 1) return;
+      const s = strip.getBoundingClientRect(), r = t.getBoundingClientRect();
+      strip.scrollTo({ left: strip.scrollLeft + r.left - s.left - (s.width - r.width) / 2, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    };
     const together = () => {
       const mine = ++token;
       const ready = (v) => v.readyState >= 3 ? Promise.resolve() : new Promise((r) => {
@@ -38,6 +45,7 @@
       cur = i;
       const t = thumbs[i];
       thumbs.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.setAttribute('aria-pressed', k === i); });
+      reveal(t, seen);
       box.style.setProperty('--ar', t.style.getPropertyValue('--ar'));
       main.poster = t.dataset.poster;
       $('.stage-tag', sec).textContent = t.dataset.tag;

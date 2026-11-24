@@ -35,7 +35,7 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
-| Shot gallery | 10 representative shots on the real robot. One shot plays at a time in three synchronized views (third-person, head camera, wrist camera), every shot at the same height; a row of thumbnails, the arrows, and the arrow keys choose it, and the shots follow one another by themselves until one is picked |
+| Shot gallery | 13 representative shots on the real robot. One shot plays at a time in three synchronized views (third-person, head camera, wrist camera), every shot at the same height; one row of thumbnails (it slides sideways on narrow screens), the arrows, and the arrow keys choose it, and the shots follow one another by themselves until one is picked |
 | Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), coarse-to-fine against head-only aiming, and failure cases |
 
@@ -70,8 +70,11 @@ Seven top-down clips were filmed under the ceiling light and looked hazy; their 
 black-point correction, with no other change.
 
 The gallery is a selection, not every filmed pot: the two called shots among fifteen balls, the kick shot, a stop and
-a follow shot, and five benchmark pots (one per pocket and camera viewpoint, the hardest layout first, with a
-30° and a straight shot so that the three cut angles appear).
+a follow shot, five benchmark pots (one per pocket and camera viewpoint, the hardest layout first, with a
+30° and a straight shot so that the three cut angles appear), and three cut shots filmed outside the benchmark
+(`cut-corner-close`, `cut-corner-wide`, `cut-middle`: a close-up at the corner pocket, a wide view of robot and
+table, and a view across the table). For these three, the cut angle, the cue travel, and the object ball's distance
+from the pocket are computed from the robot's own ball map of that shot, not from a set layout.
 
 To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` in `index.html`, point `data-src` and
 `data-poster` (and the thumbnail's `src`) at the new files, `data-head` and `data-wrist` at the robot's two views, set
