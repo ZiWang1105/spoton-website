@@ -21,7 +21,6 @@ Opening `index.html` directly from disk also works.
 ## Before publishing
 
 - [ ] Paper, arXiv, and code links (the three "soon" buttons in the hero)
-- [ ] Author homepages, if wanted (plain names for now)
 - [ ] BibTeX: venue, year, arXiv identifier
 - [ ] Remove the `noindex, nofollow` robots meta tag
 - [ ] Add `og:url` and `og:image` with absolute URLs of the published site

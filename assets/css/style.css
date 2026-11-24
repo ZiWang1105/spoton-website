@@ -93,6 +93,8 @@ button { font: inherit; }
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
   margin: clamp(24px, 3vw, 34px) auto 0; padding: 0; max-width: 900px; font: 500 17px/1.4 var(--sans);
 }
+.authors a { color: inherit; text-decoration: underline; text-decoration-color: rgba(14, 16, 19, 0.22); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.authors a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .authors sup, .affiliations sup { font-size: 0.66em; font-weight: 600; color: var(--accent-ink); margin-left: 1.5px; vertical-align: super; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 12px 0 0; font-size: 15px; color: var(--muted); }
 .affiliations sup { margin: 0 2px 0 0; }
