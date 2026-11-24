@@ -91,8 +91,9 @@
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => window.spotonShow && window.spotonShow(b.dataset.goto)));
 
   // ------------------------------------------------------- one shot through the five skills
-  // Tabs over five panels. The clips of the open step play together and repeat; the steps advance by themselves until
-  // the reader picks one. Nothing runs while the block is off screen.
+  // Five panels, one per skill; their tabs are buttons over the skill columns of the pipeline figure, which thereby
+  // marks the open step. The clips of the open step play together and repeat; the steps advance by themselves until the
+  // reader picks one. Nothing runs while the block is off screen.
   function walk(root) {
     const tabs = $$('.walk-tab', root), panels = $$('.walk-panel', root);
     const count = $('.walk-count', root), auto = $('.walk-auto', root);
@@ -115,14 +116,27 @@
       });
     };
     const halt = (p) => { token++; clips(p).forEach((v) => v.pause()); };
+    // The tabs lie over the skill columns of the pipeline figure. Its moving layer follows the steps: a dot carries the
+    // agent's call to the skill when a step opens, and the skill's result back to the agent before the next one opens.
+    const flow = $('svg.flow', root);
+    const fire = (name, after) => {
+      if (!flow || reduceMotion || !seen) return;
+      $$('[data-flow="' + name + '"] animate, [data-flow="' + name + '"] animateMotion', flow).forEach((a) => {
+        try { if (after) a.beginElementAt(after); else a.beginElement(); } catch (e) { /* no SMIL */ }
+      });
+    };
+    const call = (i) => { if (i === 0) { fire('rules'); fire('call0', 0.45); } else fire('call' + i); };
+    let back = 0;
     const schedule = () => {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(back);
       tabs.forEach((t) => t.classList.remove('is-timed'));
       if (!autoOn || !seen) return;
-      const t = tabs[cur], dur = parseFloat(panels[cur].dataset.dur) || 8;
+      const t = tabs[cur], dur = parseFloat(panels[cur].dataset.dur) || 8, home = parseFloat(t.dataset.back) || 1.5;
       t.style.setProperty('--dur', dur + 's');
-      void t.offsetWidth;                         // restart the fill of the tab's line
+      void t.offsetWidth;                         // restart the line that fills with the time of the step
       t.classList.add('is-timed');
+      const from = cur;
+      back = setTimeout(() => { fire('back' + from); fire('agent', home - 0.15); }, Math.max(0, dur - home) * 1000);
       timer = setTimeout(() => select(cur + 1, false), dur * 1000);
     };
     const setAuto = (on) => {
@@ -135,6 +149,8 @@
     const select = (i, byReader) => {
       i = (i + panels.length) % panels.length;
       halt(panels[cur]);
+      if (i === cur + 1) fire('hop' + cur);
+      if (i !== cur) call(i);
       cur = i;
       tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
       panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-on', k === i); });
@@ -166,9 +182,10 @@
     if (hasIO) {
       new IntersectionObserver(([e]) => {
         seen = e.isIntersecting;
-        if (seen) { if (!reduceMotion) begin(panels[cur]); schedule(); } else { halt(panels[cur]); clearTimeout(timer); tabs.forEach((t) => t.classList.remove('is-timed')); }
-      }, { threshold: 0.25 }).observe(root);
-    } else { seen = true; begin(panels[cur]); schedule(); }
+        if (seen) { if (!reduceMotion) begin(panels[cur]); call(cur); schedule(); }
+        else { halt(panels[cur]); clearTimeout(timer); clearTimeout(back); tabs.forEach((t) => t.classList.remove('is-timed')); }
+      }, { threshold: 0.2 }).observe(root);
+    } else { seen = true; begin(panels[cur]); call(cur); schedule(); }
   }
   const wk = $('[data-walk]');
   if (wk) walk(wk);
