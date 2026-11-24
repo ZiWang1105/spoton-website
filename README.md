@@ -34,10 +34,10 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 | Section | Content |
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
-| Abstract | The paper's abstract and its Figure 1 |
+| Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
 | Shot gallery | 10 representative shots on the real robot as a row of clips of one height: arrows, swipe, arrow keys, and a category filter; a clip opens in a viewer that plays it together with the robot's head-camera and wrist-camera views |
 | Method | The robot and its cue mount; the pipeline figure; one called shot (ball 15 into the middle pocket) stepped through the five skills, with the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, and the stroke in three synchronized views; and an animated top view of one simulated stroke with and without the learned correction |
-| Results | Cue-ball control (left and right English, contact height), the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, a kick shot, and failure cases |
+| Results | Cue-ball control (left and right English, contact height), a kick shot around a blocking ball, the 35-layout benchmark as a grid (cells link to gallery clips), coarse-to-fine against head-only aiming, and failure cases |
 
 Every number on the page is taken from the paper.
 

@@ -88,6 +88,11 @@
           <figcaption><b>Small stroke errors can turn a pot into a miss.</b> For fixed ball positions and a 25° cut,
             ideal aim pots the target. Separate 1&nbsp;mm tip-offset and 1° heading errors instead send it into the
             cushions in simulation.</figcaption>
+          <ul class="facts">
+            <li><span>Shots potted on the real robot, 35 layouts</span><b>139 / 175 (79.4%)</b></li>
+            <li><span>Pot rate gained by coarse-to-fine aiming, simulation</span><b>+15.2 points</b></li>
+            <li><span>95th-percentile lateral contact error with learned correction, simulation</span><b>−71.7%</b></li>
+          </ul>
         </figure>
       </div>
     </div>
@@ -218,7 +223,7 @@
 
       <!-- striking: the learned correction -->
       <div class="block" id="striking">
-        <div class="split top">
+        <div class="split top s74">
           <div class="prose">
             <h3 class="title">A learned correction keeps the cue on its line</h3>
             <p>Although the reference stroke is geometrically feasible, delay and friction can make the actual joint
@@ -303,6 +308,22 @@
         </div>
       </div>
 
+      <!-- kick -->
+      <div class="block split s65" id="kick">
+        <div class="prose">
+          <h3 class="title">Around a blocking ball</h3>
+          <p>When another ball blocks the direct path, the planner can send the cue ball off a cushion instead. Here the
+            cue ball rebounds off the cushion, passes the blocking ball, and pots ball 1 in the middle pocket.</p>
+          <ul class="facts">
+            <li><span>Cue ball to the cushion</span><b>44 cm</b></li>
+            <li><span>Cushion to contact with ball 1</span><b>72 cm</b></li>
+            <li><span>Cut on ball 1</span><b>2.4°</b></li>
+            <li><span>Aim tolerance</span><b>0.96°</b></li>
+          </ul>
+        </div>
+        <figure class="clip narrow-clip"><video data-loop loop muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/kick.webp" style="--ar:0.6000"><source src="assets/video/gallery/kick.mp4" type="video/mp4"></video></figure>
+      </div>
+
       <!-- benchmark -->
       <div class="block" id="benchmark">
         <div class="split top">
@@ -363,22 +384,6 @@
           </div>
           <p class="note">Pot rate, head-only against coarse-to-fine aiming.</p>
         </div>
-      </div>
-
-      <!-- kick -->
-      <div class="block split s65" id="kick">
-        <div class="prose">
-          <h3 class="title">Around a blocking ball</h3>
-          <p>When another ball blocks the direct path, the planner can send the cue ball off a cushion instead. Here the
-            cue ball rebounds off the cushion, passes the blocking ball, and pots ball 1 in the middle pocket.</p>
-          <ul class="facts">
-            <li><span>Cue ball to the cushion</span><b>44 cm</b></li>
-            <li><span>Cushion to contact with ball 1</span><b>72 cm</b></li>
-            <li><span>Cut on ball 1</span><b>2.4°</b></li>
-            <li><span>Aim tolerance</span><b>0.96°</b></li>
-          </ul>
-        </div>
-        <figure class="clip narrow-clip"><video data-loop loop muted playsinline preload="none" width="576" height="960" poster="assets/img/posters/kick.webp" style="--ar:0.6000"><source src="assets/video/gallery/kick.mp4" type="video/mp4"></video></figure>
       </div>
 
       <!-- failures -->

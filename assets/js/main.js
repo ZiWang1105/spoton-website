@@ -301,7 +301,7 @@
       el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9, class: 'halo' }, g);
       const trail = el('polyline', { fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
       const halo = $('.halo', g);
-      el('text', { x: VX + 20, y: yc - UP + (VX ? 34 : 30), 'font-size': VX ? 22 : 17, 'font-weight': 600, fill: TXT[k] }).textContent = NAME[k];
+      el('text', { x: VX + 20, y: yc - UP + (VX ? 36 : 30), 'font-size': VX ? 25 : 17, 'font-weight': 600, fill: TXT[k] }).textContent = NAME[k];
       // read-out at contact
       const lat = P.lateral_mm, ya = yc - lat * 1e-3 * S, xa = X(D.R) - Math.sqrt(Math.max(R * R - (lat * 1e-3 * S) ** 2, 0));
       const out = el('g', { opacity: 0, style: 'transition:opacity .45s' });
@@ -312,14 +312,14 @@
       }
       const ty = Math.min(yc - 18, ya - tw / 2 - 16);              // above the planned line and above the cue
       const t1 = el('text', { x: xa - 8, y: ty, 'font-size': VX ? 22 : 15.5, 'text-anchor': 'end', fill: '#3B414B' }, out);
-      const n1 = el('tspan', { 'font-size': VX ? 38 : 30, 'font-weight': 700, fill: big ? '#C9485D' : TXT.cor }, t1);
+      const n1 = el('tspan', { 'font-size': VX ? 42 : 30, 'font-weight': 700, fill: big ? '#C9485D' : TXT.cor }, t1);
       n1.textContent = Math.abs(lat).toFixed(1) + ' mm';
       if (!VX) el('tspan', { dx: 9 }, t1).textContent = big ? (lat < 0 ? 'right of the planned line' : 'left of the planned line') : 'from the planned line';
       const pts = P.along.map((a, i) => X(a).toFixed(1) + ',' + (yc - P.left[i] * S).toFixed(1));
       const gpts = k === 'cor' ? D.ref.along.map((a, i) => X(a).toFixed(1) + ',' + (yc - D.ref.left[i] * S).toFixed(1)) : [];
       return { k, yc, P, cue, trail, halo, ghost, arrows, out, pts, gpts };
     });
-    const note = el('text', { x: VX + 20, y: YC[1] - UP + RH - 16, 'font-size': VX ? 21 : 14.5, fill: '#4C5563' });
+    const note = el('text', { x: VX + 20, y: YC[1] - UP + RH - 16, 'font-size': VX ? 22.5 : 14.5, fill: '#4C5563' });
     note.textContent = VX ? 'dashed: the tip without correction · arrows: the correction'
       : 'dashed: where the tip goes without correction · arrows: the correction at each control step';
 

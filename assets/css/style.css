@@ -114,6 +114,7 @@ button { font: inherit; color: inherit; }
 .split.top { align-items: start; }
 .split.s47 { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 .split.s65 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.split.s74 { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
 .gap-top { margin-top: clamp(28px, 4vw, 48px); }
 .fig { margin: 0; }
 .fig img { width: 100%; height: auto; }
@@ -123,8 +124,14 @@ button { font: inherit; color: inherit; }
 .fig.wide { margin-top: clamp(22px, 3vw, 34px); }
 
 /* --------------------------------------------------------------- abstract */
-.abstract-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: clamp(28px, 4.6vw, 64px); align-items: start; margin-top: clamp(18px, 2.2vw, 26px); }
-.abstract-grid .fig { margin-top: 6px; }
+/* The text and, beside it, the figure with the three headline numbers; the two columns end on one line. */
+.abstract-grid { display: grid; grid-template-columns: minmax(0, 14fr) minmax(0, 9fr); gap: clamp(28px, 4.6vw, 64px); align-items: stretch; margin-top: clamp(18px, 2.2vw, 26px); }
+.abstract-grid .fig { margin-top: 6px; display: flex; flex-direction: column; }
+.abstract-grid .fig figcaption { margin-bottom: 16px; }
+.abstract-grid .facts { margin-top: auto; }
+.abstract-grid .facts li { font-size: var(--t-2); }
+.abstract-grid .facts li:last-child { border-bottom: 0; padding-bottom: 5px; }
+.abstract-grid .facts b { font-size: var(--t-3); }
 
 /* ---------------------------------------------------------------- gallery */
 /* A shelf of clips of one height. Heading, tool row, clips and captions fit one screen. */
@@ -375,7 +382,8 @@ button.cell::after { content: ''; position: absolute; right: 6px; top: 6px; bord
   .walk-rules { flex: 1 1 100%; margin: 4px 0 0; }
 }
 @media (max-width: 900px) {
-  .split, .split.rev, .split.s47, .split.s65, .abstract-grid, .walk-text { grid-template-columns: minmax(0, 1fr); }
+  .split, .split.rev, .split.s47, .split.s65, .split.s74, .abstract-grid, .walk-text { grid-template-columns: minmax(0, 1fr); }
+  .split.s74 .stroke { max-width: 420px; }
   .split.rev > :first-child { order: 2; }
   .abstract-grid .fig { max-width: 560px; }
 }
