@@ -120,6 +120,8 @@ button { font: inherit; color: inherit; }
 .authors sup, .affiliations sup { font-size: 0.68em; color: var(--accent-ink); margin-left: 1.5px; vertical-align: super; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; margin: 8px 0 0; font-size: var(--t-3); color: var(--muted); }
 .affiliations sup { margin: 0 2px 0 0; }
+/* the line that stands in for authors and affiliations in the anonymous build (supplementary material) */
+.hero-note { margin: clamp(14px, 1.8vw, 20px) 0 0; font-size: var(--t-3); color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(20px, 2.6vw, 28px); }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px;
