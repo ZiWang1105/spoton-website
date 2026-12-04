@@ -110,8 +110,8 @@
             to tracking the same reference motion without correction.</p>
         </div>
         <figure class="fig c5">
-          <a href="assets/img/fig_teaser.webp" target="_blank" rel="noopener">
-            <img src="assets/img/fig_teaser.webp" width="1400" height="1067" loading="lazy"
+          <a href="assets/img/fig_teaser.webp?v=90fb45a7b777" target="_blank" rel="noopener">
+            <img src="assets/img/fig_teaser.webp?v=90fb45a7b777" width="1400" height="1067" loading="lazy"
                  alt="Simulated shot: with ideal aim the object ball reaches the pocket; a 1 mm tip offset or a 1 degree heading error sends it into the cushion.">
           </a>
           <figcaption><b>Small stroke errors can turn a pot into a miss.</b> For fixed ball positions and a 25° cut,
@@ -180,6 +180,16 @@
           </ol>
         </div>
       </div>
+      <figure class="fig wide real-workflow">
+        <a href="assets/img/fig_real_workflow.webp?v=3017a7a88182" target="_blank" rel="noopener">
+          <img src="assets/img/fig_real_workflow.webp?v=3017a7a88182" width="2400" height="836" loading="lazy"
+            alt="Two independent real-robot shots: perception, belief-map planning, first-lowered-pose versus final aiming, and successful pocket entry.">
+        </a>
+        <figcaption><b>Two shots, the same workflow.</b> The middle- and corner-pocket examples show perception,
+          the robot's planned routes, aiming, and striking. In each aiming pair, Before is the first pose after the
+          cue has been lowered behind the cue ball. After is the final alignment before striking. The paired wrist
+          images use the same crop and scale. Insets show pocket entry.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -193,7 +203,8 @@
         <h3 class="title">A mobile robot with a custom cue mount</h3>
         <div class="split">
           <div class="prose c6">
-            <p>SpotOn uses a MAVER-X4 steerable-wheel base, a vertical lift, and Archer X7 7-DoF arms. A head-mounted
+            <p>Our robot platform uses a MAVER-X4 steerable-wheel base, a vertical lift, and Archer X7 7-DoF arms,
+              supplied by HexFellow. A head-mounted
               ZED&nbsp;2i observes the table, and a wrist RealSense D435i measures the cue relative to the balls.</p>
             <p>Our custom 3D-printed mount rigidly attaches the cue and the wrist camera to the arm. A seat fixes the
               cue's insertion depth, while a split clamp constrains lateral play and rotation of the tapered shaft. The
@@ -209,8 +220,8 @@
             </ul>
           </div>
           <figure class="fig c6">
-            <a href="assets/img/fig_hardware.webp" target="_blank" rel="noopener">
-              <img src="assets/img/fig_hardware.webp" width="1400" height="1340" loading="lazy"
+            <a href="assets/img/fig_hardware.webp?v=6b4a46820664" target="_blank" rel="noopener">
+              <img src="assets/img/fig_hardware.webp?v=6b4a46820664" width="1400" height="1340" loading="lazy"
                    alt="The robot with its base, lift, arms and head camera, and a close-up of the cue mount with split clamp, rigid wrist attachment, and wrist camera.">
             </a>
             <figcaption><b>Mobile platform and custom cue–camera mount.</b> The camera's RGB view includes the cue tip.</figcaption>
@@ -225,19 +236,22 @@
           using their returned observations and outcomes. New observations after every shot close the loop, so the
           robot can look again, replan, or retry.</p>
         <p class="text"><strong>One shot, step by step.</strong> Under the figure, ball 15 goes into the middle pocket,
-          called among fifteen balls. The figure marks the skill at work, and every image, clip, and number comes from
-          this one shot on the real robot.</p>
+          called among fifteen balls. The diagram marks the active skill. The recorded views below it follow this
+          one shot on the real robot.</p>
         <div class="walk" data-walk id="walkthrough">
           <figure class="fig wide flowfig">
             <div class="flow-frame">
-              <img src="assets/img/fig_pipeline.webp" width="2400" height="1426" loading="lazy"
+              <img src="assets/img/fig_pipeline.webp?v=85672d87ec32" width="2400" height="1426" loading="lazy"
                    alt="Pipeline diagram: a task agent schedules perception, shot planning, navigation, coarse-to-fine aiming, and striking; observations and execution feedback close the loop.">
               <svg class="flow" viewBox="0 0 495 294" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="er" d="M53.5,281 H490 V17 H211"/><path class="er" d="M53.5,274 V281"/><path class="er" d="M150.5,274 V281"/><path class="er" d="M247.5,274 V281"/><path class="er" d="M344.5,274 V281"/><path class="er" d="M441.5,274 V281"/><path class="da" d="M53.5,281 H490 V17 H211"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><path class="da thin" d="M53.5,274 V281"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><path class="da thin" d="M150.5,274 V281"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><path class="da thin" d="M247.5,274 V281"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><path class="da thin" d="M344.5,274 V281"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><path class="da thin" d="M441.5,274 V281"><animate attributeName="stroke-dashoffset" from="0" to="-5" dur="0.55s" repeatCount="indefinite"/></path><polygon class="hd" points="53.5,281 52.18,278 54.82,278"/><polygon class="hd" points="150.5,281 149.18,278 151.82,278"/><polygon class="hd" points="247.5,281 246.18,278 248.82,278"/><polygon class="hd" points="344.5,281 343.18,278 345.82,278"/><polygon class="hd" points="441.5,281 440.18,278 442.82,278"/><polygon class="hd" points="211,17 214.8,15.33 214.8,18.67"/><rect class="ring agent" data-flow="agent" x="87.8" y="2.8" width="125.4" height="29.4" rx="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.6;1" begin="indefinite" dur="1.3s"/></rect><circle class="pt" data-flow="rules" r="2" opacity="0"><animateMotion path="M57,17 H84" begin="indefinite" dur="0.5s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.5s"/></circle><circle class="pt" data-flow="call0" r="2" opacity="0"><animateMotion path="M151,30 V39 H53.5 V46" begin="indefinite" dur="0.64s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.64s"/></circle><circle class="pt" data-flow="back0" r="2" opacity="0"><animateMotion path="M53.5,274 V281 H490 V17 H211" begin="indefinite" dur="1.91s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="1.91s"/></circle><circle class="pt x" data-flow="hop0" r="2" opacity="0"><animateMotion path="M96.5,163 H106.5" begin="indefinite" dur="0.45s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.45s"/></circle><circle class="pt" data-flow="call1" r="2" opacity="0"><animateMotion path="M151,30 V39 H150.5 V46" begin="indefinite" dur="0.48s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.48s"/></circle><circle class="pt" data-flow="back1" r="2" opacity="0"><animateMotion path="M150.5,274 V281 H490 V17 H211" begin="indefinite" dur="1.77s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="1.77s"/></circle><circle class="pt x" data-flow="hop1" r="2" opacity="0"><animateMotion path="M193.5,163 H203.5" begin="indefinite" dur="0.45s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.45s"/></circle><circle class="pt" data-flow="call2" r="2" opacity="0"><animateMotion path="M151,30 V39 H247.5 V46" begin="indefinite" dur="0.64s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.64s"/></circle><circle class="pt" data-flow="back2" r="2" opacity="0"><animateMotion path="M247.5,274 V281 H490 V17 H211" begin="indefinite" dur="1.63s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="1.63s"/></circle><circle class="pt x" data-flow="hop2" r="2" opacity="0"><animateMotion path="M290.5,163 H300.5" begin="indefinite" dur="0.45s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.45s"/></circle><circle class="pt" data-flow="call3" r="2" opacity="0"><animateMotion path="M151,30 V39 H344.5 V46" begin="indefinite" dur="0.8s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.8s"/></circle><circle class="pt" data-flow="back3" r="2" opacity="0"><animateMotion path="M344.5,274 V281 H490 V17 H211" begin="indefinite" dur="1.49s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="1.49s"/></circle><circle class="pt x" data-flow="hop3" r="2" opacity="0"><animateMotion path="M387.5,163 H397.5" begin="indefinite" dur="0.45s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.45s"/></circle><circle class="pt" data-flow="call4" r="2" opacity="0"><animateMotion path="M151,30 V39 H441.5 V46" begin="indefinite" dur="0.96s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="0.96s"/></circle><circle class="pt" data-flow="back4" r="2" opacity="0"><animateMotion path="M441.5,274 V281 H490 V17 H211" begin="indefinite" dur="1.35s" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" begin="indefinite" dur="1.35s"/></circle></svg>
               <div class="walk-tabs" role="tablist" aria-label="The five skills, on one shot" style="top:13.741%;height:79.320%"><button class="walk-tab is-on" type="button" role="tab" id="walk-tab-1" aria-controls="walk-panel-1" aria-selected="true" aria-label="1. Perception" data-back="1.91" style="left:1.535%;width:18.545%"><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-2" aria-controls="walk-panel-2" aria-selected="false" tabindex="-1" aria-label="2. Shot planning" data-back="1.77" style="left:20.727%;width:18.949%"><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-3" aria-controls="walk-panel-3" aria-selected="false" tabindex="-1" aria-label="3. Navigation" data-back="1.63" style="left:40.323%;width:18.949%"><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-4" aria-controls="walk-panel-4" aria-selected="false" tabindex="-1" aria-label="4. Coarse-to-fine aiming" data-back="1.49" style="left:59.919%;width:18.949%"><i></i></button><button class="walk-tab" type="button" role="tab" id="walk-tab-5" aria-controls="walk-panel-5" aria-selected="false" tabindex="-1" aria-label="5. Striking" data-back="1.35" style="left:79.515%;width:19.354%"><i></i></button></div>
             </div>
-            <figcaption><b>A closed-loop pipeline for a precise mobile billiards robot.</b> Head bearing, wrist range, and
-              cue-relative bearing refine the ghost-ball aim and the surface contact point. Joint feedback drives residual
-              stroke correction. Tip-path curves are schematic.</figcaption>
+            <figcaption><b>Five connected skills, from observation to contact.</b> Perception builds the belief map.
+              Planning aims the cue ball at a ghost-ball center one diameter behind the target ball, then selects a
+              shot and reachable stance. Gray dashed routes show alternatives to the cyan selected shot. Navigation
+              reaches the stance. Head bearing, wrist range, and cue-relative bearing refine the collision target,
+              cue direction, and surface contact point. During striking, measured joints drive residual correction.
+              New observations and outcomes return to the task agent. Tip-path curves are schematic.</figcaption>
           </figure>
           <div class="walk-stage">
         <div class="walk-panel is-on" role="tabpanel" id="walk-panel-1" aria-labelledby="walk-tab-1" data-dur="7">
@@ -252,9 +266,34 @@
           <div class="walk-media"><div class="walk-row" style="--sum:2.453;--n:2"><figure class="wf" style="--ar:1.5556"><div class="wf-frame"><video muted playsinline preload="none" width="1120" height="720" poster="assets/img/walk/nav.webp" data-src="assets/video/walk/nav.mp4" aria-label="The robot drives a short distance to its stance at the table."></video></div><figcaption><b>Third-person view</b> 2× speed</figcaption></figure><figure class="wf" style="--ar:0.8972"><div class="wf-frame"><video muted playsinline preload="none" width="646" height="720" poster="assets/img/walk/nav_map.webp" data-src="assets/video/walk/nav_map.mp4" aria-label="Top view: the base moves onto the planned stance beside the table."></video></div><figcaption><b>Base drive</b> robot log: the base and its planned stance</figcaption></figure></div></div>
           <div class="walk-text split"><div class="prose c7"><h4>3. Navigation</h4><p>With the cue raised, the base follows a collision-free path to the stance on four independently steerable wheels, using AprilTag and odometry feedback.</p></div><ul class="facts c5"><li><span>Path on this shot</span><b>11 cm</b></li><li><span>Final position error</span><b>3.6 mm</b></li><li><span>Heading error</span><b>0.26°</b></li></ul></div>
         </div>
-        <div class="walk-panel" role="tabpanel" id="walk-panel-4" aria-labelledby="walk-tab-4" data-dur="13.97" hidden>
-          <div class="walk-media"><div class="walk-row" style="--sum:4;--n:3"><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="480" poster="assets/img/walk/aim_wrist.webp" data-src="assets/video/walk/aim_wrist.mp4" aria-label="The wrist camera looks along the cue while the base and the arm correct its placement."></video></div><figcaption><b>Wrist camera</b> 6× speed</figcaption></figure><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><img src="assets/img/walk/check_first.webp" width="960" height="720" loading="lazy" alt="First wrist check: the dashed cue line passes 15.3 millimeters left of the cue-ball center."><svg class="chk" viewBox="0 0 960 720" aria-hidden="true"><text class="chk-mm" x="521" y="545">15.3 mm</text><path class="chk-lead" d="M560 225 L539 275"/><text class="chk-ball" x="550" y="217">ball 15</text></svg></div><figcaption><b>First wrist check</b> the cue line passes 15.3&nbsp;mm left of the cue-ball center</figcaption></figure><figure class="wf" style="--ar:1.3333"><div class="wf-frame"><img src="assets/img/walk/check_last.webp" width="960" height="720" loading="lazy" alt="Last wrist check before the stroke: the cue line passes through the cue-ball center."><svg class="chk" viewBox="0 0 960 720" aria-hidden="true"><text class="chk-mm" x="557" y="363">0.0 mm</text><path class="chk-lead" d="M531 169 L510 219"/><text class="chk-ball" x="521" y="161">ball 15</text></svg></div><figcaption><b>Last check before the stroke</b> after base and arm corrections, through the center</figcaption></figure></div></div>
-          <div class="walk-text split"><div class="prose c7"><h4>4. Coarse-to-fine aiming</h4><p>Head-depth bias can corrupt the collision target, while base stopping errors change the cue's placement. The head view supplies the bearing from the cue ball to the object ball; close to the ball, the wrist view supplies their distance. Together they revise the collision target, and the cue's direction and placement are refined relative to it.</p></div><ul class="facts c5"><li><span>Wrist checks on this shot</span><b>12</b></li><li><span>Cue line to ball center, first check</span><b>15.3 mm</b></li><li><span>Last check</span><b>0.0 mm</b></li></ul></div>
+        <div class="walk-panel" role="tabpanel" id="walk-panel-4" aria-labelledby="walk-tab-4" data-dur="12.4" hidden>
+          <div class="walk-media">
+            <div class="walk-row" style="--sum:5.8788;--n:3">
+              <figure class="wf" style="--ar:1.3333">
+                <div class="wf-frame"><video muted playsinline preload="none" width="640" height="480"
+                  poster="assets/img/walk/aim_wrist.webp?v=c14aaebaccab" data-src="assets/video/walk/aim_wrist.mp4?v=2ddc33a7158c"
+                  aria-label="Wrist-camera recording from the first lowered cue pose through the final aiming check, at real speed."></video></div>
+                <figcaption><b>Local adjustment</b> real time</figcaption>
+              </figure>
+              <figure class="wf" style="--ar:2.2727">
+                <div class="wf-frame"><img src="assets/img/walk/check_first.webp?v=9ffa8e645497" width="200" height="88" loading="lazy"
+                  alt="Before: the cue has first been lowered behind the cue ball."></div>
+                <figcaption><b>Before</b> first lowered cue pose</figcaption>
+              </figure>
+              <figure class="wf" style="--ar:2.2727">
+                <div class="wf-frame"><img src="assets/img/walk/check_last.webp?v=649137de3aab" width="200" height="88" loading="lazy"
+                  alt="After: final cue placement immediately before striking, shown at the same crop and scale."></div>
+                <figcaption><b>After</b> final pre-strike alignment</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="walk-text prose"><h4>4. Coarse-to-fine aiming</h4>
+            <p>Head-depth bias can corrupt the collision target, while base stopping errors change cue placement.
+              The head view supplies the bearing from the cue ball to the object ball. Close to the ball, the wrist
+              supplies their distance and the cue-relative bearing. Together they update the collision target and cue
+              heading. The views above then compare placement when the cue is first lowered with the final alignment
+              before the stroke, at the same crop and scale.</p>
+          </div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-5" aria-labelledby="walk-tab-5" data-dur="12.4" hidden>
           <div class="walk-media"><div class="walk-tri" style="--ar:1.5000"><figure class="wf" style="--ar:1.5000"><div class="wf-frame"><video muted playsinline preload="none" width="1440" height="960" poster="assets/img/posters/ball15-s.webp" data-src="assets/video/gallery/ball15-s.mp4" aria-label="The robot strikes the cue ball and ball 15 drops into the middle pocket."></video></div><figcaption><b>Third-person view</b> real time</figcaption></figure><div class="walk-side"><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="360" data-src="assets/video/gallery/ball15-s-head.mp4" aria-label="The same stroke from the head camera."></video></div><figcaption><b>Head camera</b></figcaption></figure><figure class="wf" style="--ar:1.7778"><div class="wf-frame"><video muted playsinline preload="none" width="640" height="480" data-src="assets/video/gallery/ball15-s-wrist.mp4" aria-label="The same stroke from the wrist camera."></video></div><figcaption><b>Wrist camera</b></figcaption></figure></div></div></div>
@@ -308,8 +347,8 @@
         </div>
 
         <figure class="fig solo">
-          <a href="assets/img/fig_stroke_results.webp" target="_blank" rel="noopener">
-            <img src="assets/img/fig_stroke_results.webp" width="1400" height="700" loading="lazy"
+          <a href="assets/img/fig_stroke_results.webp?v=bf109b18d098" target="_blank" rel="noopener">
+            <img src="assets/img/fig_stroke_results.webp?v=bf109b18d098" width="1400" height="700" loading="lazy"
                  alt="Bar charts: 95th-percentile heading and lateral errors are lower with the SpotOn residual than with the reference only at every requested speed, and the achieved speed is closer to the request.">
           </a>
           <figcaption><b>Residual correction improves stroke tracking</b> across requested speeds, with matched tasks
@@ -385,8 +424,8 @@
             </dl>
           </div>
           <figure class="fig c6">
-            <a href="assets/img/fig_benchmark.webp" target="_blank" rel="noopener">
-              <img src="assets/img/fig_benchmark.webp" width="1400" height="1087" loading="lazy"
+            <a href="assets/img/fig_benchmark.webp?v=8788a4cb2822" target="_blank" rel="noopener">
+              <img src="assets/img/fig_benchmark.webp?v=8788a4cb2822" width="1400" height="1087" loading="lazy"
                    alt="Benchmark geometry on the table: cut angle, cue travel, and object-to-jaw distance for the left, middle, and right pockets.">
             </a>
             <figcaption>Cut angle <i>α</i>, cue travel <i>d</i><sub>c</sub>, and object-to-jaw distance <i>d</i><sub>o</sub>.</figcaption>

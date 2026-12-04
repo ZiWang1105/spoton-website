@@ -1,0 +1,48 @@
+{
+  "paper_revision": "68e3fea207a50e90434ca53bfabb1de725ed4148",
+  "encoding": "lossless WebP, rendered from the PDF without color grading",
+  "figures": {
+    "fig_teaser": {
+      "source": "figures/editable-20261114/teaser.pdf",
+      "source_sha256": "4a8c74666dd5c406799705cb039d7c4a99163a0cbb07b941453a988fe280b034",
+      "image_sha256": "90fb45a7b77716f717c4e41cf6e6214c5fc01e92faaad103b83d23ba65ffe055",
+      "width": 1400,
+      "height": 1067
+    },
+    "fig_hardware": {
+      "source": "figures/editable-20261114/hardware.pdf",
+      "source_sha256": "ead803fb420c855c10f3bf1a128045c40e2037135b2549ba87f7253d0c77d557",
+      "image_sha256": "6b4a4682066439f1aec3c2446fe4db98357fc5dab0224dfcf33742c22f550686",
+      "width": 1400,
+      "height": 1340
+    },
+    "fig_pipeline": {
+      "source": "figures/editable-20261114/pipeline.pdf",
+      "source_sha256": "bf27609ba71c2cf46f67efa9c645a1247b428828ed8035ef1ff5633713e4b72b",
+      "image_sha256": "85672d87ec3297085bceb6fe0a394b9fae29f72f36216fcd5a7c617494e2de69",
+      "width": 2400,
+      "height": 1426
+    },
+    "fig_benchmark": {
+      "source": "figures/editable-20261114/r1.pdf",
+      "source_sha256": "f4f9210aef145ed4eddced272c6aa2b2359f727be0314cf0231db41532e2d63b",
+      "image_sha256": "8788a4cb2822255d9d5fca27b6230e57a27ffba443efe17b3117c4c65e9a639e",
+      "width": 1400,
+      "height": 1087
+    },
+    "fig_stroke_results": {
+      "source": "figures/table-alternatives-20261114/table-12.pdf",
+      "source_sha256": "1266b1975d08c1194dc5ba0a5a97294b1a3c8759b784119ea7224c43657525fb",
+      "image_sha256": "bf109b18d09865c3a8dc3591207e5de9cb00e157fd43929b82da0c43864e006a",
+      "width": 1400,
+      "height": 700
+    },
+    "fig_real_workflow": {
+      "source": "figures/editable-20261114/real_belief.pdf",
+      "source_sha256": "7b0fac29a3b084dbb77a3554ae201a446b570f3b4ed1c07a44dc2e076c919d9f",
+      "image_sha256": "3017a7a88182abe01ee65ae26979682906eb5ee03a73390cc85cc45ffbc2b6e0",
+      "width": 2400,
+      "height": 836
+    }
+  }
+}

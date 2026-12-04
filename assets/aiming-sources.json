@@ -1,0 +1,26 @@
+{
+  "recording": "outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_wrist.mp4",
+  "frame_range_inclusive": [
+    532,
+    717
+  ],
+  "first_check": "008, first address after lowering the cue",
+  "last_check": "011, final address",
+  "first_frame": {
+    "frame": "532",
+    "wall_s": "1794114011.892",
+    "monotonic_s": "522384.863",
+    "context": "segment 0 AIMED"
+  },
+  "last_frame": {
+    "frame": "717",
+    "wall_s": "1794114024.251",
+    "monotonic_s": "522397.222",
+    "context": "segment 0 AIMED"
+  },
+  "fps": 15.0,
+  "playback_speed": 1,
+  "display_transform": "The same fixed wrist-camera transform used for the paper figures",
+  "stills": "The exact first-address and final-address crops used in the current paper figure",
+  "video_sha256": "2ddc33a7158ce32c9c66a6e948d7404b3e5be4ef4b3395bfeae2709c0b32eabb"
+}
