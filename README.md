@@ -36,7 +36,7 @@ or URL. Update it with verified publication metadata before restoring the sectio
 |---|---|
 | Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
 | Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
-| Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked. The current paper figure below the gallery compares two real workflows, with first-lowered-pose and final-alignment wrist views |
+| Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked. The current paper figure below the gallery compares two real workflows, with initial-descent and final-alignment wrist views |
 | Method | The robot and its cue mount; the pipeline figure joined with one called shot (ball 15 into the middle pocket) followed through the five skills: the figure outlines the skill at work and moves (the agent's call travels to the skill, its result returns along the feedback bus), while under it the step shows the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, or the stroke in three synchronized views; clicking a skill in the figure opens its step; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), and coarse-to-fine against head-only aiming |
 
@@ -55,7 +55,7 @@ assets/paper/SpotOn.pdf      camera-ready main paper and appendix, bundled as on
 assets/paper/SpotOn.bib      saved citation for restoration once the arXiv entry is public
 assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), posters
 assets/figure-sources.json  source-PDF hashes and dimensions of the current paper figures
-assets/aiming-sources.json  original frame range of the first-lowered-pose aiming video
+assets/aiming-sources.json  original video frame range and initial-descent/final-alignment still provenance
 assets/img/walk/            stills of the method walkthrough: head-camera look, belief map, two wrist checks, posters
 assets/video/hero.mp4       the hero loop
 assets/video/gallery/       per gallery shot: the phone clip, and the head-camera and wrist-camera clips of the same seconds (-head, -wrist)
@@ -96,8 +96,9 @@ The gallery and result clips are third-person phone videos of the real robot at 
 960 px high). Each is cropped to the table and the robot and trimmed to one stroke. People and screens in the
 background are blurred. The head-camera (640 x 360) and wrist-camera (640 x 480) clips are the robot's own recordings
 of the same seconds, with the display grading of the paper's figures. The base-drive walkthrough plays at 2x,
-as marked. The aiming walkthrough plays at real speed, starting at the first lowered cue pose and ending at
-the final check. Its before/after stills use the same crops as the paper's real-workflow figure.
+as marked. The aiming video shows the final local alignment corrections at real speed. Its before/after stills
+compare the earlier first cue descent, before wrist-driven corrections, with the final pre-strike alignment.
+These stills use the same crops as the paper's real-workflow figure.
 The gallery clips come in three shapes: 3:5 (side views filmed upright), 3:2 (side views filmed in landscape), and 1:1
 (top-down views). The stage has one height for all of them; a 3:2 shot spans the column, the narrower shapes sit in
 its middle. The wrist-camera clip (4:3) is shown cropped to 16:9, the size of the head-camera clip.

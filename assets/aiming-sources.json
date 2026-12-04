@@ -4,7 +4,8 @@
     532,
     717
   ],
-  "first_check": "008, first address after lowering the cue",
+  "video_scope": "Final local alignment corrections, after earlier wrist corrections",
+  "first_check": "008, first address check after earlier hover-stage wrist corrections",
   "last_check": "011, final address",
   "first_frame": {
     "frame": "532",
@@ -21,6 +22,117 @@
   "fps": 15.0,
   "playback_speed": 1,
   "display_transform": "The same fixed wrist-camera transform used for the paper figures",
-  "stills": "The exact first-address and final-address crops used in the current paper figure",
+  "stills": "The exact initial-descent and final-address crops used in the current paper figure",
+  "still_provenance": {
+    "before_definition": "First stationary pose after the cue descends from travel, before wrist-driven corrections.",
+    "after_definition": "Final address check before the stroke.",
+    "before_log_stage": "hover",
+    "crop_xyxy_px": [
+      195,
+      200,
+      445,
+      310
+    ],
+    "display_transform": "figures/belief-composed-20261111/display/camera_match_manifest.json",
+    "display_transform_sha256": "b389749e8ad78cc98ff6fb11b8e5595279904e232f05798469c97ea2458332f3",
+    "frames": [
+      {
+        "case": "middle",
+        "state": "before",
+        "video": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_205745/recordings/20261107_205858/wrist.mp4",
+        "frame_zero_based": 222,
+        "timestamp": {
+          "frame": "222",
+          "wall_s": "1794113953.135",
+          "monotonic_s": "522326.106",
+          "context": "segment 0 HOVER"
+        },
+        "check": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_logs/wrist_checks/000.json",
+        "check_sha256": "26afdf4120179fb61d8e7a78065ca52e5460789551f0ac58b6f5edaf2d897b56",
+        "check_stage": "hover",
+        "check_stamp": 522326.080269247,
+        "raw_rgb_sha256": "7fa977fe0e801278dcc466e8f524e57e3c0898dc92209a92e523a8f78d2cf1d1",
+        "output": "figures/assets/initial-descent-aiming-20261204/middle_before.png",
+        "output_sha256": "442db483c99afeca9a900b1271ce161dc51e0933c2e2d838d06ee68095b65056",
+        "display_metrics": {
+          "negative_gamut_pixels_compressed": 8798,
+          "highlight_pixels_compressed": 42912,
+          "new_pixels_with_channel_255": 0
+        }
+      },
+      {
+        "case": "middle",
+        "state": "after",
+        "video": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_205745/recordings/20261107_205936/wrist.mp4",
+        "frame_zero_based": 717,
+        "timestamp": {
+          "frame": "717",
+          "wall_s": "1794114024.251",
+          "monotonic_s": "522397.222",
+          "context": "segment 0 AIMED"
+        },
+        "check": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_logs/wrist_checks/011.json",
+        "check_sha256": "055c6847143819569bed20160e006b885132963e770b5125853dd385134c46e2",
+        "check_stage": "address",
+        "check_stamp": 522397.198425035,
+        "raw_rgb_sha256": "67866879410790d7b214445d56227dbd6b7f3a6b249ec05d042be357617dcd47",
+        "output": "figures/assets/initial-descent-aiming-20261204/middle_after.png",
+        "output_sha256": "ce9490e3717c9098b48950e058a1f1813c2871c37dad92ad4dc3d795866f8840",
+        "display_metrics": {
+          "negative_gamut_pixels_compressed": 13741,
+          "highlight_pixels_compressed": 72285,
+          "new_pixels_with_channel_255": 0
+        }
+      },
+      {
+        "case": "corner",
+        "state": "before",
+        "video": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_211415/recordings/20261107_211548/wrist.mp4",
+        "frame_zero_based": 614,
+        "timestamp": {
+          "frame": "614",
+          "wall_s": "1794114989.526",
+          "monotonic_s": "523362.497",
+          "context": "segment 0 HOVER"
+        },
+        "check": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_logs/wrist_checks/000.json",
+        "check_sha256": "2db25e4a331e5459ba0f7130ff9bc5f872e85f6c19ab148458155290ab777e7c",
+        "check_stage": "hover",
+        "check_stamp": 523362.49615651,
+        "raw_rgb_sha256": "36dfa51fe8c4a6c583a74f4c0762e86bc47ccc28f1c86c095f5f6c61337f4fd1",
+        "output": "figures/assets/initial-descent-aiming-20261204/corner_before.png",
+        "output_sha256": "2f6f6407c091033986015a1c892ada9d0f5950ee059ea96d77114afa0fe1279f",
+        "display_metrics": {
+          "negative_gamut_pixels_compressed": 9098,
+          "highlight_pixels_compressed": 15162,
+          "new_pixels_with_channel_255": 0
+        }
+      },
+      {
+        "case": "corner",
+        "state": "after",
+        "video": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_211415/recordings/20261107_211548/wrist.mp4",
+        "frame_zero_based": 1167,
+        "timestamp": {
+          "frame": "1167",
+          "wall_s": "1794115026.424",
+          "monotonic_s": "523399.396",
+          "context": "segment 0 AIMED"
+        },
+        "check": "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_logs/wrist_checks/006.json",
+        "check_sha256": "5f2d00318b7b01c0941239ccac0e50291794447a7878c796406364dc1b836dc9",
+        "check_stage": "address",
+        "check_stamp": 523399.389476386,
+        "raw_rgb_sha256": "9966976e8e9f829c0243e07773e0879d2cf8ab6ce30364ffa5f3858a14eb1ec4",
+        "output": "figures/assets/initial-descent-aiming-20261204/corner_after.png",
+        "output_sha256": "c4abc3f8c1f105b15b11ea7f06294b4fa7d97f3244f3b4f7d8383911fcc5c505",
+        "display_metrics": {
+          "negative_gamut_pixels_compressed": 8090,
+          "highlight_pixels_compressed": 62013,
+          "new_pixels_with_channel_255": 0
+        }
+      }
+    ]
+  },
   "video_sha256": "2ddc33a7158ce32c9c66a6e948d7404b3e5be4ef4b3395bfeae2709c0b32eabb"
 }

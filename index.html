@@ -181,13 +181,13 @@
         </div>
       </div>
       <figure class="fig wide real-workflow">
-        <a href="assets/img/fig_real_workflow.webp?v=3017a7a88182" target="_blank" rel="noopener">
-          <img src="assets/img/fig_real_workflow.webp?v=3017a7a88182" width="2400" height="836" loading="lazy"
-            alt="Two independent real-robot shots: perception, belief-map planning, first-lowered-pose versus final aiming, and successful pocket entry.">
+        <a href="assets/img/fig_real_workflow.webp?v=e325072d594e" target="_blank" rel="noopener">
+          <img src="assets/img/fig_real_workflow.webp?v=e325072d594e" width="2400" height="836" loading="lazy"
+            alt="Two independent real-robot shots: perception, belief-map planning, initial cue descent versus final aiming, and successful pocket entry.">
         </a>
         <figcaption><b>Two shots, the same workflow.</b> The middle- and corner-pocket examples show perception,
-          the robot's planned routes, aiming, and striking. In each aiming pair, Before is the first pose after the
-          cue has been lowered behind the cue ball. After is the final alignment before striking. The paired wrist
+          the robot's planned routes, aiming, and striking. In each aiming pair, Before is the first cue descent,
+          before wrist-driven corrections. After is the final alignment before striking. The paired wrist
           images use the same crop and scale. Insets show pocket entry.</figcaption>
       </figure>
     </div>
@@ -272,16 +272,16 @@
               <figure class="wf" style="--ar:1.3333">
                 <div class="wf-frame"><video muted playsinline preload="none" width="640" height="480"
                   poster="assets/img/walk/aim_wrist.webp?v=c14aaebaccab" data-src="assets/video/walk/aim_wrist.mp4?v=2ddc33a7158c"
-                  aria-label="Wrist-camera recording from the first lowered cue pose through the final aiming check, at real speed."></video></div>
-                <figcaption><b>Local adjustment</b> real time</figcaption>
+                  aria-label="Wrist-camera recording of the final local alignment corrections, at real speed."></video></div>
+                <figcaption><b>Final alignment corrections</b> real time</figcaption>
               </figure>
               <figure class="wf" style="--ar:2.2727">
-                <div class="wf-frame"><img src="assets/img/walk/check_first.webp?v=9ffa8e645497" width="200" height="88" loading="lazy"
-                  alt="Before: the cue has first been lowered behind the cue ball."></div>
-                <figcaption><b>Before</b> first lowered cue pose</figcaption>
+                <div class="wf-frame"><img src="assets/img/walk/check_first.webp?v=9daf846e8044" width="250" height="110" loading="lazy"
+                  alt="Before: the first cue descent, before wrist-driven corrections."></div>
+                <figcaption><b>Before</b> first cue descent</figcaption>
               </figure>
               <figure class="wf" style="--ar:2.2727">
-                <div class="wf-frame"><img src="assets/img/walk/check_last.webp?v=649137de3aab" width="200" height="88" loading="lazy"
+                <div class="wf-frame"><img src="assets/img/walk/check_last.webp?v=2d995b469097" width="250" height="110" loading="lazy"
                   alt="After: final cue placement immediately before striking, shown at the same crop and scale."></div>
                 <figcaption><b>After</b> final pre-strike alignment</figcaption>
               </figure>
@@ -291,8 +291,8 @@
             <p>Head-depth bias can corrupt the collision target, while base stopping errors change cue placement.
               The head view supplies the bearing from the cue ball to the object ball. Close to the ball, the wrist
               supplies their distance and the cue-relative bearing. Together they update the collision target and cue
-              heading. The views above then compare placement when the cue is first lowered with the final alignment
-              before the stroke, at the same crop and scale.</p>
+              heading. The stills compare the first cue descent, before wrist-driven corrections, with the final
+              alignment before the stroke at the same crop and scale. The video shows the final local adjustments.</p>
           </div>
         </div>
         <div class="walk-panel" role="tabpanel" id="walk-panel-5" aria-labelledby="walk-tab-5" data-dur="12.4" hidden>
