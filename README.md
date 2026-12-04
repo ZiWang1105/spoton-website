@@ -1,13 +1,13 @@
-# SpotOn project website (draft)
+# SpotOn project website
 
-Static single-page site for *SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot*.
+Static single-page site for *SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot — Robotics Is a Contact Game*.
 
-**Not published.** The repository is private, GitHub Pages is off, and the page carries
-`<meta name="robots" content="noindex, nofollow">` until publication.
+**Camera-ready release files.** The page carries `<meta name="robots" content="noindex, nofollow">` until website publication.
+Website hosting remains pending; pushing this repository to GitHub does not enable hosting.
 
-The repository is self-contained: `index.html` and everything it loads (styles, scripts, fonts, 33 images, and
-43 videos, 20 MB in total) are in `assets/`. The page requests nothing from other servers, so publishing it only
-means serving this folder.
+The website assets are local: styles, scripts, fonts, images, videos, and paper downloads are in `assets/`.
+The page loads no resources from other servers. The Paper button opens the bundled camera-ready PDF,
+which combines the main paper and appendix in `assets/paper/SpotOn.pdf`.
 
 ## Preview locally
 
@@ -20,14 +20,15 @@ Opening `index.html` directly from disk also works.
 
 ## Before publishing
 
-- [ ] Paper, arXiv, and code links (the three "soon" buttons in the hero)
-- [ ] Citation: the page has no BibTeX section yet; add one when the paper has a venue or an arXiv identifier
-- [ ] Remove the `noindex, nofollow` robots meta tag
-- [ ] Add `og:url` and `og:image` with absolute URLs of the published site
-- [ ] Enable hosting, e.g. GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/`
-      (on a free GitHub account, Pages needs the repository to be public)
+- [ ] Check that the PDF, visible title, HTML title and citation metadata, and both BibTeX copies use the same final title and author order.
+- [ ] Check the exact acknowledgment and grant number against the final paper.
+- [ ] Set `og:url` and `og:image` using the confirmed public site URL.
+- [ ] At publication, remove the `noindex, nofollow` robots meta tag and enable the chosen hosting.
+- [ ] Open the public page and verify the Paper and Download BibTeX links after deployment.
 
-All of these are marked `TODO(before publishing)` in `index.html`.
+The arXiv and Code buttons remain disabled until verified public links are available. They do not block a paper-only release.
+The citation is an `@misc` entry for 2026 with no unverified venue, arXiv identifier, or URL. Update both the inline citation
+and `assets/paper/SpotOn.bib` when publication metadata becomes available.
 
 ## What is on the page
 
@@ -38,6 +39,8 @@ All of these are marked `TODO(before publishing)` in `index.html`.
 | Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked |
 | Method | The robot and its cue mount; the pipeline figure joined with one called shot (ball 15 into the middle pocket) followed through the five skills: the figure outlines the skill at work and moves (the agent's call travels to the skill, its result returns along the feedback bus), while under it the step shows the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, or the stroke in three synchronized views; clicking a skill in the figure opens its step; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), coarse-to-fine against head-only aiming, and failure cases |
+| Citation | The six-author BibTeX entry and a downloadable `.bib` file |
+| Acknowledgments | FHL Vive Center for Enhanced Reality and DARPA TIAMAT support |
 
 Every number on the page is taken from the paper.
 
@@ -49,6 +52,8 @@ assets/css/style.css        styles
 assets/js/main.js           the gallery stage, the method walkthrough, synchronized clip groups, the stroke figure, the contents menu
 assets/js/stroke-data.js    tip paths of one simulated stroke with and without the correction (drawn by main.js)
 assets/fonts/               Page Serif: the fallback for devices without Times New Roman (a subset of Liberation Serif, WOFF2), with its license
+assets/paper/SpotOn.pdf      camera-ready main paper and appendix, bundled as one PDF
+assets/paper/SpotOn.bib      downloadable citation, matching the inline BibTeX
 assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), posters
 assets/img/walk/            stills of the method walkthrough: head-camera look, belief map, two wrist checks, posters
 assets/video/hero.mp4       the hero loop

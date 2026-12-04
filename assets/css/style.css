@@ -112,6 +112,7 @@ button { font: inherit; color: inherit; }
 .wordmark { font-weight: 400; font-size: clamp(60px, 9vw, 108px); line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
 .wordmark em { font-style: italic; color: inherit; padding-right: 0.03em; }
 .hero-title { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.25; margin: clamp(14px, 1.8vw, 22px) auto 0; max-width: 28em; text-wrap: balance; }
+.hero-subtitle { margin: 8px auto 0; font-size: var(--t-4); color: var(--ink-2); }
 .authors {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px;
   margin: clamp(20px, 2.4vw, 28px) auto 0; padding: 0; max-width: 900px; font-size: 18.5px; line-height: 1.4;
@@ -148,6 +149,10 @@ button { font: inherit; color: inherit; }
 .section + .section > .wrap { background: linear-gradient(var(--line), var(--line)) no-repeat var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px; }
 .block + .block { margin-top: clamp(52px, 6vw, 76px); }
 .gap-top { margin-top: clamp(30px, 4vw, 44px); }
+.citation {
+  margin: 0 0 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r);
+  color: var(--ink-2); font-size: var(--t-2); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+}
 
 /* the 12-column grid of split blocks */
 .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px var(--g); align-items: start; }
