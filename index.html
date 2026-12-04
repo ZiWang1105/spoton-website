@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot — Robotics Is a Contact Game</title>
+  <title>SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game</title>
   <meta name="description" content="SpotOn is a mobile billiards robot that plans, aims, and strikes its own shots with onboard head and wrist cameras, coarse-to-fine aiming, and learned stroke correction.">
   <meta name="author" content="Zi Wang, Bike Zhang, Haoru Xue, Wenli Xiao, Yen-Jen Wang, S. Shankar Sastry">
-  <meta name="citation_title" content="SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot — Robotics Is a Contact Game">
+  <meta name="citation_title" content="SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game">
   <meta name="citation_author" content="Zi Wang">
   <meta name="citation_author" content="Bike Zhang">
   <meta name="citation_author" content="Haoru Xue">
@@ -17,7 +17,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot — Robotics Is a Contact Game">
+  <meta property="og:title" content="SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game">
   <meta property="og:description" content="A mobile billiards robot that plans, aims, and strikes its own shots.">
   <!-- TODO(before publishing): og:url and og:image (assets/img/posters/hero.webp) as absolute URLs of the published site. -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2343AAA9'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
@@ -55,10 +55,7 @@
         <li><a href="#kick">Kick shot</a></li>
         <li><a href="#benchmark">Benchmark</a></li>
         <li><a href="#aiming-comparison">Aiming ablation</a></li>
-        <li><a href="#failures">Failure cases</a></li>
       </ul></li>
-    <li><a href="#citation">Citation</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ul>
 </aside>
 <div class="content">
@@ -68,14 +65,13 @@
   <section class="hero">
     <div class="wrap">
       <h1 class="wordmark" aria-label="SpotOn">Spot<em>On</em></h1>
-      <p class="hero-title">Precise Aiming and Striking with a Mobile Billiards Robot</p>
+      <p class="hero-title">From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot</p>
       <p class="hero-subtitle">— Robotics Is a Contact Game</p>
       <ul class="authors"><li><a href="https://ziwang1105.github.io/" target="_blank" rel="noopener">Zi Wang</a><sup>1</sup></li><li><a href="https://bikezhang106.github.io/" target="_blank" rel="noopener">Bike Zhang</a><sup>1</sup></li><li><a href="https://haoruxue.github.io/" target="_blank" rel="noopener">Haoru Xue</a><sup>1</sup></li><li><a href="https://wenlixiao-cs.github.io/" target="_blank" rel="noopener">Wenli Xiao</a><sup>2</sup></li><li><a href="https://yenjen.me/" target="_blank" rel="noopener">Yen-Jen Wang</a><sup>1</sup></li><li><a href="https://people.eecs.berkeley.edu/~sastry/" target="_blank" rel="noopener">S. Shankar Sastry</a><sup>1</sup></li></ul>
       <p class="affiliations"><span><sup>1</sup>University of California, Berkeley</span><span><sup>2</sup>Carnegie Mellon University</span></p>
       <div class="actions">
         <a class="btn btn-primary" href="#gallery">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch the shots</a>
-        <a class="btn" href="assets/paper/SpotOn.pdf" target="_blank" rel="noopener">Paper</a>
         <!-- TODO(when available): replace the arXiv and code placeholders with their verified public links. -->
         <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
         <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
@@ -436,48 +432,11 @@
         </div>
       </div>
 
-      <!-- failures -->
-      <div class="block" id="failures">
-        <h3 class="title">Where it misses</h3>
-        <p class="text">Directional misses predominate. Analysis of 35 benchmark misses identifies 16 undercuts (too
-          thick), 12 overcuts (too thin), four lateral misses on straight shots, two stopping short at the pocket, and one
-          missing the object ball.</p>
-        <div class="row duo">
-          <figure class="tile"><video data-loop loop muted playsinline preload="none" width="946" height="960" poster="assets/img/posters/miss-thick.webp" style="--ar:0.9854"><source src="assets/video/clips/miss-thick.mp4" type="video/mp4"></video><figcaption>Too thick<small>45° cut into the right corner pocket</small></figcaption></figure>
-          <figure class="tile"><video data-loop loop muted playsinline preload="none" width="930" height="960" poster="assets/img/posters/miss-thin.webp" style="--ar:0.9688"><source src="assets/video/clips/miss-thin.mp4" type="video/mp4"></video><figcaption>Too thin<small>45° cut into the left corner pocket</small></figcaption></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="citation">
-    <div class="wrap">
-      <h2 class="display">Citation</h2>
-      <pre class="citation"><code>@misc{wang2026spoton,
-  title = {{SpotOn}: Precise Aiming and Striking with a Mobile Billiards Robot --- Robotics Is a Contact Game},
-  author = {Wang, Zi and Zhang, Bike and Xue, Haoru and Xiao, Wenli
-            and Wang, Yen-Jen and Sastry, S. Shankar},
-  year = {2026}
-}</code></pre>
-      <a class="btn" href="assets/paper/SpotOn.bib" download>Download BibTeX</a>
-    </div>
-  </section>
-
-  <section class="section" id="acknowledgments">
-    <div class="wrap">
-      <h2 class="display">Acknowledgments</h2>
-      <p class="text">This work was performed in the FHL Vive Center for Enhanced Reality and was supported by the program “Design of Robustly Implementable Autonomous and Intelligent Machines (TIAMAT),” Defense Advanced Research Projects Agency award number HR00112490425.</p>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <p>SpotOn: Precise Aiming and Striking with a Mobile Billiards Robot — Robotics Is a Contact Game</p>
-    <p>Clips show the real robot at real speed unless a speed is marked. People and screens in the background are blurred.</p>
-  </div>
-</footer>
 </div>
 </div>
 

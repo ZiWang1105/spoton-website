@@ -111,8 +111,9 @@ button { font: inherit; color: inherit; }
 .hero { padding-top: clamp(36px, 5vw, 64px); text-align: center; }
 .wordmark { font-weight: 400; font-size: clamp(60px, 9vw, 108px); line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
 .wordmark em { font-style: italic; color: inherit; padding-right: 0.03em; }
-.hero-title { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.25; margin: clamp(14px, 1.8vw, 22px) auto 0; max-width: 28em; text-wrap: balance; }
-.hero-subtitle { margin: 8px auto 0; font-size: var(--t-4); color: var(--ink-2); }
+.hero-title, .hero-subtitle { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.25; }
+.hero-title { margin: clamp(14px, 1.8vw, 22px) auto 0; max-width: 28em; text-wrap: balance; }
+.hero-subtitle { margin: 8px auto 0; color: var(--ink-2); }
 .authors {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px;
   margin: clamp(20px, 2.4vw, 28px) auto 0; padding: 0; max-width: 900px; font-size: 18.5px; line-height: 1.4;
