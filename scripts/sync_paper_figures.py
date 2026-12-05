@@ -34,12 +34,9 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper-dir", type=Path, default=SITE.parent / "cvpr2027-overleaf")
-    parser.add_argument("--include-real-workflow", action="store_true")
     args = parser.parse_args()
     paper = args.paper_dir.resolve()
     figures = dict(FIGURES)
-    if args.include_real_workflow:
-        figures["fig_real_workflow"] = ("editable-20261114/real_belief.pdf", 2400)
     page_path = SITE / "index.html"
     page = page_path.read_text()
     manifest = {
