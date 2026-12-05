@@ -1,0 +1,1564 @@
+[
+  {
+    "path": "assets/img/fig_benchmark.webp",
+    "media": "image",
+    "width": 1400,
+    "height": 1087,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/fig_hardware.webp",
+    "media": "image",
+    "width": 1400,
+    "height": 1340,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/fig_pipeline.webp",
+    "media": "image",
+    "width": 2400,
+    "height": 1426,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/fig_real_workflow.webp",
+    "media": "image",
+    "width": 2400,
+    "height": 836,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/fig_stroke_results.webp",
+    "media": "image",
+    "width": 1400,
+    "height": 700,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/fig_teaser.webp",
+    "media": "image",
+    "width": 1400,
+    "height": 1067,
+    "kind": "paper_figure"
+  },
+  {
+    "path": "assets/img/posters/ball15-s.webp",
+    "media": "image",
+    "width": 960,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/ball15-s.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/ball3-se.webp",
+    "media": "image",
+    "width": 960,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/ball3-se.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/cut-corner-close.webp",
+    "media": "image",
+    "width": 960,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/cut-corner-close.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/cut-corner-wide.webp",
+    "media": "image",
+    "width": 959,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/cut-corner-wide.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/cut-middle.webp",
+    "media": "image",
+    "width": 960,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/cut-middle.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/english-left-english.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/english-left-english.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/english-right-english.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/english-right-english.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/english-straight.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/english-straight.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/hero.webp",
+    "media": "image",
+    "width": 1600,
+    "height": 900,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/hero.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/high.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/high.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/kick.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/kick.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/low.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/low.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/r1-n-c30-q45-o30-s2.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/r1-n-c30-q45-o30-s2.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/r1-n-c45-q45-o30-s1.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/r1-n-c45-q45-o30-s1.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/r1-ne-c00-q45-o30-s2.webp",
+    "media": "image",
+    "width": 640,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/r1-ne-c45-q45-o30-s2.webp",
+    "media": "image",
+    "width": 384,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/r1-nw-c45-q45-o30-s3.webp",
+    "media": "image",
+    "width": 640,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/vertical-centre.webp",
+    "media": "image",
+    "width": 391,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/vertical-centre.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/vertical-high.webp",
+    "media": "image",
+    "width": 391,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/vertical-high.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/posters/vertical-low.webp",
+    "media": "image",
+    "width": 392,
+    "height": 640,
+    "kind": "poster",
+    "source_video_candidates": [
+      "assets/video/clips/vertical-low.mp4"
+    ]
+  },
+  {
+    "path": "assets/img/walk/aim_wrist.webp",
+    "media": "image",
+    "width": 640,
+    "height": 480,
+    "kind": "photo",
+    "matching_video": "assets/video/walk/aim_wrist.mp4"
+  },
+  {
+    "path": "assets/img/walk/belief.webp",
+    "media": "image",
+    "width": 1200,
+    "height": 704,
+    "kind": "schematic",
+    "matching_video": "assets/video/walk/belief.mp4"
+  },
+  {
+    "path": "assets/img/walk/check_first.webp",
+    "media": "image",
+    "width": 250,
+    "height": 110,
+    "kind": "photo",
+    "matching_video": "assets/video/walk/check_first.mp4"
+  },
+  {
+    "path": "assets/img/walk/check_last.webp",
+    "media": "image",
+    "width": 250,
+    "height": 110,
+    "kind": "photo",
+    "matching_video": "assets/video/walk/check_last.mp4"
+  },
+  {
+    "path": "assets/img/walk/head.webp",
+    "media": "image",
+    "width": 1280,
+    "height": 720,
+    "kind": "photo",
+    "matching_video": "assets/video/walk/head.mp4"
+  },
+  {
+    "path": "assets/img/walk/nav.webp",
+    "media": "image",
+    "width": 1120,
+    "height": 720,
+    "kind": "photo",
+    "matching_video": "assets/video/walk/nav.mp4"
+  },
+  {
+    "path": "assets/img/walk/nav_map.webp",
+    "media": "image",
+    "width": 646,
+    "height": 720,
+    "kind": "schematic",
+    "matching_video": "assets/video/walk/nav_map.mp4"
+  },
+  {
+    "path": "assets/img/walk/plan.webp",
+    "media": "image",
+    "width": 1200,
+    "height": 704,
+    "kind": "schematic",
+    "matching_video": "assets/video/walk/plan.mp4"
+  },
+  {
+    "path": "assets/video/clips/english-left-english.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 180,
+    "duration_s": 6.0,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/left_english.MOV"
+    ],
+    "source_key": "left_english",
+    "sam_key": "web_english-left-english",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/left_english.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.99754721609026,
+        "frames": 1223,
+        "duration_s": 40.77,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/clips/english-right-english.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 180,
+    "duration_s": 6.0,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/right_english.MOV"
+    ],
+    "source_key": "right_english",
+    "sam_key": "web_english-right-english",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/right_english.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.996629592180653,
+        "frames": 890,
+        "duration_s": 29.67,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/clips/english-straight.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 180,
+    "duration_s": 6.0,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_8397d7f419a7455d/IMG_5714.MOV"
+    ],
+    "source_key": "straight",
+    "sam_key": "web_english-straight",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_8397d7f419a7455d/IMG_5714.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.997177042843802,
+        "frames": 6907,
+        "duration_s": 230.255,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/clips/vertical-centre.mp4",
+    "media": "video",
+    "width": 586,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 174,
+    "duration_s": 5.8,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5803.MOV"
+    ],
+    "source_key": "centre",
+    "sam_key": "web_vertical-centre",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5803.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.984342379958246,
+        "frames": 383,
+        "duration_s": 12.7733,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/clips/vertical-high.mp4",
+    "media": "video",
+    "width": 586,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 174,
+    "duration_s": 5.8,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5807.MOV"
+    ],
+    "source_key": "high",
+    "sam_key": "web_vertical-high",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5807.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.985007496251875,
+        "frames": 400,
+        "duration_s": 13.34,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/clips/vertical-low.mp4",
+    "media": "video",
+    "width": 588,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 174,
+    "duration_s": 5.8,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5804.MOV"
+    ],
+    "source_key": "low",
+    "sam_key": "web_vertical-low",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5804.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983218347939587,
+        "frames": 536,
+        "duration_s": 17.8767,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball15-s-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_head.mp4"
+    ],
+    "source_key": "ball15_S",
+    "sam_key": "web_ball15-s_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 668,
+        "duration_s": 44.5333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball15-s-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_wrist.mp4"
+    ],
+    "source_key": "ball15_S",
+    "sam_key": "web_ball15-s_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 993,
+        "duration_s": 66.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball15-s.mp4",
+    "media": "video",
+    "width": 1440,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV"
+    ],
+    "source_key": "ball15_S",
+    "sam_key": "web_ball15-s",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983723121733917,
+        "frames": 3500,
+        "duration_s": 116.73,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball3-se-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_head.mp4"
+    ],
+    "source_key": "ball3_SE",
+    "sam_key": "web_ball3-se_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1228,
+        "duration_s": 81.8667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball3-se-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_wrist.mp4"
+    ],
+    "source_key": "ball3_SE",
+    "sam_key": "web_ball3-se_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/robot_wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1824,
+        "duration_s": 121.6,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/ball3-se.mp4",
+    "media": "video",
+    "width": 1440,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/phone_IMG_5767.MOV"
+    ],
+    "source_key": "ball3_SE",
+    "sam_key": "web_ball3-se",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/phone_IMG_5767.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983363115410686,
+        "frames": 3244,
+        "duration_s": 108.1933,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-close-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261105_233927/recordings/20261105_234018/head.mp4"
+    ],
+    "sam_key": "web_cut-corner-close_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261105_233927/recordings/20261105_234018/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1587,
+        "duration_s": 105.8,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-close-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261105_233927/recordings/20261105_234018/wrist.mp4"
+    ],
+    "sam_key": "web_cut-corner-close_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261105_233927/recordings/20261105_234018/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 2329,
+        "duration_s": 155.2667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-close.mp4",
+    "media": "video",
+    "width": 1440,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_e239a71af9474335/1106_40degrees.MOV"
+    ],
+    "sam_key": "web_cut-corner-close",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_e239a71af9474335/1106_40degrees.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.997678198281868,
+        "frames": 646,
+        "duration_s": 21.535,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-wide-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261103_200214/recordings/20261103_203117/head.mp4"
+    ],
+    "sam_key": "web_cut-corner-wide_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261103_200214/recordings/20261103_203117/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1021,
+        "duration_s": 68.0667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-wide-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261103_200214/recordings/20261103_203117/wrist.mp4"
+    ],
+    "sam_key": "web_cut-corner-wide_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261103_200214/recordings/20261103_203117/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1520,
+        "duration_s": 101.3333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-corner-wide.mp4",
+    "media": "video",
+    "width": 1334,
+    "height": 890,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_78d299ef7a444844/1103LKG_cut.mp4"
+    ],
+    "sam_key": "web_cut-corner-wide",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_78d299ef7a444844/1103LKG_cut.mp4": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97002997002997,
+        "frames": 4994,
+        "duration_s": 166.6331,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-middle-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261101_222554/recordings/20261101_222634/head.mp4"
+    ],
+    "sam_key": "web_cut-middle_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261101_222554/recordings/20261101_222634/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 513,
+        "duration_s": 34.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-middle-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261101_222554/recordings/20261101_222634/wrist.mp4"
+    ],
+    "sam_key": "web_cut-middle_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/robot_session/20261101_222554/recordings/20261101_222634/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 767,
+        "duration_s": 51.1333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/cut-middle.mp4",
+    "media": "video",
+    "width": 1350,
+    "height": 900,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_78d299ef7a444844/1103LKG_cut.mp4"
+    ],
+    "sam_key": "web_cut-middle",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_78d299ef7a444844/1103LKG_cut.mp4": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97002997002997,
+        "frames": 4994,
+        "duration_s": 166.6331,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/high-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 99,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_140712/recordings/20261108_140950/head.mp4"
+    ],
+    "source_key": "high",
+    "sam_key": "web_high_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_140712/recordings/20261108_140950/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 733,
+        "duration_s": 48.8667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/high-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 99,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_140712/recordings/20261108_140950/wrist.mp4"
+    ],
+    "source_key": "high",
+    "sam_key": "web_high_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_140712/recordings/20261108_140950/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1098,
+        "duration_s": 73.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/high.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 198,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5807.MOV"
+    ],
+    "source_key": "high",
+    "sam_key": "web_high",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5807.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.985007496251875,
+        "frames": 400,
+        "duration_s": 13.34,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/kick-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_150202/recordings/20261107_150316/head.mp4"
+    ],
+    "source_key": "kick",
+    "sam_key": "web_kick_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_150202/recordings/20261107_150316/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 728,
+        "duration_s": 48.5333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/kick-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_150202/recordings/20261107_150316/wrist.mp4"
+    ],
+    "source_key": "kick",
+    "sam_key": "web_kick_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_150202/recordings/20261107_150316/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1072,
+        "duration_s": 71.4667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/kick.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/kick_pot_demo_20261107/phone_IMG_5740.MOV"
+    ],
+    "source_key": "kick",
+    "sam_key": "web_kick",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1106_R1_experiment_result/paper_videos/kick_pot_demo_20261107/phone_IMG_5740.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.981938591210113,
+        "frames": 415,
+        "duration_s": 13.8417,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/low-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 99,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_134554/recordings/20261108_135237/head.mp4"
+    ],
+    "source_key": "low",
+    "sam_key": "web_low_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_134554/recordings/20261108_135237/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1014,
+        "duration_s": 67.6,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/low-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 99,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_134554/recordings/20261108_135237/wrist.mp4"
+    ],
+    "source_key": "low",
+    "sam_key": "web_low_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/sessions/20261108_134554/recordings/20261108_135237/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1502,
+        "duration_s": 100.1333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/low.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 198,
+    "duration_s": 6.6,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5804.MOV"
+    ],
+    "source_key": "low",
+    "sam_key": "web_low",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1108_spin_follow_stop_result/phone_videos/IMG_5804.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983218347939587,
+        "frames": 536,
+        "duration_s": 17.8767,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c30-q45-o30-s2-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_173149/recordings/20261107_180042/head.mp4"
+    ],
+    "sam_key": "web_r1-n-c30-q45-o30-s2_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_173149/recordings/20261107_180042/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1226,
+        "duration_s": 81.7333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c30-q45-o30-s2-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_173149/recordings/20261107_180042/wrist.mp4"
+    ],
+    "sam_key": "web_r1-n-c30-q45-o30-s2_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_173149/recordings/20261107_180042/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1835,
+        "duration_s": 122.3333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c30-q45-o30-s2.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_45ae4a1f6ca646df/IMG_5754.MOV"
+    ],
+    "sam_key": "web_r1-n-c30-q45-o30-s2",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_45ae4a1f6ca646df/IMG_5754.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983704508419336,
+        "frames": 368,
+        "duration_s": 12.2733,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c45-q45-o30-s1-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_191638/recordings/20261107_191735/head.mp4"
+    ],
+    "sam_key": "web_r1-n-c45-q45-o30-s1_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_191638/recordings/20261107_191735/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 813,
+        "duration_s": 54.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c45-q45-o30-s1-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_191638/recordings/20261107_191735/wrist.mp4"
+    ],
+    "sam_key": "web_r1-n-c45-q45-o30-s1_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_191638/recordings/20261107_191735/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1213,
+        "duration_s": 80.8667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-n-c45-q45-o30-s1.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_6a48f8a6a2de444a/IMG_5758.MOV"
+    ],
+    "sam_key": "web_r1-n-c45-q45-o30-s1",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_6a48f8a6a2de444a/IMG_5758.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98475351516178,
+        "frames": 295,
+        "duration_s": 9.8383,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c00-q45-o30-s2-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 92,
+    "duration_s": 6.1333,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_221519/recordings/20261107_221910/head.mp4"
+    ],
+    "sam_key": "web_r1-ne-c00-q45-o30-s2_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_221519/recordings/20261107_221910/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 888,
+        "duration_s": 59.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c00-q45-o30-s2-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 92,
+    "duration_s": 6.1333,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_221519/recordings/20261107_221910/wrist.mp4"
+    ],
+    "sam_key": "web_r1-ne-c00-q45-o30-s2_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_221519/recordings/20261107_221910/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1322,
+        "duration_s": 88.1333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c00-q45-o30-s2.mp4",
+    "media": "video",
+    "width": 960,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 184,
+    "duration_s": 6.1333,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_1ade9b519f5b4182/IMG_5771.MOV"
+    ],
+    "sam_key": "web_r1-ne-c00-q45-o30-s2",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_1ade9b519f5b4182/IMG_5771.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98387963460505,
+        "frames": 279,
+        "duration_s": 9.305,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c45-q45-o30-s2-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_233350/recordings/20261107_233439/head.mp4"
+    ],
+    "sam_key": "web_r1-ne-c45-q45-o30-s2_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_233350/recordings/20261107_233439/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 532,
+        "duration_s": 35.4667,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c45-q45-o30-s2-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_233350/recordings/20261107_233439/wrist.mp4"
+    ],
+    "sam_key": "web_r1-ne-c45-q45-o30-s2_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_night_R1_R2_experiment_result/sessions/20261107_233350/recordings/20261107_233439/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 785,
+        "duration_s": 52.3333,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-ne-c45-q45-o30-s2.mp4",
+    "media": "video",
+    "width": 576,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_5fc2bf4ecdc0458b/IMG_5792.MOV"
+    ],
+    "sam_key": "web_r1-ne-c45-q45-o30-s2",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_5fc2bf4ecdc0458b/IMG_5792.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.981718464351005,
+        "frames": 246,
+        "duration_s": 8.205,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-nw-c45-q45-o30-s3-head.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "head",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_161414/recordings/20261107_162323/head.mp4"
+    ],
+    "sam_key": "web_r1-nw-c45-q45-o30-s3_head",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_161414/recordings/20261107_162323/head.mp4": {
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "frames": 1008,
+        "duration_s": 67.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-nw-c45-q45-o30-s3-wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 93,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_161414/recordings/20261107_162323/wrist.mp4"
+    ],
+    "sam_key": "web_r1-nw-c45-q45-o30-s3_wrist",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/sessions/20261107_161414/recordings/20261107_162323/wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 1461,
+        "duration_s": 97.4,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/gallery/r1-nw-c45-q45-o30-s3.mp4",
+    "media": "video",
+    "width": 960,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 186,
+    "duration_s": 6.2,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/.agentsdock/files/file_bb67d038267b46ce/IMG_5746.MOV"
+    ],
+    "sam_key": "web_r1-nw-c45-q45-o30-s3",
+    "source_metadata": {
+      "/home/ziwang/.agentsdock/files/file_bb67d038267b46ce/IMG_5746.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98222397787873,
+        "frames": 506,
+        "duration_s": 16.8767,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/hero.mp4",
+    "media": "video",
+    "width": 1600,
+    "height": 900,
+    "fps": 30.0,
+    "frames": 393,
+    "duration_s": 13.1,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV",
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/phone_IMG_5767.MOV"
+    ],
+    "timing": "two shot clips crossfaded; preserve existing transitions",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983723121733917,
+        "frames": 3500,
+        "duration_s": 116.73,
+        "exists": true
+      },
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot2_2117_ball3_into_SE/phone_IMG_5767.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983363115410686,
+        "frames": 3244,
+        "duration_s": 108.1933,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/walk/aim_wrist.mp4",
+    "media": "video",
+    "width": 640,
+    "height": 480,
+    "fps": 15.0,
+    "frames": 186,
+    "duration_s": 12.4,
+    "exists": true,
+    "kind": "wrist",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_wrist.mp4"
+    ],
+    "timing": "frames 532..717 inclusive, 15 fps, 1x; current paper display transform preserved",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/robot_wrist.mp4": {
+        "width": 640,
+        "height": 480,
+        "fps": 15.0,
+        "frames": 993,
+        "duration_s": 66.2,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/walk/nav.mp4",
+    "media": "video",
+    "width": 1120,
+    "height": 720,
+    "fps": 30.0,
+    "frames": 145,
+    "duration_s": 4.8333,
+    "exists": true,
+    "kind": "phone",
+    "sources": [
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV"
+    ],
+    "timing": "2x playback, event-aligned first approach; see web_walk.py navigation",
+    "source_metadata": {
+      "/home/ziwang/projects/PoolBot/outputs/1107_R1_experiment_result/paper_videos/demo15_called_shots/shot1_2100_ball15_into_S/phone_IMG_5763.MOV": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.983723121733917,
+        "frames": 3500,
+        "duration_s": 116.73,
+        "exists": true
+      }
+    }
+  },
+  {
+    "path": "assets/video/walk/nav_map.mp4",
+    "media": "video",
+    "width": 646,
+    "height": 720,
+    "fps": 30.0,
+    "frames": 145,
+    "duration_s": 4.8333,
+    "exists": true,
+    "kind": "schematic",
+    "sources": [],
+    "source_metadata": {}
+  },
+  {
+    "path": "assets/video/walk/plan.mp4",
+    "media": "video",
+    "width": 1200,
+    "height": 704,
+    "fps": 30.0,
+    "frames": 300,
+    "duration_s": 10.0,
+    "exists": true,
+    "kind": "schematic",
+    "sources": [],
+    "source_metadata": {}
+  }
+]
