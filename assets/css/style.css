@@ -355,6 +355,10 @@ button { font: inherit; color: inherit; }
 .stroke-foot p { margin: 0; font-size: var(--t-2); line-height: 1.45; color: var(--muted); flex: 1 1 18em; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 
 /* ---------------------------------------------------------------- results */
+.benchmark-overview { align-items: center; }
+.benchmark-geometry { width: 100%; max-width: 320px; justify-self: end; }
+.benchmark-geometry figcaption { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--t-2); line-height: 1.4; }
+.benchmark-geometry figcaption span { white-space: nowrap; }
 .bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-top: clamp(24px, 3vw, 36px); }
 .bench-name { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: var(--t-4); line-height: 1.2; font-weight: 700; margin: 0 0 4px; }
 .bench-name span { font-size: var(--t-2); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -420,6 +424,7 @@ button.cell::after { content: ''; position: absolute; right: 6px; top: 6px; bord
 @media (max-width: 900px) {
   .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; }
   .split > .prose { padding-right: 0; }
+  .benchmark-geometry { max-width: 280px; justify-self: center; }
   .split > .stroke { max-width: 420px; justify-self: center; width: 100%; }
   #abstract .fig { max-width: 560px; justify-self: center; }
   #abstract .facts { margin-top: 0; }
