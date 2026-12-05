@@ -1,5 +1,5 @@
 {
-  "paper_revision": "145d868c3df0c1fc192d4d19d1ef8d15f22a0f77",
+  "paper_revision": "74ec0a701b4d43cf1444b2b35766a0fc1d463860",
   "encoding": "lossless WebP, rendered from the PDF without color grading",
   "figures": {
     "fig_teaser": {
@@ -18,8 +18,8 @@
     },
     "fig_pipeline": {
       "source": "figures/editable-20261114/pipeline.pdf",
-      "source_sha256": "bf27609ba71c2cf46f67efa9c645a1247b428828ed8035ef1ff5633713e4b72b",
-      "image_sha256": "85672d87ec3297085bceb6fe0a394b9fae29f72f36216fcd5a7c617494e2de69",
+      "source_sha256": "d4fddb74122a579a16072020c4731c66e713def5046194c4807c02c0c4ad16b3",
+      "image_sha256": "c733c0c73f0de89e04ae840d251ddea186eeb4372201e8bb3ece0aad3375456c",
       "width": 2400,
       "height": 1426
     },
