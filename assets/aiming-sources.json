@@ -134,22 +134,5 @@
       }
     ]
   },
-  "video_sha256": "b2ac3c7c0e3c7ded20cd04c4ad78f91a4415c70748165bdb63cc39e10fd82909",
-  "background_processing": {
-    "stills": "assets/background-blur-stills.json",
-    "video": "assets/background-blur-videos.json",
-    "operation": "Background-only Gaussian blur. Frame selection, crop, color transform, and timing are unchanged."
-  },
-  "display_stills": [
-    {
-      "state": "before",
-      "path": "assets/img/walk/check_first.webp",
-      "sha256": "adc610a11c50bfd3e3d2f7106d651c8a8344c2acdf9de49defc56c0a3c10bbe4"
-    },
-    {
-      "state": "after",
-      "path": "assets/img/walk/check_last.webp",
-      "sha256": "2a78b15a390f8a2210d78de9729335ca2617214131e15e56ecbbb6a19ab9a49e"
-    }
-  ]
+  "video_sha256": "2ddc33a7158ce32c9c66a6e948d7404b3e5be4ef4b3395bfeae2709c0b32eabb"
 }

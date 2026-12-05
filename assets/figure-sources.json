@@ -1,5 +1,5 @@
 {
-  "paper_revision": "84528d0bc5fc022eb2f3ba47b9137d7a8d7625fd",
+  "paper_revision": "145d868c3df0c1fc192d4d19d1ef8d15f22a0f77",
   "encoding": "lossless WebP, rendered from the PDF without color grading",
   "figures": {
     "fig_teaser": {
@@ -39,8 +39,8 @@
     },
     "fig_real_workflow": {
       "source": "figures/editable-20261114/real_belief.pdf",
-      "source_sha256": "f04e2c50fa3065fbddbffe2da2ebfe4c5c7b44087291013e6db5e3b620117e40",
-      "image_sha256": "7143ab0156284a55ca29335ac2fa4ed079a99bb93c42d0279e5fc6463d40f0e4",
+      "source_sha256": "b1995266443cc95fe555408bb8f286c03a52871ab6c08207e04febdc36bab80e",
+      "image_sha256": "e325072d594eafed58ab77525635a6e13b0e1aa802ca6c03e1bddbc8d4e9724a",
       "width": 2400,
       "height": 836
     }
