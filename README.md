@@ -2,8 +2,12 @@
 
 Static single-page site for *SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game*.
 
-**Camera-ready release files.** The page carries `<meta name="robots" content="noindex, nofollow">` until website publication.
-Website hosting remains pending; pushing this repository to GitHub does not enable hosting.
+**Project page:** https://ziwang1105.github.io/spoton-website/
+
+GitHub Pages publishes the root of the `main` branch. The `.nojekyll` file keeps
+the site as plain static files. Pushes to `main` deploy updates automatically.
+The page allows search indexing and uses the public URL in its canonical and
+social-sharing metadata.
 
 The website assets are local: styles, scripts, fonts, images, videos, and paper downloads are in `assets/`.
 The page loads no resources from other servers. The bundled camera-ready PDF combines the main paper and
@@ -18,11 +22,9 @@ python3 -m http.server 8000
 
 Opening `index.html` directly from disk also works.
 
-## Before publishing
+## Release maintenance
 
 - [ ] Check that the PDF, visible title, HTML title, citation metadata, and saved BibTeX use the same final title and author order.
-- [ ] Set `og:url` and `og:image` using the confirmed public site URL.
-- [ ] At publication, remove the `noindex, nofollow` robots meta tag and enable the chosen hosting.
 - [ ] Once the arXiv entry is public, update the saved BibTeX with its identifier and URL, restore the Citation section and download link, and verify them.
 
 The arXiv and Code buttons remain disabled until verified public links are available. They do not block a paper-only release.
