@@ -36,8 +36,8 @@ or URL. Update it with verified publication metadata before restoring the sectio
 
 | Section | Content |
 |---|---|
-| Hero | Title, authors, affiliations, and a 13 s loop of two called shots among fifteen balls |
-| Abstract | The paper's abstract; beside it, its Figure 1 and the three headline numbers as a short list |
+| Hero | Title, authors, affiliations, and actions beside a 13 s loop of two called shots among fifteen balls; three headline results share a full-width row below |
+| Abstract | The paper's abstract beside its Figure 1 |
 | Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked. |
 | Method | The robot and its cue mount; the pipeline figure joined with one called shot (ball 15 into the middle pocket) followed through the five skills: the figure outlines the skill at work and moves (the agent's call travels to the skill, its result returns along the feedback bus), while under it the step shows the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, or the stroke in three synchronized views; clicking a skill in the figure opens its step; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), and coarse-to-fine against head-only aiming |
@@ -102,8 +102,9 @@ as marked. The aiming video shows the final local alignment corrections at real 
 compare the earlier first cue descent, before wrist-driven corrections, with the final pre-strike alignment.
 These stills use the same crops as the paper's real-workflow figure.
 The gallery clips come in three shapes: 3:5 (side views filmed upright), 3:2 (side views filmed in landscape), and 1:1
-(top-down views). The stage has one height for all of them; a 3:2 shot spans the column, the narrower shapes sit in
-its middle. The wrist-camera clip (4:3) is shown cropped to 16:9, the size of the head-camera clip.
+(top-down views). The desktop stage keeps a consistent full-width frame, with each clip contained at its original aspect ratio.
+On phones, the primary view follows the selected clip’s aspect ratio, capped at 65% of the viewport height.
+Head- and wrist-camera views retain their original proportions inside equal panels.
 Seven top-down clips were filmed under the ceiling light and looked hazy; their contrast is restored with a per-channel
 black-point correction, with no other change.
 
@@ -122,14 +123,13 @@ To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` 
 phone clip's width / height, and fill in `data-title`, `data-detail`, and the short label. A landscape clip can carry
 `--fx` (percent of its width): the part of the picture its square thumbnail shows.
 
-Layout: one content column (1056 px) in the middle of the page, with the contents menu in its left margin. Every block
-either spans the column or is centred in it. Split blocks use a 12-column grid with a 24 px gutter (7 + 5, 6 + 6,
-8 + 4, and rows of three or two equal tiles), so their inner edges fall on the same lines down the page; pictures and
-clips that sit side by side always have the same size. The variables are at the top of `style.css`.
+Layout: navigation, the hero, and every section share a centered 1120 px content frame. The hero places title,
+authors, affiliations, and actions beside the existing 16:9 video. It stacks below 960 px. The three headline results
+form one aligned row below it. Split sections use a 12-column grid with a 24 px gutter. Media rows keep the same
+outer edges rather than changing width with viewport height. Videos retain their aspect ratios without additional
+cropping. The stroke chart aligns with the eight-column text block on desktop and fills the column below 900 px.
 
-On wide screens a contents menu stays on the left and marks the section being read; narrower screens get a top bar
-instead. The page is white throughout: no dark sections. Its one accent color is the paper's, `#43AAA9`; small text uses a
-darker shade of the same hue (`#1F7776`), and the benchmark grid uses the tints of the paper's benchmark table.
-All text is set in Times New Roman, like the paper and the labels of its figures, on one quiet scale of sizes
-(`--t-1` to `--t-7` in `style.css`; text at 18 px). Sections carry plain names (Abstract, Shot gallery, Method,
-Results).
+A top navigation bar remains available at every screen size and highlights the section being read. The page is
+white throughout. Its accent color is the paper's, `#43AAA9`; small text uses `#1F7776`, and the benchmark grid uses
+the tints of the paper's benchmark table. Text stays in Times New Roman, with a local fallback, matching the paper
+and its figure labels. Layout variables and responsive rules are in `assets/css/style.css`.

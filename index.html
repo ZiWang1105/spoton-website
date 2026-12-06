@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ziwang1105.github.io/spoton-website/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2343AAA9'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=771b904053b1">
+  <link rel="stylesheet" href="assets/css/style.css?v=8d2be891a447">
 </head>
 <body>
 
@@ -41,51 +41,40 @@
 </header>
 
 <div class="page">
-<aside class="toc" aria-label="Contents">
-  <a class="toc-brand" href="#top" aria-label="SpotOn, back to top">Spot<em>On</em></a>
-  <ul>
-    <li><a href="#abstract">Abstract</a></li>
-    <li><a href="#gallery">Shot gallery</a></li>
-    <li><a href="#method">Method</a>
-      <ul>
-        <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#skills">Five skills</a></li>
-        <li><a href="#striking">Learned correction</a></li>
-      </ul></li>
-    <li><a href="#results">Results</a>
-      <ul>
-        <li><a href="#cue-ball-control">Cue-ball control</a></li>
-        <li><a href="#kick">Kick shot</a></li>
-        <li><a href="#benchmark">Benchmark</a></li>
-        <li><a href="#aiming-comparison">Aiming ablation</a></li>
-      </ul></li>
-  </ul>
-</aside>
 <div class="content">
 <main id="top">
 
   <!-- =================================================================== hero -->
   <section class="hero">
     <div class="wrap">
-      <h1 class="wordmark" aria-label="SpotOn">Spot<em>On</em></h1>
-      <p class="hero-title">From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot</p>
-      <p class="hero-subtitle">— Robotics Is a Contact Game</p>
-      <ul class="authors"><li><a href="https://ziwang1105.github.io/" target="_blank" rel="noopener">Zi Wang</a><sup>1</sup></li><li><a href="https://bikezhang106.github.io/" target="_blank" rel="noopener">Bike Zhang</a><sup>1</sup></li><li><a href="https://haoruxue.github.io/" target="_blank" rel="noopener">Haoru Xue</a><sup>1</sup></li><li><a href="https://wenlixiao-cs.github.io/" target="_blank" rel="noopener">Wenli Xiao</a><sup>2</sup></li><li><a href="https://yenjen.me/" target="_blank" rel="noopener">Yen-Jen Wang</a><sup>1</sup></li><li><a href="https://people.eecs.berkeley.edu/~sastry/" target="_blank" rel="noopener">S. Shankar Sastry</a><sup>1</sup></li></ul>
-      <p class="affiliations"><span><sup>1</sup>University of California, Berkeley</span><span><sup>2</sup>Carnegie Mellon University</span></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#gallery">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch the shots</a>
-        <!-- TODO(when available): replace the arXiv and code placeholders with their verified public links. -->
-        <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
-        <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="wordmark" aria-label="SpotOn">Spot<em>On</em></h1>
+          <p class="hero-title">From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot</p>
+          <p class="hero-subtitle">— Robotics Is a Contact Game</p>
+          <ul class="authors"><li><a href="https://ziwang1105.github.io/" target="_blank" rel="noopener">Zi Wang</a><sup>1</sup></li><li><a href="https://bikezhang106.github.io/" target="_blank" rel="noopener">Bike Zhang</a><sup>1</sup></li><li><a href="https://haoruxue.github.io/" target="_blank" rel="noopener">Haoru Xue</a><sup>1</sup></li><li><a href="https://wenlixiao-cs.github.io/" target="_blank" rel="noopener">Wenli Xiao</a><sup>2</sup></li><li><a href="https://yenjen.me/" target="_blank" rel="noopener">Yen-Jen Wang</a><sup>1</sup></li><li><a href="https://people.eecs.berkeley.edu/~sastry/" target="_blank" rel="noopener">S. Shankar Sastry</a><sup>1</sup></li></ul>
+          <p class="affiliations"><span><sup>1</sup>University of California, Berkeley</span><span><sup>2</sup>Carnegie Mellon University</span></p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#gallery">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch the shots</a>
+            <!-- TODO(when available): replace the arXiv and code placeholders with their verified public links. -->
+            <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
+            <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <video autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="assets/img/posters/hero.webp"
+                 aria-label="The robot pots ball 15 into the middle pocket and ball 3 into a corner pocket, among fifteen balls.">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+          <figcaption>Two called shots among fifteen balls: ball 15 into the middle pocket, then ball 3 into the corner. Real robot, real time.</figcaption>
+        </figure>
       </div>
-      <figure class="hero-media">
-        <video autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="assets/img/posters/hero.webp"
-               aria-label="The robot pots ball 15 into the middle pocket and ball 3 into a corner pocket, among fifteen balls.">
-          <source src="assets/video/hero.mp4" type="video/mp4">
-        </video>
-        <figcaption>Two called shots among fifteen balls: ball 15 into the middle pocket, then ball 3 into the corner. Real robot, real time.</figcaption>
-      </figure>
+      <ul class="hero-facts">
+        <li><span>Shots potted on the real robot, 35 layouts</span><b>139 / 175 (79.4%)</b></li>
+        <li><span>Pot rate gained by coarse-to-fine aiming, simulation</span><b>+15.2 points</b></li>
+        <li><span>95th-percentile lateral contact error with learned correction, simulation</span><b>−71.7%</b></li>
+      </ul>
     </div>
   </section>
 
@@ -120,11 +109,6 @@
           <figcaption><b>Small stroke errors can turn a pot into a miss.</b> For fixed ball positions and a 25° cut,
             ideal aim pots the target. Separate 1&nbsp;mm tip-offset and 1° heading errors instead send it into the
             cushions in simulation.</figcaption>
-          <ul class="facts">
-            <li><span>Shots potted on the real robot, 35 layouts</span><b>139 / 175 (79.4%)</b></li>
-            <li><span>Pot rate gained by coarse-to-fine aiming, simulation</span><b>+15.2 points</b></li>
-            <li><span>95th-percentile lateral contact error with learned correction, simulation</span><b>−71.7%</b></li>
-          </ul>
         </figure>
       </div>
     </div>
