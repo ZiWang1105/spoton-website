@@ -11,8 +11,8 @@ social-sharing metadata.
 
 The website assets are local: styles, scripts, fonts, images, videos, and paper downloads are in `assets/`.
 The page loads no resources from other servers. The bundled camera-ready PDF combines the main paper and
-appendix in `assets/paper/SpotOn.pdf`. The hero links to the public arXiv entry at
-https://arxiv.org/abs/2612.09420, and the Citation section links to its PDF.
+appendix in `assets/paper/SpotOn.pdf`. The Citation section links to the public arXiv entry at
+https://arxiv.org/abs/2612.09420 and its PDF. Publication links stay in this section rather than the hero.
 
 ## Preview locally
 
