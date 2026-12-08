@@ -11,7 +11,8 @@ social-sharing metadata.
 
 The website assets are local: styles, scripts, fonts, images, videos, and paper downloads are in `assets/`.
 The page loads no resources from other servers. The bundled camera-ready PDF combines the main paper and
-appendix in `assets/paper/SpotOn.pdf`. The page currently has no Paper button.
+appendix in `assets/paper/SpotOn.pdf`. The hero links to the public arXiv entry at
+https://arxiv.org/abs/2612.09420, and the Citation section links to its PDF.
 
 ## Preview locally
 
@@ -24,13 +25,12 @@ Opening `index.html` directly from disk also works.
 
 ## Release maintenance
 
-- [ ] Check that the PDF, visible title, HTML title, citation metadata, and saved BibTeX use the same final title and author order.
-- [ ] Once the arXiv entry is public, update the saved BibTeX with its identifier and URL, restore the Citation section and download link, and verify them.
+- [x] Verify the arXiv identifier, title, author order, year, category, and DOI against the public entry.
+- [x] Enable the arXiv link and restore the Citation section with copy and download actions.
 
-The arXiv and Code buttons remain disabled until verified public links are available. They do not block a paper-only release.
-The Citation and Acknowledgments sections are currently omitted from the page. Restore Citation when the arXiv entry
-is public. The saved `assets/paper/SpotOn.bib` is an `@misc` entry for 2026 with no unverified venue, arXiv identifier,
-or URL. Update it with verified publication metadata before restoring the section.
+The Code button remains disabled until a verified public link is available. The Acknowledgments section remains omitted.
+The citation metadata and `assets/paper/SpotOn.bib` use the exact arXiv title, which omits the website subtitle
+“Robotics Is a Contact Game.” Keep the displayed BibTeX and the downloadable file identical when updating either.
 
 ## What is on the page
 
@@ -41,6 +41,7 @@ or URL. Update it with verified publication metadata before restoring the sectio
 | Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked. |
 | Method | The robot and its cue mount; the pipeline figure joined with one called shot (ball 15 into the middle pocket) followed through the five skills: the figure outlines the skill at work and moves (the agent's call travels to the skill, its result returns along the feedback bus), while under it the step shows the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, or the stroke in three synchronized views; clicking a skill in the figure opens its step; and an animated top view of one simulated stroke with and without the learned correction |
 | Results | Cue-ball control (left and right English, contact height) in large synchronized clips, a kick shot around a blocking ball in three views, the 35-layout benchmark as a grid (cells open the shot in the gallery), and coarse-to-fine against head-only aiming |
+| Citation | Verified arXiv citation with BibTeX copy and download actions, plus a link to the arXiv PDF |
 
 Experimental results match the paper. The interactive walkthrough additionally
 shows measurements from the recorded middle-pocket shot.
@@ -54,7 +55,7 @@ assets/js/main.js           the gallery stage, the method walkthrough, synchroni
 assets/js/stroke-data.js    tip paths of one simulated stroke with and without the correction (drawn by main.js)
 assets/fonts/               Page Serif: the fallback for devices without Times New Roman (a subset of Liberation Serif, WOFF2), with its license
 assets/paper/SpotOn.pdf      camera-ready main paper and appendix, bundled as one PDF
-assets/paper/SpotOn.bib      saved citation for restoration once the arXiv entry is public
+assets/paper/SpotOn.bib      verified citation for arXiv:2612.09420, matching the displayed BibTeX
 assets/img/                 paper figures rendered from the paper's vector PDFs (WebP), posters
 assets/figure-sources.json  source-PDF hashes and dimensions of the current paper figures
 assets/aiming-sources.json  original video frame range and initial-descent/final-alignment still provenance

@@ -317,6 +317,24 @@
   const sd = $('#stroke-demo');
   if (sd && window.SPOTON_STROKE) strokeDemo(sd, window.SPOTON_STROKE);
 
+  // ------------------------------------------------------------------ citation
+  const copyCitation = $('#copy-citation');
+  if (copyCitation) copyCitation.addEventListener('click', async () => {
+    const citation = $('#bibtex');
+    const status = $('#citation-status');
+    try {
+      await navigator.clipboard.writeText(citation.textContent.trim() + '\n');
+      status.textContent = 'BibTeX copied.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Select Copy to copy the highlighted BibTeX, or download it below.';
+    }
+  });
+
   // ------------------------------------------------------------------ contents menu and top bar
   // The entry of the section or block at the reading height is marked; in the menu, so is the section around a block.
   const links = $$('.toc a[href^="#"]:not(.toc-brand), .nav nav a');

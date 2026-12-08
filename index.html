@@ -6,13 +6,17 @@
   <title>SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game</title>
   <meta name="description" content="SpotOn is a mobile billiards robot that plans, aims, and strikes its own shots with onboard head and wrist cameras, coarse-to-fine aiming, and learned stroke correction.">
   <meta name="author" content="Zi Wang, Bike Zhang, Haoru Xue, Wenli Xiao, Yen-Jen Wang, Shankar Sastry">
-  <meta name="citation_title" content="SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot — Robotics Is a Contact Game">
+  <meta name="citation_title" content="SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot">
   <meta name="citation_author" content="Zi Wang">
   <meta name="citation_author" content="Bike Zhang">
   <meta name="citation_author" content="Haoru Xue">
   <meta name="citation_author" content="Wenli Xiao">
   <meta name="citation_author" content="Yen-Jen Wang">
   <meta name="citation_author" content="Shankar Sastry">
+  <meta name="citation_publication_date" content="2026/12/06">
+  <meta name="citation_arxiv_id" content="2612.09420">
+  <meta name="citation_doi" content="10.48550/arXiv.2612.09420">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.09420">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
@@ -36,6 +40,7 @@
       <a href="#gallery">Gallery</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
+      <a href="#citation" class="opt">Citation</a>
     </nav>
   </div>
 </header>
@@ -57,8 +62,9 @@
           <div class="actions">
             <a class="btn btn-primary" href="#gallery">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>Watch the shots</a>
-            <!-- TODO(when available): replace the arXiv and code placeholders with their verified public links. -->
-            <span class="btn is-soon" aria-disabled="true">arXiv <i>soon</i></span>
+            <a class="btn" href="https://arxiv.org/abs/2612.09420" target="_blank" rel="noopener">arXiv</a>
+            <a class="btn" href="#citation">Cite</a>
+            <!-- TODO(when available): replace the code placeholder with its verified public link. -->
             <span class="btn is-soon" aria-disabled="true">Code <i>soon</i></span>
           </div>
         </div>
@@ -453,12 +459,37 @@
     </div>
   </section>
 
+  <!-- =============================================================== citation -->
+  <section class="section" id="citation">
+    <div class="wrap">
+      <h2 class="display">Citation</h2>
+      <p class="text">If you use this work, please cite our <a href="https://arxiv.org/abs/2612.09420" target="_blank" rel="noopener">paper</a>.</p>
+      <pre class="citation"><code id="bibtex">@misc{wang2026spoton,
+  title = {{SpotOn}: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot},
+  author = {Wang, Zi and Zhang, Bike and Xue, Haoru and Xiao, Wenli
+            and Wang, Yen-Jen and Sastry, Shankar},
+  year = {2026},
+  eprint = {2612.09420},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  doi = {10.48550/arXiv.2612.09420},
+  url = {https://arxiv.org/abs/2612.09420}
+}</code></pre>
+      <div class="actions">
+        <button class="btn" type="button" id="copy-citation">Copy BibTeX</button>
+        <a class="btn" href="assets/paper/SpotOn.bib" download>Download BibTeX</a>
+        <a class="btn" href="https://arxiv.org/pdf/2612.09420" target="_blank" rel="noopener">Read PDF</a>
+      </div>
+      <p id="citation-status" role="status"></p>
+    </div>
+  </section>
+
 </main>
 
 </div>
 </div>
 
 <script src="assets/js/stroke-data.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=77a837611cb9" defer></script>
 </body>
 </html>
