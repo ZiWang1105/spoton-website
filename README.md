@@ -36,7 +36,7 @@ The citation metadata and `assets/paper/SpotOn.bib` use the exact arXiv title, w
 
 | Section | Content |
 |---|---|
-| Hero | Title, authors, affiliations, and actions beside a 13 s loop of two called shots among fifteen balls; three headline results share a full-width row below |
+| Hero | Title, authors, affiliations, and actions beside a 20 s loop: two called shots among fifteen balls followed by a kick shot; navigation and aiming are sped up as marked, while strikes play in real time; three headline results share a full-width row below |
 | Abstract | The paper's abstract beside its Figure 1 |
 | Shot gallery | 13 representative shots on the real robot in three groups (normal shots, cue-ball control, kick shot). One shot plays at a time in three synchronized views: the third-person clip, and beside it the head camera and the wrist camera at one size. Under the stage: the caption between the two arrows, and the shots as one row of thumbnails, every group under its name (the row slides sideways on narrow screens). The shots follow one another by themselves until one is picked. |
 | Method | The robot and its cue mount; the pipeline figure joined with one called shot (ball 15 into the middle pocket) followed through the five skills: the figure outlines the skill at work and moves (the agent's call travels to the skill, its result returns along the feedback bus), while under it the step shows the head camera's detections, the belief map, the shot selection, the base drive, the wrist checks, or the stroke in three synchronized views; clicking a skill in the figure opens its step; and an animated top view of one simulated stroke with and without the learned correction |
@@ -106,8 +106,13 @@ The gallery clips come in three shapes: 3:5 (side views filmed upright), 3:2 (si
 (top-down views). The desktop stage keeps a consistent full-width frame, with each clip contained at its original aspect ratio.
 On phones, the primary view follows the selected clip’s aspect ratio, capped at 65% of the viewport height.
 Head- and wrist-camera views retain their original proportions inside equal panels.
-Seven top-down clips were filmed under the ceiling light and looked hazy; their contrast is restored with a per-channel
-black-point correction, with no other change.
+Phone clips are rendered from the original recordings. iPhone HLG/Dolby Vision footage is tone-mapped to SDR
+using the embedded metadata, perceptual gamut mapping and BT.709 primaries. Existing SDR footage retains its
+original color rendering. Posters are extracted from the final encoded clips so their colors match playback.
+The old untone-mapped HLG rendering, artificial HLG look on SDR clips and associated haze LUT are no longer used.
+Head-camera clips use fixed per-clip white balance estimated from neutral AprilTag paper samples in the original
+recordings, while retaining the existing blue-cloth display mapping. Wrist-camera grading and generated belief maps
+remain unchanged. Original footage and measured results are unchanged.
 
 The gallery is a selection, not every filmed pot: the two called shots among fifteen balls, the kick shot, a stop and
 a follow shot, five benchmark pots (one per pocket and camera viewpoint, the hardest layout first, with a
@@ -115,8 +120,11 @@ a follow shot, five benchmark pots (one per pocket and camera viewpoint, the har
 (`cut-corner-close`, `cut-corner-wide`, `cut-middle`: a close-up at the corner pocket, a wide view of robot and
 table, and a view across the table). For these three, the cut angle, the cue travel, and the object ball's distance
 from the pocket are computed from the robot's own ball map of that shot, not from a set layout. Two of them
-(`cut-corner-wide`, `cut-middle`) come from an edited export with a more saturated rendering than the phone originals
-of the other clips; their colors are matched to the others.
+(`cut-corner-wide`, `cut-middle`) come from an SDR edited export and therefore do not receive HDR tone mapping.
+
+The hero uses one continuous privacy region over the background operator and monitor. The same region is
+used for the corresponding gallery shots and navigation view. Other clips retain their existing person/monitor
+masks. The close corner view uses tight segmentation without outward mask expansion, preserving the robot.
 
 To add a shot to the gallery, copy one `<li>` with its `<button class="thumb">` into the group it belongs to (a
 `<div class="pick-group">` in `index.html`) and raise that group's `--n` by one; point `data-src` and `data-poster`
